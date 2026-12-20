@@ -23,7 +23,7 @@ const details = [site.business.address, site.business.phone, site.business.email
       <div class="field"><label for="full-name">{c.name} <span aria-hidden="true">*</span></label><input id="full-name" name="name" maxlength="150" type="text" required autocomplete="name" /></div>
       <div class="field"><label for="company">{c.company} <span aria-hidden="true">*</span></label><input id="company" name="company" maxlength="200" type="text" required autocomplete="organization" /></div>
       <div class="field"><label for="email">{c.email} <span aria-hidden="true">*</span></label><input id="email" name="email" maxlength="254" type="email" required autocomplete="email" /></div>
-      <div class="field"><label for="phone">{c.phone} <span aria-hidden="true">*</span></label><input id="phone" name="phone" maxlength="60" type="tel" required autocomplete="tel" /></div>
+      <div class="field"><label for="phone">{c.phone}</label><input id="phone" name="phone" maxlength="60" type="tel" autocomplete="tel" /></div>
       <div class="field field-wide"><label for="package">{c.package}</label><select id="package" name="package">{packages.map(pkg => <option value={pkg.id}>{pkg.id}</option>)}<option value="consultation" selected>{c.consultation}</option></select></div>
       <div class="field field-wide"><label for="message">{c.message}</label><textarea id="message" name="message" maxlength="5000" rows="4"></textarea></div>
       {formspreeEndpoint && <p id="inquiry-privacy" class="field-wide privacy-note">{c.privacy} <a href="https://formspree.io/legal/privacy-policy/" target="_blank" rel="noopener noreferrer">{c.privacyLink}</a></p>}

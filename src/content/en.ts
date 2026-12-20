@@ -126,6 +126,7 @@ export const en: Content = {
     disk: "Physical disk disaster recovery",
     incident: "/ incident",
     annual: "Once per year included; €{price} thereafter",
+    free: "Free",
     setup: "One-time setup",
     choose: "Choose",
     descriptions: [
@@ -179,7 +180,7 @@ export const en: Content = {
     name: "Full name",
     company: "Company",
     email: "Email address",
-    phone: "Phone number",
+    phone: "Phone number (optional)",
     package: "Package",
     consultation: "Consultation required",
     message: "Message / additional questions",

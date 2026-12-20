@@ -61,7 +61,7 @@ Current package display:
 | Standard | €140 | Up to 5.0 TB | 365 days |
 | Premium | €220 | From 5 to 15 TB | 365 + agreed number of days |
 
-Setup is €50 for every package. Physical disk recovery costs €100 per case for Basic/Standard; Premium includes one case per year, then €100 per case. Only Premium includes graphical access. Keep these values aligned with the shared package configuration and both translations.
+Setup is €50 for Basic and Standard and free for Premium. Physical disk recovery costs €100 per case for Basic/Standard; Premium includes one case per year, then €100 per case. Only Premium includes graphical access. Keep these values aligned with the shared package configuration and both translations.
 
 ## Contact form email delivery (Formspree)
 

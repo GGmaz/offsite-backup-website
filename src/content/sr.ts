@@ -126,6 +126,7 @@ export const sr: Content = {
     disk: "Oporavak putem fizičkog diska",
     incident: "/ slučaj",
     annual: "Jednom godišnje uključeno; zatim €{price}",
+    free: "Besplatno",
     setup: "Jednokratno podešavanje",
     choose: "Izaberite",
     descriptions: [
@@ -179,7 +180,7 @@ export const sr: Content = {
     name: "Ime i prezime",
     company: "Kompanija",
     email: "Email adresa",
-    phone: "Broj telefona",
+    phone: "Broj telefona (opciono)",
     package: "Paket",
     consultation: "Potrebne su konsultacije",
     message: "Poruka / dodatna pitanja",

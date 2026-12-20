@@ -235,6 +235,11 @@ for (const locale of ['', 'en/']) {
       await expect(technicalButtons.nth(3)).toHaveCSS('border-top-color', 'rgb(220, 229, 240)');
     }
     const prices = page.locator('.pricing-grid [data-accordion-toggle]');
+    for (const price of await prices.all()) {
+      await expect(price.locator('.mobile-capacity')).toBeVisible();
+      const premium = await price.getAttribute('aria-controls') === 'pricing-panel-Premium';
+      await expect(price.locator('.mobile-setup')).toContainText(premium ? (locale ? 'Free' : 'Besplatno') : '€50');
+    }
     await expect(prices.first().locator('.expand-chevron')).toBeVisible();
     for (const button of await prices.all()) await expect(button).toHaveAttribute('aria-expanded', 'false');
     await prices.first().click();

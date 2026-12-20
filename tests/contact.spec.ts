@@ -26,6 +26,7 @@ for (const locale of ['', 'en/']) {
     await button.click();
     expect(requests).toHaveLength(0);
     await fillInquiry(page);
+    await page.locator('#phone').clear();
     await page.locator('#email').fill('invalid-email');
     await button.click();
     expect(requests).toHaveLength(0);
@@ -35,7 +36,7 @@ for (const locale of ['', 'en/']) {
     await expect(page.locator('#inquiry-form')).toHaveAttribute('aria-busy', 'true');
     await page.locator('#inquiry-form').evaluate(form => form.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true })));
     await expect.poll(() => requests.length).toBe(1);
-    for (const value of ['Željko Test', 'Test company', 'client@example.com', '+381601234567', 'Standard', 'Need a backup for 2 TB. čćšžđ', locale ? 'en' : 'sr-Latn']) {
+    for (const value of ['Željko Test', 'Test company', 'client@example.com', 'Standard', 'Need a backup for 2 TB. čćšžđ', locale ? 'en' : 'sr-Latn']) {
       expect(requests[0]).toContain(value);
     }
     expect(requests[0]).toContain('name="email"');

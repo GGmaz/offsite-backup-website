@@ -4,11 +4,12 @@ import { packages } from '../content/packages';
 import type { Content } from '../content/types';
 interface Props { content: Content }
 const { pricing: p } = Astro.props.content;
+const setupPrice = (fee: number) => fee === 0 ? p.free : `€${fee}`;
 ---
 <section id="pricing" class="section surface" aria-labelledby="pricing-heading"><div class="container">
   <div class="section-intro centered"><p class="eyebrow">{p.eyebrow}</p><h2 id="pricing-heading">{p.title}</h2><p class="section-text">{p.text}</p></div>
   <div class="pricing-grid" data-mobile-accordion>{packages.map((pkg, i) => <article class:list={['price-card', { recommended: pkg.recommended }]} aria-labelledby={`package-${pkg.id}`}>
-    <h3 class="mobile-package-heading" data-mobile-heading hidden><button hidden data-accordion-toggle aria-expanded="false" aria-controls={`pricing-panel-${pkg.id}`}><span class="mobile-package-name">{pkg.id}{pkg.recommended && <small>{p.recommended}</small>}</span><span class="mobile-package-price">€{pkg.price}<small>{p.month}</small></span><span class="expand-chevron" aria-hidden="true"></span></button></h3>
+    <h3 class="mobile-package-heading" data-mobile-heading hidden><button hidden data-accordion-toggle aria-expanded="false" aria-controls={`pricing-panel-${pkg.id}`}><span class="mobile-package-name">{pkg.id}<span class="mobile-capacity">{pkg.id === 'Premium' ? p.from : p.upTo} {pkg.storage}{'storageMax' in pkg && ` ${p.to} ${pkg.storageMax}`} TB</span>{pkg.recommended && <small>{p.recommended}</small>}</span><span class="mobile-package-price">€{pkg.price}<small>{p.month}</small></span><span class="expand-chevron" aria-hidden="true"></span><span class="mobile-setup">{p.setup} · {setupPrice(pkg.setup)}</span></button></h3>
     <div class="recommendation">{pkg.recommended ? <><Icon name="check" size={16} />{p.recommended}</> : <span aria-hidden="true">&nbsp;</span>}</div>
     <div class="price-content" id={`pricing-panel-${pkg.id}`}><h3 id={`package-${pkg.id}`}>{pkg.id}</h3><p class="package-description">{p.descriptions[i]}</p><p class="price"><strong>€{pkg.price}</strong><span>{p.month}</span></p>
     <dl>
@@ -16,7 +17,7 @@ const { pricing: p } = Astro.props.content;
       <div><dt>{p.retention}</dt><dd><strong>{p.retentions[i]}</strong></dd></div>
       <div><dt>{p.gui}</dt><dd>{pkg.gui ? p.included : p.cli}</dd></div>
       <div><dt>{p.disk}</dt><dd>{pkg.id === 'Premium' ? p.annual.replace('{price}', String(pkg.disk)) : `€${pkg.disk} ${p.incident}`}</dd></div>
-      <div><dt>{p.setup}</dt><dd>€{pkg.setup}</dd></div>
+      <div><dt>{p.setup}</dt><dd>{setupPrice(pkg.setup)}</dd></div>
     </dl>
     <a class:list={['button', { 'button-outline': !pkg.recommended }]} href="#contact" data-package={pkg.id}>{p.choose} {pkg.id}<Icon name="arrow" size={18} /></a>
     </div>
@@ -51,9 +52,11 @@ const { pricing: p } = Astro.props.content;
   @media (max-width: 767px) {
     .pricing-grid { gap: 1rem; margin-top: 2rem; }
     .price-card.recommended { border-width: 1px; }
-    .mobile-package-heading button:not([hidden]) { display: flex; align-items: center; gap: .75rem; width: 100%; min-height: 96px; padding: 1.1rem; border: 0; background: transparent; color: var(--navy); text-align: left; }
+    .mobile-package-heading button:not([hidden]) { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: .5rem .75rem; width: 100%; min-height: 96px; padding: 1.1rem; border: 0; background: transparent; color: var(--navy); text-align: left; }
     .mobile-package-heading button[aria-expanded="true"] { background: var(--blue-light); }
     .mobile-package-name { font-size: 1.1rem; font-weight: 750; }
+    .mobile-capacity, .mobile-setup { display: block; font-size: .875rem; font-weight: 500; }
+    .mobile-setup { grid-column: 1 / -1; }
     .mobile-package-name small { display: block; color: var(--blue-dark); font-size: .65rem; margin-top: .2rem; }
     .mobile-package-price { margin-left: auto; font-size: 1.65rem; font-weight: 750; white-space: nowrap; text-align: right; letter-spacing: -.04em; }
     .mobile-package-price small { display: block; color: var(--muted); font-size: .65rem; font-weight: 400; }

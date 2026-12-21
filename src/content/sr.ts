@@ -1,8 +1,8 @@
 import type { Content } from "./types";
 export const sr: Content = {
-  title: "LAN-ICT | Offsite Data Backup",
+  title: "Backup podataka za firme – Udaljeni backup | LAN-ICT",
   description:
-    "Šifrovani backup poslovnih podataka na udaljenoj lokaciji. Uporedite pakete, period čuvanja i mogućnosti oporavka.",
+    "Automatski backup poslovnih podataka sa šifrovanjem pre slanja na udaljenu lokaciju. Uporedite pakete, cene i mogućnosti oporavka.",
   skip: "Pređi na sadržaj",
   navLabel: "Glavna navigacija",
   menu: "Meni",

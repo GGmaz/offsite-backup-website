@@ -16,4 +16,4 @@ import type { Locale } from '../config/site';
 interface Props { content: Content; locale: Locale }
 const { content, locale } = Astro.props;
 ---
-<SiteLayout content={content} locale={locale}><Header content={content} locale={locale} /><main id="main"><Hero content={content} /><ServiceCards content={content} /><ServiceOverview content={content} /><Benefits content={content} /><TechnicalSpecs content={content} /><Pricing content={content} /><FAQ content={content} /><References content={content} /><Contact content={content} /></main><Footer content={content} locale={locale} /></SiteLayout>
+<SiteLayout content={content} locale={locale}><Header content={content} locale={locale} /><main id="main"><Hero content={content} /><ServiceCards content={content} /><ServiceOverview content={content} /><Benefits content={content} /><TechnicalSpecs content={content} /><slot name="audience" /><Pricing content={content} /><FAQ content={content} /><References content={content} /><Contact content={content} /></main><Footer content={content} locale={locale} /></SiteLayout>

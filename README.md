@@ -31,9 +31,13 @@ Set `PLAYWRIGHT_BASE_URL` to use another test server URL, for example `http://12
 
 Lighthouse writes local HTML/JSON reports to `reports/`; Playwright screenshots go to `test-results/`. Both directories are ignored by Git. `npm audit` is the dependency security audit; `npm run audit` measures page quality.
 
-## Codex push shortcut
+## Codex project checks
 
-Send `$push` to Codex to authorize `git add .`, `git commit -m "<generated short message>"`, then `git push`. The repository instructions in `AGENTS.md` map this text command to `.agents/skills/push/SKILL.md`. The skill is explicit-only. Coding requests and earlier push requests do not authorize staging, committing or pushing later changes.
+- [`$verify`](.agents/skills/verify/SKILL.md) selects checks for the affected files and behavior.
+- [`$launch-check`](.agents/skills/launch-check/SKILL.md) assesses publication readiness and flags missing evidence.
+- [`$i18n-check`](.agents/skills/i18n-check/SKILL.md) compares Serbian and English content and behavior.
+
+Staging, committing and pushing each require explicit permission for the current changes.
 
 ## Content and configuration
 
@@ -73,7 +77,7 @@ The integration uses `https://formspree.io/f/mbggwlnl` for the business inbox. M
 2. Set up email notifications to `info@ebackup.pro`; complete any account/address verification.
 3. Copy the public Integration endpoint, such as `https://formspree.io/f/xxxxxxxx`, into `site.formspreeEndpoint` in `src/config/site.ts`. Alternatively set `PUBLIC_FORMSPREE_ENDPOINT` at build time; it overrides the file value. The URL is public and is included in generated HTML. Only Formspree `/f/` endpoints are accepted; an invalid value fails the build.
 4. In the form's **Settings → Spam protection**, turn **reCAPTCHA off** for this implementation, which sends AJAX requests without a CAPTCHA token. Use Formspree's basic spam filtering and restrict the form to `ebackup.pro` in its domain settings. Use a separate test form or temporarily permit the local origin for real local delivery checks. A custom CAPTCHA widget/token integration can be added later if needed. Do not enable a CAPTCHA requirement without adding its client integration.
-5. Run `npm run check` and `npm run build`. Publish the generated files with explicit Git authorization (`$push`).
+5. Run `npm run check` and `npm run build`. Publish the generated files with explicit Git authorization.
 6. Submit a clearly labeled test inquiry from **each published language**. Confirm the full name, company, email, phone, package, message and language arrive at `info@ebackup.pro`; check Spam too. Click Reply and verify it addresses the test client email. The input named `email` supplies Formspree's Reply-To. Confirm the inquiry appears in the Formspree dashboard. Website acceptance confirms Formspree received the request, not inbox delivery.
 
 With no endpoint the input group has no form owner, the button does not submit, and the existing unavailable notice and direct email link remain visible, including without JavaScript. Once configured, it becomes a native POST form. JavaScript adds localized sending/success/error status, native required/email validation, field length limits, a 20-second request timeout and protection against simultaneous submissions. Success clears the form only after Formspree returns an explicit `ok: true` response. Rejections and network errors preserve the fields. An ambiguous network/timeout result asks the visitor to contact support before resending; there are no automatic retries. Without JavaScript the native POST navigates to Formspree's response page.
@@ -105,7 +109,7 @@ The repository owner manages GitHub Pages publishing from `main` in GitHub setti
 
 `npm run build` compiles Astro into `dist/`, then copies the generated pages and assets to the repository root for **main / (root)** branch publishing. The root `.nojekyll` file disables Jekyll processing so Astro source frontmatter is not treated as YAML. Generated root files are committed alongside source; `dist/` remains ignored.
 
-After editing content, run `npm run check` and `npm run build` to refresh the published files. Commit and push only with explicit permission, such as `$push`. Edit `src/` and `public/`, not generated root HTML/assets. `scripts/prepare-pages.mjs` records generated files in `.pages-files.json` and removes only obsolete files listed there. The `$push` shortcut runs only the three Git commands; rebuilding is a separate step.
+After editing content, run `npm run check` and `npm run build` to refresh the published files. Commit and push only with explicit permission. Edit `src/` and `public/`, not generated root HTML/assets. `scripts/prepare-pages.mjs` records generated files in `.pages-files.json` and removes only obsolete files listed there. Rebuilding is a separate step.
 
 The configured custom domain is `ebackup.pro`: `site.origin` is `https://ebackup.pro`, `site.base` is `/`, and `public/CNAME` is copied into the root export. If the domain or deployment path changes, update these together and rebuild. These files describe the intended deployment; they do not verify live DNS or GitHub Pages settings. After pushing, check both locale routes, direct refresh, fonts and package CTAs. Roll back with a revert and rebuild before pushing.
 

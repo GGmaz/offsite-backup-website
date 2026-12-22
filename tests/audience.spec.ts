@@ -24,6 +24,4 @@ test('Serbian audience cards link to the inspection page and existing sections w
   await page.getByRole('link', { name: 'Zatražite ponudu', exact: true }).first().click();
   await expect(page.locator('#package')).toHaveValue('consultation');
   await expect(page.locator('#message')).toHaveValue(/tehničkog pregleda/);
-  await page.goto('/en/');
-  await expect(page.locator('#audience')).toHaveCount(0);
 });

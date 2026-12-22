@@ -1,0 +1,60 @@
+---
+import RecoveryPage from '../../components/RecoveryPage.astro';
+const content = {
+  "name": "Ransomware protection",
+  "first": "Your files are locked.",
+  "accent": "Which backup is clean?",
+  "subtitle": "LAN-ICT stores encrypted backups offsite. If ransomware locks your local files, a verified earlier version can be the starting point for recovery.",
+  "buttons": [
+    "06:00",
+    "09:00",
+    "11:00"
+  ],
+  "messages": [
+    "The 06:00 copy is an earlier option to test. If it is intact, identify which changes occurred after it was made.",
+    "The 09:00 backup predates the first visible changes at 10:15. The attack may have started earlier, so verify this version first.",
+    "The 11:00 backup may already contain locked files. Compare it with earlier versions before restoring."
+  ],
+  "steps": [
+    [
+      "Establish when the attack began",
+      "Work with IT to isolate affected devices and check when files started changing. The first report is only a starting point."
+    ],
+    [
+      "Verify an earlier backup",
+      "Check the copy in an isolated environment. Open critical documents and verify the data in the application that uses it."
+    ],
+    [
+      "Restore in priority order",
+      "Once IT confirms the environment is safe, restore essential data first. Record any missing changes."
+    ]
+  ],
+  "focus": "What if the attacker takes over the backup account?",
+  "note": "The LAN-ICT upload account can add backups but cannot change or delete previously stored versions. This limits the risk to earlier backups if a company computer is compromised.",
+  "faq": [
+    [
+      "Does a backup prevent attacks?",
+      "No. An offsite copy helps you recover data. It cannot prevent intrusion or information theft."
+    ],
+    [
+      "How far back can I restore files?",
+      "That depends on your retention agreement and successful transfers. If an attack goes unnoticed for a long time, a clean version may have expired."
+    ],
+    [
+      "Can we test recovery in advance?",
+      "Arrange a trial with sample files. Agree who holds the key, where to restore the data and how to check that the application opens it."
+    ]
+  ],
+  "initial": 1,
+  "heading": "Which version should you restore?",
+  "prompt": "Choose a backup"
+};
+---
+<RecoveryPage en content={content} topic="ransomware"><svg viewBox="0 0 560 285" aria-hidden="true"><rect x="30" y="31" width="500" height="86" rx="14" fill="#091e3b" stroke="#5a789a"/>
+<g fill="none" stroke="#ffb483" stroke-width="3"><rect x="55" y="67" width="30" height="24" rx="4"/><path d="M61 67v-7a9 9 0 0 1 18 0v7M70 76v7"/></g>
+<text x="109" y="66" class="big">Local files locked</text><text x="109" y="90">First change seen at 10:15</text>
+<path d="M69 117v36h422" stroke="#71b9fd" stroke-width="2" fill="none" stroke-dasharray="5 5"/>
+<g id="pick" transform="translate(186 0)"><rect x="27" y="174" width="134" height="81" rx="12" fill="#20528b" stroke="#78d6ff" stroke-width="2"/></g>
+<g fill="#6de5ce"><circle cx="94" cy="153" r="6"/><circle cx="280" cy="153" r="6"/><circle cx="466" cy="153" r="6" fill="#ffbc94"/></g>
+<g text-anchor="middle"><text x="94" y="208" class="big">06:00</text><text x="280" y="208" class="big">09:00</text><text x="466" y="208" class="big">11:00</text>
+<text x="94" y="232" class="on">Saved</text><text x="280" y="232" class="on">Saved</text><text x="466" y="232" class="hot">Suspect</text></g></svg></RecoveryPage>

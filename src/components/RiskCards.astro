@@ -1,7 +1,32 @@
 ---
 import Icon from './Icon.astro';
 import { path } from '../config/site';
-const cards = [
+import type { Locale } from '../config/site';
+interface Props { locale: Locale }
+const english = Astro.props.locale === 'en';
+const cards = english ? [
+  {
+    scene: 'ransomware',
+    title: 'Ransomware attack',
+    text: 'If ransomware locks your files, you can start recovery from an earlier, unaffected backup.',
+    link: 'en/ransomware-protection/',
+    action: 'How to choose a backup',
+  },
+  {
+    scene: 'disaster',
+    title: 'Fire, flood or earthquake',
+    text: 'Even if you lose both your server and your local drive, LAN-ICT keeps a copy offsite.',
+    link: 'en/disaster-recovery/',
+    action: 'View the recovery plan',
+  },
+  {
+    scene: 'theft',
+    title: 'Equipment theft',
+    text: 'If someone steals your computer, you can restore your backed-up data to replacement equipment.',
+    link: 'en/disaster-recovery/#theft',
+    action: 'What to do after a theft',
+  },
+] : [
   {
     scene: 'ransomware',
     title: 'Ransomware napad',
@@ -26,8 +51,8 @@ const cards = [
 ];
 ---
 <section class="container risks" aria-labelledby="risks-heading">
-  <p class="eyebrow">Zaštita poslovnih podataka</p>
-  <h2 id="risks-heading">Šta ako već sutra ostanete bez poslovnih podataka?</h2>
+  <p class="eyebrow">{english ? 'Business data protection' : 'Zaštita poslovnih podataka'}</p>
+  <h2 id="risks-heading">{english ? 'What if you lost your business data tomorrow?' : 'Šta ako već sutra ostanete bez poslovnih podataka?'}</h2>
   <div class="risk-grid">
     {cards.map(card => (
       <a href={path(card.link)}>

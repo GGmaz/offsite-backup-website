@@ -28,7 +28,4 @@ test('Serbian risk cards open recovery examples and preserve contact links', asy
     await expect(page.locator('#contact')).toBeVisible();
     await page.goto('/');
   }
-  await page.goto('/en/');
-  await expect(cards).toHaveCount(0);
-  await expect(page.locator('.service-card')).toHaveCount(3);
 });

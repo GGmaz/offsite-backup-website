@@ -3,9 +3,7 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 import Header from './Header.astro';
 import RiskCards from './RiskCards.astro';
 import Hero from './Hero.astro';
-import ServiceCards from './ServiceCards.astro';
 import ServiceOverview from './ServiceOverview.astro';
-import Benefits from './Benefits.astro';
 import TechnicalSpecs from './TechnicalSpecs.astro';
 import Pricing from './Pricing.astro';
 import FAQ from './FAQ.astro';
@@ -18,13 +16,11 @@ interface Props { content: Content; locale: Locale }
 const { content, locale } = Astro.props;
 ---
 <SiteLayout content={content} locale={locale}><Header content={content} locale={locale} /><main id="main"><Hero content={content} />
-  {locale === 'sr' ? <RiskCards /> : <ServiceCards content={content} />}
+  <RiskCards locale={locale} />
   <ServiceOverview content={content} />
-  {locale === 'en' && <Benefits content={content} />}
   <slot name="audience" />
   <TechnicalSpecs content={content} />
   <Pricing content={content} />
-  {locale === 'sr' && <References content={content} />}
+  <References content={content} />
   <FAQ content={content} />
-  {locale === 'en' && <References content={content} />}
   <Contact content={content} /></main><Footer content={content} locale={locale} /></SiteLayout>

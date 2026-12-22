@@ -1,7 +1,10 @@
 ---
+import TopicLinks from './TopicLinks.astro';
+import { topicUrls } from '../config/topics';
 import { absolute, path } from '../config/site';
 import '../styles/recovery.css';
 interface Props {
+  en?: boolean;
   topic: 'ransomware' | 'katastrofa';
   content: {
     name: string; first: string; accent: string; subtitle: string; prompt: string;
@@ -9,26 +12,27 @@ interface Props {
     steps: string[][]; focus: string; note: string; faq: string[][];
   }
 }
-const {content: c, topic} = Astro.props;
-const quoteHref = path('?' + new URLSearchParams({ upit: topic }) + '#contact');
+const {en = false, content: c, topic} = Astro.props;
+const quoteHref = path((en ? 'en/' : '') + '?' + new URLSearchParams({ upit: topic }) + '#contact');
 const canonical = absolute(Astro.url.pathname);
 ---
 <!doctype html>
-<html lang="sr-Latn">
+<html lang={en ? 'en' : 'sr-Latn'}>
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>{c.name} | LAN-ICT</title>
   <meta name="description" content={c.subtitle} />
   <link rel="canonical" href={canonical} />
+    <TopicLinks urls={topicUrls(topic)} />
   <meta property="og:url" content={canonical} />
   <link rel="icon" href={path("favicon.png")} />
 </head>
 <body>
 <header>
-  <a href={path()} aria-label="LAN-ICT početna"><strong><img src={path("images/lan-ict-logo.png")} alt="" />LAN-ICT</strong></a>
-  <nav><a href="#tok">Plan oporavka</a><a href="#faq">Česta pitanja</a></nav>
-  <a class="btn" href={quoteHref}>Zatražite ponudu</a>
+  <a href={path(en ? 'en/' : '')} aria-label={en ? 'LAN-ICT home' : 'LAN-ICT početna'}><strong><img src={path("images/lan-ict-logo.png")} alt="" />LAN-ICT</strong></a>
+  <nav><a href="#tok">{en ? 'Recovery plan' : 'Plan oporavka'}</a><a href="#faq">{en ? 'FAQ' : 'Česta pitanja'}</a></nav>
+  <a class="btn" href={quoteHref}>{en ? 'Request a quote' : 'Zatražite ponudu'}</a>
 </header>
 <main>
   <div class="wash"><section class="grid">
@@ -36,10 +40,10 @@ const canonical = absolute(Astro.url.pathname);
       <small>LAN-ICT &nbsp; / &nbsp; {c.name}</small>
       <h1>{c.first}{' '}<span>{c.accent}</span></h1>
       <p class="intro">{c.subtitle}</p>
-      <a href="#tok" class="btn">Pogledajte plan oporavka &nbsp; ↓</a>
+      <a href="#tok" class="btn">{en ? 'View the recovery plan' : 'Pogledajte plan oporavka'} &nbsp; ↓</a>
     </div>
     <div class="screen">
-      <div class="row"><b>{c.prompt}</b>Zamišljeni primer</div>
+      <div class="row"><b>{c.prompt}</b>{en ? 'Example' : 'Zamišljeni primer'}</div>
       <slot />
       <div class="widget">
         <div class="tabs" role="group" aria-label={c.prompt}>
@@ -50,32 +54,33 @@ const canonical = absolute(Astro.url.pathname);
     </div>
   </section></div>
   <section class="flow" id="tok">
-    <small>Plan oporavka</small><h2>{c.heading}</h2>
+    <small>{en ? 'Recovery plan' : 'Plan oporavka'}</small><h2>{c.heading}</h2>
     <div class="steps">{c.steps.map(([title, text],i) => <article><b>0{i+1}</b><h3>{title}</h3><p>{text}</p></article>)}</div>
   </section>
   <div class="night"><section class="grid">
-    <div><small>Pre incidenta</small><h2>{c.focus}</h2></div><p>{c.note}</p>
+    <div><small>{en ? 'Before an incident' : 'Pre incidenta'}</small><h2>{c.focus}</h2></div><p>{c.note}</p>
   </section></div>
   <section class="grid faq" id="faq">
-    <div><small>Česta pitanja</small><h2>Šta očekivati od udaljene kopije?</h2></div>
+    <div><small>{en ? 'FAQ' : 'Česta pitanja'}</small><h2>{en ? 'What can an offsite backup do?' : 'Šta očekivati od udaljene kopije?'}</h2></div>
     <div>{c.faq.map(([question,answer],i) => <details open={i===0}><summary>{question}</summary><p>{answer}</p></details>)}</div>
   </section>
   <div class="wash"><section class="flow">
-    <small>Procena za vašu firmu</small><h2>Šta prvo mora da proradi?</h2>
-    <p>Pripremite se za razgovor sa LAN-ICT timom. Za početnu procenu nisu potrebni fajlovi ili lozinke.</p>
-    <a class="btn" href={quoteHref}>Zatražite ponudu</a>
+    <small>{en ? 'Business assessment' : 'Procena za vašu firmu'}</small><h2>{en ? 'What needs to be back online first?' : 'Šta prvo mora da proradi?'}</h2>
+    <p>{en ? 'Tell LAN-ICT which systems matter most. No files or passwords are needed for an initial assessment.' : 'Pripremite se za razgovor sa LAN-ICT timom. Za početnu procenu nisu potrebni fajlovi ili lozinke.'}</p>
+    <a class="btn" href={quoteHref}>{en ? 'Request a quote' : 'Zatražite ponudu'}</a>
   </section></div>
 </main>
-<footer>LAN-ICT &nbsp; / &nbsp; ebackup.pro <a href={quoteHref}>Kontakt</a></footer>
+<footer>LAN-ICT &nbsp; / &nbsp; ebackup.pro <a href={quoteHref}>{en ? 'Contact' : 'Kontakt'}</a></footer>
 <script>
   const tabs = [...document.querySelectorAll<HTMLButtonElement>('.tabs button')];
   const scenario = document.getElementById('scenario');
-  const hashes = ['poplava', 'pozar', 'kradja', 'zemljotres'];
+  const english = document.documentElement.lang === 'en';
+  const hashes = english ? ['flood', 'fire', 'theft', 'earthquake'] : ['poplava', 'pozar', 'kradja', 'zemljotres'];
   function select(i: number) {
     tabs.forEach((b,j) => b.setAttribute('aria-pressed',String(i===j)));
     document.querySelector('.widget p')!.textContent = tabs[i].dataset.message!;
     document.getElementById('pick')?.setAttribute('transform', 'translate(' + 186*i + ' 0)');
-    if (scenario) scenario.textContent = ['Poplava u firmi','Požar u firmi','Krađa opreme','Zemljotres'][i];
+    if (scenario) scenario.textContent = english ? tabs[i].textContent : ['Poplava u firmi','Požar u firmi','Krađa opreme','Zemljotres'][i];
   }
   tabs.forEach((b,i) => b.addEventListener('click', () => {
     select(i);

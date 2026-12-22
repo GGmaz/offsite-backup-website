@@ -36,8 +36,12 @@ const details = [site.business.address, site.business.phone, site.business.email
 <script>
   const inquiry = document.querySelector('#inquiry-form');
   const topic = new URLSearchParams(location.search).get('upit');
-  if (document.documentElement.lang === 'sr-Latn' && topic) {
-    const templates = new Map([
+  if (topic) {
+    const templates = document.documentElement.lang === 'en' ? new Map([
+      ['tehnicki-pregled', 'Please send me a quote for backing up vehicle inspection footage. I would like to check compatibility with our recorder and estimate how much storage we need.'],
+      ['ransomware', 'Please send me a quote for protecting our business data against ransomware. How long can we keep previous versions and how do we restore them?'],
+      ['katastrofa', 'Please send me a quote for offsite backup and recovery after a fire, flood, earthquake or equipment theft. How would we restore our data to replacement equipment?'],
+    ]) : new Map([
       ['tehnicki-pregled', 'Molim vas za ponudu za backup snimaka tehničkog pregleda. Želim da proverim kompatibilnost sa našim snimačem i potreban prostor za čuvanje snimaka.'],
       ['ransomware', 'Molim vas za ponudu za zaštitu poslovnih podataka od ransomware napada. Zanima me koliko dugo možemo da čuvamo prethodne verzije i kako se podaci vraćaju.'],
       ['katastrofa', 'Molim vas za ponudu za udaljeni backup i oporavak podataka posle požara, poplave, zemljotresa ili krađe opreme. Zanima me postupak vraćanja podataka na zamensku opremu.'],

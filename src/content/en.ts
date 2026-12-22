@@ -1,8 +1,8 @@
 import type { Content } from "./types";
 export const en: Content = {
-  title: "LAN-ICT | Offsite Data Backup",
+  title: "Offsite Data Backup for Businesses | LAN-ICT",
   description:
-    "Encrypted offsite backup for business data. Compare packages, retention periods and recovery options.",
+    "Automatically back up business data offsite with encryption before upload. Compare packages, prices and recovery options.",
   skip: "Skip to content",
   navLabel: "Main navigation",
   menu: "Menu",
@@ -28,13 +28,13 @@ export const en: Content = {
     ],
     eyebrow: "SECURITY FOR YOUR DATA",
     title: "Secure offsite backup for all your data.",
-    text: "Automatic, encrypted storage of an additional copy of your business data at a remote location.",
+    text: "We automatically encrypt your data and back it up offsite. We manage your backups and maintain the equipment so you can focus on your business.",
     pricing: "View packages & pricing",
   },
   about: {
     eyebrow: "BUILT AROUND YOUR WORK",
-    title: "A second copy. A stronger recovery plan.",
-    text: "A remote copy helps you recover data when your equipment or primary location is unavailable. We manage the backup system and maintain the equipment, tailoring the service to your data and retention needs.",
+    title: "How does offsite backup work?",
+    text: "LAN-ICT maintains the equipment and manages your backups. Together we agree on a transfer schedule, a retention period and who can access the recovery key. We recommend keeping an independent local copy as well.",
     steps: [
       {
         title: "Configure",
@@ -42,7 +42,7 @@ export const en: Content = {
       },
       {
         title: "Encrypt & transfer",
-        text: "After the initial backup, only new and changed data is transferred automatically.",
+        text: "Your computer automatically encrypts data before upload. After the initial backup, only new and changed data travels over the internet.",
       },
       {
         title: "Retain & recover",
@@ -105,6 +105,11 @@ export const en: Content = {
     ],
   },
   pricing: {
+    customCapacity: {
+      title: "Need more than 15 TB?",
+      text: "Contact us to discuss whether we can meet your backup needs. Tell us how much storage you need, how much data you add each day and how long you want to keep it. Share whatever details you have.",
+      cta: "Request a custom quote",
+    },
     eyebrow: "TRANSPARENT PACKAGE LIMITS",
     title: "Choose the space and retention you need.",
     text: "We help you choose a package for your data volume and retention needs.",

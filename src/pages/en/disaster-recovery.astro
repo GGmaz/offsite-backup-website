@@ -1,0 +1,62 @@
+---
+import RecoveryPage from '../../components/RecoveryPage.astro';
+const content = {
+  "name": "Disaster recovery",
+  "first": "Your equipment is gone.",
+  "accent": "Where is your backup?",
+  "subtitle": "A fire, flood or theft can take out your server and local backup on the same day. LAN-ICT keeps an encrypted copy offsite.",
+  "buttons": [
+    "Flood",
+    "Fire",
+    "Theft",
+    "Earthquake"
+  ],
+  "messages": [
+    "Water damaged the server and a drive in the same room. Prepare a replacement device at a safe location to restore your offsite backup.",
+    "A fire has closed the office. Decide where your team can work and which files they need on day one.",
+    "Computers and drives are missing. Revoke access from stolen devices and check that you can retrieve the key on replacement hardware.",
+    "The building is closed and connectivity is down. Check power, internet and available storage at an alternative site."
+  ],
+  "steps": [
+    [
+      "Choose where to resume work",
+      "Identify an alternative site in advance. Check power, connectivity and access to the applications your team needs."
+    ],
+    [
+      "Prepare equipment and access",
+      "Have a computer with enough space, the right software and the decryption key ready. Identify the last successful backup."
+    ],
+    [
+      "Restore critical data first",
+      "For example, restore order records and check that your team can resume work before restoring the rest of the archive."
+    ]
+  ],
+  "focus": "Was the only key in the office?",
+  "note": "An offsite copy may be unusable if the only decryption key was on a lost computer. Agree who holds the key and how an authorised person can access it offsite.",
+  "faq": [
+    [
+      "How long does recovery take?",
+      "This depends on data volume, connection speed and replacement hardware. A test restore helps you estimate the time."
+    ],
+    [
+      "Are applications restored too?",
+      "A file backup alone cannot rebuild a working server. Check installers, licences, settings and databases separately."
+    ],
+    [
+      "Is everything saved up to the incident?",
+      "You can recover successful transfers within your retention period. Changes after the last transfer may be missing."
+    ]
+  ],
+  "initial": 0,
+  "heading": "From replacement equipment to resuming work",
+  "prompt": "Choose an event"
+};
+---
+<RecoveryPage en content={content} topic="katastrofa"><svg viewBox="0 0 560 285" aria-hidden="true"><defs><pattern id="dots" width="17" height="17" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#5583ac"/></pattern></defs>
+<rect width="560" height="280" fill="url(#dots)" opacity=".5"/>
+<path d="M112 135Q279 12 445 135" stroke="#89ceff" stroke-width="3" fill="none" stroke-dasharray="6 7"/>
+<rect x="209" y="57" width="142" height="34" rx="17" fill="#092448"/><text x="280" y="79" text-anchor="middle">Offsite copy</text>
+<g transform="translate(36 99)"><path fill="#82aff1" d="M0 45 79 0 158 45 79 89Z"/><path fill="#406eb2" d="M0 45v58l79 44V89Z"/><path fill="#214b87" d="M79 89v58l79-44V45Z"/><path stroke="#a0d9ff" stroke-width="8" d="M13 70l49 27m-49-7 49 27m37-21 43-24m-43 45 43-24"/>
+<circle cx="147" cy="43" r="22" fill="#ffbd8d"/><path d="M147 30v15m0 4v5" stroke="#63280f" stroke-width="4"/></g>
+<g transform="translate(381 97)"><rect width="126" height="136" rx="13" fill="#87b9ea"/><g fill="#0b2548"><rect x="9" y="10" width="108" height="33" rx="6"/><rect x="9" y="51" width="108" height="33" rx="6"/><rect x="9" y="92" width="108" height="33" rx="6"/></g><path stroke="#64efc6" stroke-width="6" d="M20 26h8m-8 41h8m-8 41h8"/><path stroke="#6794c1" stroke-width="5" d="M47 26h58M47 67h58M47 108h58"/><circle cx="119" cy="12" r="23" fill="#61e5c7"/><path d="M108 12l8 8 15-17" fill="none" stroke="#07443a" stroke-width="4"/></g>
+<text x="115" y="271" text-anchor="middle" class="hot" id="scenario">Flood</text><text x="444" y="271" class="on" text-anchor="middle">LAN-ICT</text></svg></RecoveryPage>

@@ -1,6 +1,9 @@
 ---
 import Icon from './Icon.astro';
-import { audiences } from '../content/audiences';
+import { audiences as sr, englishAudiences as en } from '../content/audiences';
+import type { Locale } from '../config/site';
+interface Props { locale?: Locale }
+const audiences = Astro.props.locale === 'en' ? en : sr;
 ---
 <section class="section surface" id="audience" aria-labelledby="audience-heading">
   <div class="container">

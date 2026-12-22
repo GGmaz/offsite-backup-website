@@ -1,0 +1,611 @@
+---
+import TopicLinks from './TopicLinks.astro';
+import { topicUrls } from '../config/topics';
+import { absolute, path } from '../config/site';
+interface Props { en: boolean }
+const { en } = Astro.props;
+const quoteHref = path((en ? 'en/' : '') + '?upit=tehnicki-pregled#contact');
+const canonical = absolute(Astro.url.pathname);
+---
+<!doctype html>
+<html lang={en ? 'en' : 'sr-Latn'}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="canonical" href={canonical} />
+    <TopicLinks urls={topicUrls('inspection')} />
+    <meta property="og:url" content={canonical} />
+    <link rel="icon" href={path("favicon.png")} />
+    <meta
+      name="description"
+      content={en ? "See how LAN-ICT backs up vehicle inspection footage offsite and tests recovery after an attack, theft or fire." : "Proverite kako LAN-ICT prikuplja i čuva snimke tehničkog pregleda van centra i šta je potrebno za vraćanje snimka posle napada, krađe ili požara."}
+    />
+    <title>{en ? 'Vehicle inspection video backup' : 'Backup snimaka tehničkog pregleda'} | LAN-ICT</title>
+    <style is:global>
+      @font-face {
+        font-family: I;
+        src: url(/fonts/inter-latin.woff2);
+      }
+      @font-face {
+        font-family: I;
+        src: url(/fonts/inter-latin-ext.woff2);
+        unicode-range: U+0100-024F;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font:
+          16px/1.6 I,
+          Arial;
+        color: #0c2549;
+      }
+      header,
+      section,
+      footer {
+        width: min(1160px, 90%);
+        margin: auto;
+      }
+      header,
+      nav,
+      .row,
+      footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 22px;
+      }
+      header {
+        height: 86px;
+        font-size: 14px;
+        font-weight: 600;
+      }
+      img {
+        width: 51px;
+        vertical-align: middle;
+        margin-right: 10px;
+      }
+      strong {
+        font-size: 21px;
+        letter-spacing: -1px;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      nav a:hover,
+      summary:hover {
+        color: #1363ee;
+      }
+      .btn {
+        display: inline-block;
+        color: white;
+        background: #075ee6;
+        border-radius: 40px;
+        padding: 14px 23px;
+        font: 600 15px I;
+        cursor: pointer;
+        border: none;
+      }
+      .btn:hover {
+        background: #064ab1;
+      }
+      header .btn {
+        padding: 11px 18px;
+        font-size: 14px;
+      }
+      .wash {
+        background:
+          radial-gradient(ellipse at 85% 50%, #c6e3ff, transparent 55%),
+          linear-gradient(115deg, #f8fbff, #e7f3ff);
+        border-block: 1px solid #deebfa;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        align-items: center;
+        gap: 6%;
+        padding: 80px 0;
+      }
+      small {
+        display: block;
+        font-weight: 700;
+        font-size: 12px;
+        letter-spacing: 1.6px;
+        text-transform: uppercase;
+        color: #0859c8;
+      }
+      h1,
+      h2,
+      h3 {
+        line-height: 1.08;
+        letter-spacing: -0.05em;
+        margin: 20px 0;
+      }
+      h1 {
+        font-size: clamp(43px, 4.65vw, 69px);
+      }
+      span {
+        color: #075ee6;
+      }
+      p {
+        color: #465e7b;
+        margin: 12px 0 24px;
+      }
+      .intro {
+        font-size: 18px;
+        max-width: 485px;
+      }
+      .screen {
+        border: 6px solid white;
+        box-shadow: 0 26px 55px #104c9730;
+        border-radius: 25px;
+        background: #081f40;
+        color: white;
+        overflow: hidden;
+      }
+      .row {
+        padding: 17px 22px;
+        font-size: 13px;
+        gap: 5px;
+      }
+      .row b {
+        color: #8ddcff;
+      }
+      .screen svg {
+        display: block;
+        width: 100%;
+      }
+      .rail {
+        padding: 16px 22px 19px;
+        font: 13px monospace;
+        color: #c9dcff;
+      }
+      input[type="range"] {
+        display: block;
+        width: 100%;
+        margin: 0 0 10px;
+        accent-color: #49c7ff;
+        cursor: pointer;
+      }
+      .rail div {
+        display: flex;
+        justify-content: space-between;
+      }
+      output {
+        color: #74dcff;
+      }
+      .flow {
+        padding: 65px 0;
+      }
+      h2 {
+        font-size: clamp(31px, 3.1vw, 46px);
+      }
+      .steps {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 38px;
+        margin-top: 37px;
+      }
+      article {
+        border-top: 2px solid #c9defa;
+        padding-top: 17px;
+      }
+      article b {
+        color: #0862ea;
+        font: bold 16px monospace;
+      }
+      h3 {
+        font-size: 23px;
+        letter-spacing: -0.03em;
+        margin: 14px 0 0;
+      }
+      .faq {
+        align-items: start;
+        grid-template-columns: 2fr 3fr;
+      }
+      details {
+        border-bottom: 1px solid #cbddef;
+      }
+      summary {
+        cursor: pointer;
+        font-weight: 600;
+        padding: 17px 0;
+        list-style: none;
+      }
+      summary:after {
+        content: "+";
+        float: right;
+        color: #075ee6;
+      }
+      details[open] summary:after {
+        content: "−";
+      }
+      footer {
+        padding: 28px 0;
+        font-size: 13px;
+      }
+      @media (max-width: 850px) {
+        nav {
+          display: none;
+        }
+        .grid,
+        .steps {
+          grid-template-columns: 1fr;
+          gap: 30px;
+          padding: 42px 0;
+        }
+        .grid {
+          max-width: 590px;
+        }
+        .steps {
+          padding: 0;
+          gap: 10px;
+        }
+        .intro {
+          font-size: 16px;
+        }
+        header {
+          height: 70px;
+        }
+        img {
+          width: 35px;
+          margin-right: 5px;
+        }
+        strong {
+          font-size: 17px;
+        }
+        header .btn {
+          font-size: 12px;
+          padding: 10px 12px;
+        }
+        .row,
+        .rail {
+          padding: 12px;
+          font-size: 11px;
+        }
+        .flow {
+          padding: 42px 0;
+        }
+        h1 {
+          font-size: clamp(36px, 9vw, 52px);
+        }
+        small {
+          font-size: 11px;
+        }
+        footer {
+          flex-wrap: wrap;
+        }
+      }
+
+      .risks {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+        margin-top: 32px;
+      }
+      .risks article {
+        border: 1px solid #d6e5f6;
+        border-radius: 18px;
+        padding: 26px;
+        background: #f6faff;
+      }
+      .risks svg {
+        color: #065de1;
+        width: 32px;
+        height: 32px;
+      }
+      .risks p,
+      .band p {
+        margin-bottom: 0;
+      }
+      .band {
+        border-radius: 22px;
+        background: linear-gradient(125deg, #092142, #0c3a72);
+        padding: clamp(24px, 4vw, 48px);
+        color: white;
+        gap: 30px;
+      }
+      .band small {
+        color: #82dcff;
+      }
+      .band p {
+        color: #e2efff;
+        margin: 0;
+      }
+      .band h2 {
+        margin-bottom: 0;
+      }
+      @media (max-width: 850px) {
+        .risks {
+          grid-template-columns: 1fr;
+        }
+        .band {
+          width: 90%;
+        }
+        .risks article {
+          padding: 22px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <a href={path(en ? 'en/' : '')} aria-label={en ? 'LAN-ICT home' : 'LAN-ICT početna'}>
+        <strong>
+          <img src={path("images/lan-ict-logo.png")} alt="" />
+          LAN-ICT
+        </strong>
+      </a>
+      <nav>
+        <a href="#tok">{en ? "How it works" : "Kako radi"}</a>
+        <a href="#pravila">{en ? "Retention" : "Čuvanje snimaka"}</a>
+        <a href="#faq">{en ? "FAQ" : "Česta pitanja"}</a>
+      </nav>
+      <a class="btn" href={quoteHref}>{en ? "Request a quote" : "Zatražite ponudu"}</a>
+    </header>
+    <main>
+      <div class="wash">
+        <section class="grid">
+          <div>
+            <small>{en ? "Vehicle inspections / Video backup" : "Tehnički pregledi / Backup snimaka"}</small>
+            <h1>
+              {en ? "Can you retrieve footage" : "Možete li da vratite snimak"} <span>{en ? "from Tuesday at 10:24?" : "od utorka u 10:24?"}</span>
+            </h1>
+            <p class="intro">
+              {en ? "LAN-ICT developed software to collect vehicle inspection recordings. We can check whether your recorder supports offsite backup and whether a specific recording can be recovered." : "LAN-ICT je razvio softver za prikupljanje snimaka tehničkih pregleda. Proverite da li sa vašeg snimača možemo da napravimo udaljenu kopiju i vratimo traženi snimak."}
+            </p>
+            <a class="btn" href="#tok">{en ? "See how we test playback ↓" : "Kako se proverava snimak ↓"}</a>
+          </div>
+          <div class="screen">
+            <div class="row">
+              <b>{en ? "LANE 02" : "LINIJA 02"}</b>
+              {en ? "Example · 15 Dec 2026" : "Zamišljeni primer · 15.12.2026."}
+            </div>
+            <svg
+              viewBox="0 0 560 292"
+              role="img"
+              aria-label={en ? "Overhead view of a car in a vehicle inspection lane" : "Ilustracija automobila na liniji tehničkog pregleda, pogled odozgo"}
+            >
+              <defs>
+                <pattern id="tile" width="36" height="36" patternUnits="userSpaceOnUse">
+                  <rect width="36" height="36" fill="#27476b" stroke="#345375" />
+                </pattern>
+                <linearGradient id="paint" x2="0" y2="1">
+                  <stop stop-color="#7497c6" />
+                  <stop offset=".2" stop-color="#fff" />
+                  <stop offset=".55" stop-color="#e1efff" />
+                  <stop offset=".8" stop-color="#fff" />
+                  <stop offset="1" stop-color="#6488b4" />
+                </linearGradient>
+                <pattern
+                  id="bars"
+                  width="12"
+                  height="12"
+                  patternUnits="userSpaceOnUse"
+                  patternTransform="rotate(35)"
+                >
+                  <rect width="6" height="12" fill="#8fb6d8" />
+                </pattern>
+                <g id="track">
+                  <rect x="0" y="47" width="560" height="51" fill="#122e52" />
+                  <path stroke="#9ebbd9" stroke-width="3" d="M0 47H560M0 98H560" />
+                  <rect x="165" y="52" width="239" height="41" fill="url(#bars)" opacity=".4" />
+                  <path stroke="#49caff" stroke-dasharray="20 12" stroke-width="3" d="M0 34H560" />
+                </g>
+              </defs>
+              <rect width="560" height="292" fill="url(#tile)" />
+              <use href="#track" />
+              <use href="#track" transform="translate(0 292) scale(1 -1)" />
+              <path
+                d="M52 125l20 21-20 21m20-42 20 21-20 21m390-42 20 21-20 21m20-42 20 21-20 21"
+                stroke="#76caff"
+                stroke-width="5"
+                fill="none"
+              />
+              <g id="car" style="filter: drop-shadow(0 8px 6px #04132f99)">
+                <rect
+                  x="130"
+                  y="80"
+                  width="301"
+                  height="132"
+                  rx="40"
+                  fill="url(#paint)"
+                  stroke="#b2ceef"
+                  stroke-width="2"
+                />
+                <path
+                  fill="#0d2544"
+                  d="M180 102Q254 79 341 101Q357 146 341 191Q254 213 180 190Q165 146 180 102"
+                />
+                <path
+                  fill="url(#paint)"
+                  d="M205 104Q244 99 299 104Q310 146 299 188Q244 193 205 188Q197 146 205 104"
+                />
+                <path fill="#1c456a" d="M307 107l29-4q15 43 0 86l-29-4q10-39 0-78" />
+                <path
+                  stroke="#90afcf"
+                  fill="none"
+                  d="M352 104L399 107Q422 146 399 185L352 188M247 89v14m0 86v14"
+                />
+                <path
+                  stroke="#fff"
+                  stroke-linecap="round"
+                  stroke-width="9"
+                  d="M406 94l14 17m-14 87 14-17M329 88l-8-15m8 131-8 15"
+                />
+                <path stroke="#fa5561" stroke-width="7" d="M146 98l-9 18m9 78-9-18" />
+              </g>
+              <path
+                d="M120 88V65h24m270 0h24v23M120 204v23h24m270 0h24v-23"
+                fill="none"
+                stroke="#62eaff"
+                stroke-width="3"
+              />
+            </svg>
+            <div class="rail">
+              <input aria-label={en ? "Minute of the sample inspection" : "Minut zamišljenog pregleda"} type="range" min="0" max="30" value="14" />
+              <div>
+                10:10
+                <output>10:24</output>
+                10:40
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+      <section class="flow">
+        <small>{en ? "Offsite video backup" : "Udaljena kopija snimaka"}</small>
+        <h2>{en ? "What if you lose access to recordings at your centre?" : "Šta ako izgubite pristup snimcima u centru?"}</h2>
+        <p>{en ? "Serbia’s Ministry of the Interior may ask to see a specific inspection. Check whether you can find and play the entire recording even if your recorder is unavailable." : "Pri nadzoru MUP-a može vam zatrebati snimak konkretnog pregleda. Proverite da li možete da pronađete i otvorite ceo zapis čak i ako snimač više nije dostupan."}</p>
+        <div class="risks">
+          <article>
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+              aria-hidden="true"
+            >
+              <path d="M12 2 3 6v6q0 6 9 10 9-4 9-10V6Z M12 7v6m0 2v2" />
+            </svg>
+            <h3>{en ? "Ransomware" : "Ransomware napad"}</h3>
+            <p>
+              {en ? "If an attacker locks your local recordings, you can recover footage from an intact copy saved with LAN-ICT before the attack." : "Ako napadač zaključa lokalne snimke, za oporavak možete koristiti neoštećenu kopiju koju ste pre napada sačuvali kod LAN-ICT-a."}
+            </p>
+          </article>
+          <article>
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+              aria-hidden="true"
+            >
+              <path d="M2 10 12 2l10 8M5 8v6m14-6v6M2 16q3-3 6 0t6 0 6 0l2 1M2 21q3-3 6 0t6 0 6 0l2 1" />
+            </svg>
+            <h3>{en ? "Fire, flood or earthquake" : "Požar, poplava ili zemljotres"}</h3>
+            <p>
+              {en ? "A single incident can damage both the recorder and a nearby drive. We store your offsite copy outside your premises." : "Ista nepogoda može oštetiti i snimač i disk pored njega. Udaljenu kopiju čuvamo izvan vašeg objekta."}
+            </p>
+          </article>
+          <article>
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+              aria-hidden="true"
+            >
+              <path d="M7 10V7a5 5 0 0 1 10 0v3M4 10h16v12H4zM12 14v4" />
+            </svg>
+            <h3>{en ? "Equipment theft or damage" : "Krađa ili uništenje opreme"}</h3>
+            <p>
+              {en ? "If you lose the recorder, you can restore saved files to replacement equipment. Playback requires a compatible player." : "Ako ostanete bez snimača, sačuvane datoteke možete vratiti na zamensku opremu. Za reprodukciju je potreban kompatibilan plejer."}
+            </p>
+          </article>
+        </div>
+      </section>
+      <section class="grid band">
+        <div>
+          <small>{en ? "Ransomware protection" : "Zaštita od ransomware-a"}</small>
+          <h2>{en ? "How do we protect earlier copies?" : "Kako štitimo ranije kopije?"}</h2>
+        </div>
+        <div>
+          <p>
+            {en ? "The LAN-ICT upload account can add a new copy but cannot modify or delete earlier versions. This limits damage if someone takes control of the account." : "U LAN-ICT sistemu nalog za slanje može da doda novu kopiju, ali ne može da promeni ili obriše prethodne. Tako ograničavamo štetu ako napadač preuzme taj nalog."}
+          </p>
+          <br />
+          <p>
+            {en ? "We check access permissions for your system before connecting it. Recovery covers intact copies successfully transferred within the agreed retention period." : "Pre povezivanja proveravamo prava pristupa za vaš sistem. Oporavak obuhvata uspešno prenete, neoštećene kopije u okviru ugovorenog perioda čuvanja."}
+          </p>
+        </div>
+      </section>
+      <section class="flow" id="tok">
+        <small>{en ? "Before you sign up" : "Provera pre ugovaranja"}</small>
+        <h2>{en ? "From recorder to test restore" : "Od snimača do probnog vraćanja"}</h2>
+        <div class="steps">
+          <article>
+            <b>{en ? "01 / EXPORT" : "01 / IZVOZ"}</b>
+            <h3>{en ? "What can your recorder export?" : "Šta snimač može da izveze?"}</h3>
+            <p>
+              {en ? "We check the model, file format and whether the recorder saves files to a folder automatically or requires manual export. This determines how our software can collect them." : "Proveravamo model, format i da li snimač automatski čuva datoteke u folderu ili zahteva ručni izvoz. Od toga zavisi kako naš softver može da ih preuzme."}
+            </p>
+          </article>
+          <article>
+            <b>{en ? "02 / TRANSFER" : "02 / PRENOS"}</b>
+            <h3>{en ? "Will the backup finish in time?" : "Da li kopija stiže na vreme?"}</h3>
+            <p>
+              {en ? "Recordings are encrypted before transfer. We compare daily volume with measured upload speed and allow time for connection interruptions." : "Podaci se šifruju pre slanja na udaljenu lokaciju. Poredimo dnevnu količinu snimaka i izmerenu brzinu slanja, uz rezervu za prekide veze."}
+            </p>
+          </article>
+          <article>
+            <b>{en ? "03 / PLAYBACK" : "03 / REPRODUKCIJA"}</b>
+            <h3>{en ? "Can you play the recording?" : "Da li se snimak otvara?"}</h3>
+            <p>
+              {en ? "We select a test recording by date, time and lane. We restore it to another computer and check that the full inspection, number plates and timestamps are clear." : "Za probu biramo testni zapis po datumu, vremenu i liniji. Cilj je da ga vratimo na drugi računar i proverimo ceo tok pregleda, čitljivost tablica i vreme."}
+            </p>
+          </article>
+        </div>
+      </section>
+      <div class="wash" id="pravila">
+        <section class="grid faq">
+          <div>
+            <small>{en ? "Serbian Vehicle Inspection Rulebook · Article 40" : "Pravilnik o tehničkom pregledu vozila · član 40"}</small>
+            <h2>{en ? "What is required in Serbia?" : "Šta je obavezno?"}</h2>
+            <p>
+              {en ? "The centre must make a backup by the end of the following day and keep it for one year from the recording date on a medium independent of the recorder’s working memory." : "Centar mora da napravi sigurnosnu kopiju do kraja narednog dana i da je čuva godinu dana od nastanka zapisa na medijumu nezavisnom od radne memorije snimača."}
+            </p>
+            <b>{en ? "Article 40 does not require a separate location." : "Član 40 ne zahteva drugu lokaciju."}</b>
+          </div>
+          <div id="faq">
+            <small>{en ? "FAQ" : "Česta pitanja"}</small>
+            <details open>
+              <summary>{en ? "What happens if a transfer stops?" : "Šta ako se prenos prekine?"}</summary>
+              <p>
+                {en ? "Check the last successful transfer and upload any missing files. Keep an independent local copy so a connection outage does not put the backup deadline at risk." : "Proverite poslednji uspešan prenos i dopunite kopije koje nedostaju. Sačuvajte nezavisnu lokalnu kopiju kako prekid internet veze ne bi ugrozio rok za izradu kopije."}
+              </p>
+            </details>
+            <details>
+              <summary>{en ? "How much storage does one lane need?" : "Koliko prostora treba za jednu liniju?"}</summary>
+              <p>
+                {en ? "For example, 20 GB per day for 365 days requires 7.3 TB before adding spare capacity. We measure the actual volume across all lanes. Published packages cover up to 15 TB." : "Zamišljeni primer sa 20 GB dnevno tokom 365 dana daje 7,3 TB bez rezerve. Za procenu merimo stvarnu količinu sa svih linija. Gornja granica ponude je 15 TB."}
+              </p>
+            </details>
+            <details>
+              <summary>{en ? "What if playback requires a specific player?" : "Šta ako je potreban poseban plejer?"}</summary>
+              <p>
+                {en ? "We check whether the player is available and works on a second computer. Support for a particular recorder and the recovery time depend on these tests." : "Proveravamo da li je plejer dostupan i da li radi na drugom računaru. Podrška za konkretan snimač i rok vraćanja zavise od rezultata provere."}
+              </p>
+            </details>
+            <details>
+              <summary>{en ? "Can inspections continue if the recorder stops?" : "Da li mogu da radim ako snimač stane?"}</summary>
+              <p>
+                {en ? "No. Under Article 37 of the Serbian rulebook, inspections must stop while the video system is down. A backup cannot replace live recording." : "Ne. Prema članu 37 Pravilnika, pregled ne sme da se obavlja dok video-sistem ne radi. Rezervna kopija ne može da zameni snimanje."}
+              </p>
+            </details>
+          </div>
+        </section>
+      </div>
+      <section class="flow">
+        <small>{en ? "Assessment for your centre" : "Procena za vaš centar"}</small>
+        <h2>{en ? "Start with your recorder model." : "Počnite od modela snimača."}</h2>
+        <p>{en ? "Technical details are enough for an initial assessment. Do not send footage, licence plate numbers or passwords." : "Za prvi razgovor dovoljni su tehnički podaci. Ne šaljite snimke, tablice ili lozinke."}</p>
+        <a class="btn" href={quoteHref}>{en ? "Request a quote" : "Zatražite ponudu"}</a>
+      </section>
+    </main>
+    <footer>
+      LAN-ICT &nbsp; / &nbsp; ebackup.pro
+      <b><a href={quoteHref}>{en ? "Contact" : "Kontakt"}</a></b>
+    </footer>
+    <script is:inline>
+      const slider = document.querySelector("[type=range]");
+      slider.oninput = () => {
+        let t = +slider.value;
+        document.querySelector("output").textContent = "10:" + (10 + t);
+        document.querySelector("#car").setAttribute("transform", "translate(" + (t - 14) * 4 + ",0)");
+      };
+    </script>
+  </body>
+</html>

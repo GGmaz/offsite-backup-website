@@ -1,5 +1,8 @@
 ---
+import Audience from '../../components/Audience.astro';
 import HomePage from '../../components/HomePage.astro';
 import { en } from '../../content/en';
 ---
-<HomePage content={en} locale="en" />
+<HomePage content={en} locale="en">
+  <Audience slot="audience" locale="en" />
+</HomePage>

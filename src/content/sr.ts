@@ -10,7 +10,7 @@ export const sr: Content = {
   nav: ["O usluzi", "Tehničke specifikacije", "Paketi i cene", "Česta pitanja"],
   quote: "Zatražite ponudu",
   hero: {
-    displayTitle: "DATA BACKUP",
+    displayTitle: "Backup podataka za firme",
     how: "Pogledajte kako funkcioniše",
     mobileHow: "Kako funkcioniše",
     mobilePricing: "Paketi i cene",

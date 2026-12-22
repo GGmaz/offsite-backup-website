@@ -8,7 +8,7 @@ interface Props {
   en?: boolean;
   topic: 'ransomware' | 'katastrofa';
   content: {
-    name: string; first: string; accent: string; subtitle: string; prompt: string;
+    name: string; headline: string; first: string; accent: string; subtitle: string; prompt: string;
     buttons: string[]; messages: string[]; initial: number; heading: string;
     steps: string[][]; focus: string; note: string; faq: string[][];
   }
@@ -32,7 +32,7 @@ const title = `${c.name} | LAN-ICT`;
 </head>
 <body>
 <header>
-  <a href={path(en ? 'en/' : '')} aria-label={en ? 'LAN-ICT home' : 'LAN-ICT početna'}><strong><img src={path("images/lan-ict-logo.png")} alt="" />LAN-ICT</strong></a>
+  <a href={path(en ? 'en/' : '')} aria-label={en ? 'LAN-ICT home' : 'LAN-ICT početna'}><strong><img src={path("images/lan-ict-logo-160.webp")} width="160" height="149" alt="" />LAN-ICT</strong></a>
   <nav><a href="#tok">{en ? 'Recovery plan' : 'Plan oporavka'}</a><a href="#faq">{en ? 'FAQ' : 'Česta pitanja'}</a></nav>
   <a class="btn" href={quoteHref}>{en ? 'Request a quote' : 'Zatražite ponudu'}</a>
 </header>
@@ -40,7 +40,8 @@ const title = `${c.name} | LAN-ICT`;
   <div class="wash"><section class="grid">
     <div>
       <small>LAN-ICT &nbsp; / &nbsp; {c.name}</small>
-      <h1>{c.first}{' '}<span>{c.accent}</span></h1>
+      <h1>{c.headline}</h1>
+      <p class="scenario-question">{c.first}{' '}{c.accent}</p>
       <p class="intro">{c.subtitle}</p>
       <a href="#tok" class="btn">{en ? 'View the recovery plan' : 'Pogledajte plan oporavka'} &nbsp; ↓</a>
     </div>

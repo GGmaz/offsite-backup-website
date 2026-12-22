@@ -13,7 +13,7 @@ const ids = ['about', 'technical', 'pricing', 'faq'];
 ---
 <header class="header">
   <div class="container header-inner">
-    <a class="wordmark" href={pagePath(locale)} aria-label={site.name}><span class="brand-lockup"><img class="brand-logo" src={path('images/lan-ict-logo.png')} width="573" height="533" alt="" /><span class="brand-type"><span>LAN-ICT</span><small>OFFSITE DATA BACKUP</small></span></span></a>
+    <a class="wordmark" href={pagePath(locale)} aria-label={site.name}><span class="brand-lockup"><img class="brand-logo" src={path('images/lan-ict-logo-160.webp')} width="160" height="149" alt="" /><span class="brand-type"><span>LAN-ICT</span><small>OFFSITE DATA BACKUP</small></span></span></a>
     <button class="menu-toggle" hidden aria-expanded="false" aria-controls="main-nav" data-open={c.menu} data-close={c.close}>{c.menu}<span aria-hidden="true">☰</span></button>
     <nav id="main-nav" aria-label={c.navLabel}>
       <div class="nav-links">{ids.map((id, i) => <a href={`#${id}`}>{c.nav[i]}</a>)}</div>

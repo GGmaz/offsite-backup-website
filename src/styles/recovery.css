@@ -1,11 +1,16 @@
 @font-face {
   font-family: I;
+  font-weight: 100 900;
   src: url(/fonts/inter-latin.woff2);
+  font-display: swap;
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
 }
 @font-face {
   font-family: I;
+  font-weight: 100 900;
   src: url(/fonts/inter-latin-ext.woff2);
-  unicode-range: U+0100-024F;
+  font-display: swap;
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
 }
 * {
   box-sizing: border-box;
@@ -39,6 +44,7 @@ header {
 }
 img {
   width: 51px;
+  height: auto;
   vertical-align: middle;
   margin-right: 10px;
 }
@@ -114,6 +120,14 @@ span {
 p {
   color: #465e7b;
   margin: 12px 0 24px;
+}
+.scenario-question {
+  color: #075ee6;
+  font-size: clamp(18px, 2vw, 24px);
+  font-weight: 650;
+  line-height: 1.3;
+  margin: 0 0 12px;
+  text-wrap: balance;
 }
 .intro {
   font-size: 18px;
@@ -262,7 +276,9 @@ footer {
 }
 
 h1 {
-  font-size: clamp(39px, 4.4vw, 66px);
+  font-size: clamp(38px, 4.15vw, 61px);
+  text-wrap: balance;
+  overflow-wrap: break-word;
 }
 .grid {
   gap: 5%;
@@ -373,7 +389,7 @@ button:focus-visible {
     font-size: 11px;
   }
   h1 {
-    font-size: clamp(35px, 9vw, 51px);
+    font-size: clamp(30px, 8vw, 46px);
   }
   .night .grid {
     padding: 40px 0;

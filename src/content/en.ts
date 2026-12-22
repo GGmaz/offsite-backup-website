@@ -10,7 +10,7 @@ export const en: Content = {
   nav: ["About the service", "Technical specifications", "Pricing", "FAQ"],
   quote: "Request a quote",
   hero: {
-    displayTitle: "DATA BACKUP",
+    displayTitle: "Offsite data backup for businesses",
     how: "See how it works",
     mobileHow: "How it works",
     mobilePricing: "Packages & pricing",

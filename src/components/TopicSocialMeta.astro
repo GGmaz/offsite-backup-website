@@ -1,0 +1,10 @@
+---
+import { absolute, path } from '../config/site';
+interface Props { title: string; description: string; canonical: string; en: boolean }
+const { title, description, canonical, en } = Astro.props;
+---
+<meta property="og:type" content="website" />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:image" content={absolute(path(`social-preview-${en ? 'en' : 'sr'}.png`))} />
+<meta property="og:url" content={canonical} />

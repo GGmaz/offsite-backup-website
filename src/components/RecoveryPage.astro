@@ -1,5 +1,6 @@
 ---
 import TopicLinks from './TopicLinks.astro';
+import TopicSocialMeta from './TopicSocialMeta.astro';
 import { topicUrls } from '../config/topics';
 import { absolute, path } from '../config/site';
 import '../styles/recovery.css';
@@ -15,17 +16,18 @@ interface Props {
 const {en = false, content: c, topic} = Astro.props;
 const quoteHref = path((en ? 'en/' : '') + '?' + new URLSearchParams({ upit: topic }) + '#contact');
 const canonical = absolute(Astro.url.pathname);
+const title = `${c.name} | LAN-ICT`;
 ---
 <!doctype html>
 <html lang={en ? 'en' : 'sr-Latn'}>
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>{c.name} | LAN-ICT</title>
+  <title>{title}</title>
   <meta name="description" content={c.subtitle} />
   <link rel="canonical" href={canonical} />
     <TopicLinks urls={topicUrls(topic)} />
-  <meta property="og:url" content={canonical} />
+  <TopicSocialMeta {title} description={c.subtitle} {canonical} {en} />
   <link rel="icon" href={path("favicon.png")} />
 </head>
 <body>

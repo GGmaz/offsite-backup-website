@@ -1,12 +1,17 @@
 ---
 import RestoreSimulation from './RestoreSimulation.astro';
 import TopicLinks from './TopicLinks.astro';
+import TopicSocialMeta from './TopicSocialMeta.astro';
 import { topicUrls } from '../config/topics';
 import { absolute, path } from '../config/site';
 interface Props { en: boolean }
 const { en } = Astro.props;
 const quoteHref = path((en ? 'en/' : '') + '?upit=tehnicki-pregled#contact');
 const canonical = absolute(Astro.url.pathname);
+const title = `${en ? 'Vehicle inspection video backup' : 'Backup snimaka tehničkog pregleda'} | LAN-ICT`;
+const description = en
+  ? "See how LAN-ICT backs up vehicle inspection footage offsite and tests recovery after an attack, theft or fire."
+  : "Proverite kako LAN-ICT prikuplja i čuva snimke tehničkog pregleda van centra i šta je potrebno za vraćanje snimka posle napada, krađe ili požara.";
 ---
 <!doctype html>
 <html lang={en ? 'en' : 'sr-Latn'}>
@@ -15,13 +20,10 @@ const canonical = absolute(Astro.url.pathname);
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <link rel="canonical" href={canonical} />
     <TopicLinks urls={topicUrls('inspection')} />
-    <meta property="og:url" content={canonical} />
+    <TopicSocialMeta {title} {description} {canonical} {en} />
     <link rel="icon" href={path("favicon.png")} />
-    <meta
-      name="description"
-      content={en ? "See how LAN-ICT backs up vehicle inspection footage offsite and tests recovery after an attack, theft or fire." : "Proverite kako LAN-ICT prikuplja i čuva snimke tehničkog pregleda van centra i šta je potrebno za vraćanje snimka posle napada, krađe ili požara."}
-    />
-    <title>{en ? 'Vehicle inspection video backup' : 'Backup snimaka tehničkog pregleda'} | LAN-ICT</title>
+    <meta name="description" content={description} />
+    <title>{title}</title>
     <style is:global>
       @font-face {
         font-family: I;

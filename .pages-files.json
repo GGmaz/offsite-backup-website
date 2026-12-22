@@ -1,7 +1,9 @@
 [
   "CNAME",
-  "_astro/HomePage.CmSzcbyR.css",
+  "_astro/HomePage.Ceret_-Z.css",
+  "_astro/RecoveryPage.Bzvtl1WE.css",
   "apple-touch-icon.png",
+  "backup-snimaka-tehnickog-pregleda/index.html",
   "en/index.html",
   "favicon.ico",
   "favicon.png",
@@ -19,13 +21,18 @@
   "images/reference-potens.png",
   "images/reference-put-invest.png",
   "images/reference-stan-invest.png",
+  "images/risk-disaster.webp",
+  "images/risk-ransomware.webp",
+  "images/risk-theft.webp",
   "images/security-hero.webp",
   "images/support-desk.webp",
   "images/web.png",
   "index-en.html",
   "index.html",
+  "oporavak-podataka-posle-katastrofe/index.html",
   "robots.txt",
   "sitemap.xml",
   "social-preview-en.png",
-  "social-preview-sr.png"
+  "social-preview-sr.png",
+  "zastita-podataka-od-ransomware-napada/index.html"
 ]

@@ -1,0 +1,67 @@
+---
+import RecoveryPage from '../components/RecoveryPage.astro';
+const content = {
+  "name": "Zaštita od ransomware-a",
+  "first": "Fajlovi su zaključani.",
+  "accent": "Koja kopija je čista?",
+  "subtitle": "LAN-ICT čuva šifrovane kopije van vaše firme. Ako ransomware zaključa lokalne fajlove, ranija, proverena verzija može biti polazna tačka za oporavak.",
+  "buttons": [
+    "06:00",
+    "09:00",
+    "11:00"
+  ],
+  "messages": [
+    "Kopija iz 06:00 je starija opcija za proveru. Ako je ispravna, i dalje treba utvrditi koje su izmene nastale posle nje.",
+    "Kopija iz 09:00 prethodi prvim vidljivim promenama u 10:15. Napad je možda počeo ranije, pa ovu verziju prvo treba proveriti.",
+    "Kopija iz 11:00 može već sadržati zaključane fajlove. Uporedite je sa ranijim verzijama pre odluke o vraćanju."
+  ],
+  "steps": [
+    [
+      "Utvrdite kada je napad počeo",
+      "Sa IT timom izdvojite pogođene uređaje i proverite kada su fajlovi počeli da se menjaju. Vreme prve prijave je samo početni trag."
+    ],
+    [
+      "Proverite raniju kopiju",
+      "U izdvojenom okruženju proverite bezbednost i sadržaj kopije. Otvorite važne dokumente i proverite podatke u aplikaciji koja ih koristi."
+    ],
+    [
+      "Vratite podatke po prioritetu",
+      "Kada IT tim potvrdi da je okruženje bezbedno, prvo vratite podatke potrebne za rad. Evidentirajte izmene koje nedostaju."
+    ]
+  ],
+  "focus": "Šta ako napadač preuzme nalog za backup?",
+  "note": "U LAN-ICT sistemu nalog za slanje može da dodaje nove kopije, ali nema dozvolu da menja ili briše ranije sačuvane verzije. Ograničavanje tih prava smanjuje rizik da napad sa računara u firmi uništi i prethodne kopije.",
+  "faq": [
+    [
+      "Da li backup sprečava napad?",
+      "Ne. Udaljena kopija pomaže pri oporavku podataka. Ne sprečava upad ili krađu informacija."
+    ],
+    [
+      "Koliko unazad mogu da vratim fajlove?",
+      "Zavisi od ugovorenog perioda čuvanja i uspešnih prenosa. Ako napad dugo ostane neprimećen, starija ispravna verzija može već biti van tog perioda."
+    ],
+    [
+      "Možemo li da proverimo oporavak unapred?",
+      "Predložite probu sa testnim dokumentima. Dogovorite ko ima ključ, gde se vraćaju podaci i kako se proverava da li ih aplikacija otvara."
+    ]
+  ],
+  "check": [
+    "Najvažnije aplikacije i vrste fajlova",
+    "Dnevna količina izmenjenih podataka",
+    "Koliko dugo treba čuvati prethodne verzije",
+    "Ko odobrava vraćanje i ko čuva ključ",
+    "Koliki prekid rada firma može da podnese"
+  ],
+  "initial": 1,
+  "heading": "Koju verziju podataka vratiti?",
+  "prompt": "Izaberite kopiju"
+};
+---
+<RecoveryPage content={content}><svg viewBox="0 0 560 285" aria-hidden="true"><rect x="30" y="31" width="500" height="86" rx="14" fill="#091e3b" stroke="#5a789a"/>
+<g fill="none" stroke="#ffb483" stroke-width="3"><rect x="55" y="67" width="30" height="24" rx="4"/><path d="M61 67v-7a9 9 0 0 1 18 0v7M70 76v7"/></g>
+<text x="109" y="66" class="big">Lokalni fajlovi zaključani</text><text x="109" y="90">Prva primećena promena u 10:15</text>
+<path d="M69 117v36h422" stroke="#71b9fd" stroke-width="2" fill="none" stroke-dasharray="5 5"/>
+<g id="pick" transform="translate(186 0)"><rect x="27" y="174" width="134" height="81" rx="12" fill="#20528b" stroke="#78d6ff" stroke-width="2"/></g>
+<g fill="#6de5ce"><circle cx="94" cy="153" r="6"/><circle cx="280" cy="153" r="6"/><circle cx="466" cy="153" r="6" fill="#ffbc94"/></g>
+<g text-anchor="middle"><text x="94" y="208" class="big">06:00</text><text x="280" y="208" class="big">09:00</text><text x="466" y="208" class="big">11:00</text>
+<text x="94" y="232" class="on">Sačuvano</text><text x="280" y="232" class="on">Sačuvano</text><text x="466" y="232" class="hot">Sumnjivo</text></g></svg></RecoveryPage>

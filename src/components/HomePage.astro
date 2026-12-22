@@ -1,6 +1,7 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
 import Header from './Header.astro';
+import RiskCards from './RiskCards.astro';
 import Hero from './Hero.astro';
 import ServiceCards from './ServiceCards.astro';
 import ServiceOverview from './ServiceOverview.astro';
@@ -16,4 +17,14 @@ import type { Locale } from '../config/site';
 interface Props { content: Content; locale: Locale }
 const { content, locale } = Astro.props;
 ---
-<SiteLayout content={content} locale={locale}><Header content={content} locale={locale} /><main id="main"><Hero content={content} /><ServiceCards content={content} /><ServiceOverview content={content} /><Benefits content={content} /><TechnicalSpecs content={content} /><slot name="audience" /><Pricing content={content} /><FAQ content={content} /><References content={content} /><Contact content={content} /></main><Footer content={content} locale={locale} /></SiteLayout>
+<SiteLayout content={content} locale={locale}><Header content={content} locale={locale} /><main id="main"><Hero content={content} />
+  {locale === 'sr' ? <RiskCards /> : <ServiceCards content={content} />}
+  <ServiceOverview content={content} />
+  {locale === 'en' && <Benefits content={content} />}
+  <slot name="audience" />
+  <TechnicalSpecs content={content} />
+  <Pricing content={content} />
+  {locale === 'sr' && <References content={content} />}
+  <FAQ content={content} />
+  {locale === 'en' && <References content={content} />}
+  <Contact content={content} /></main><Footer content={content} locale={locale} /></SiteLayout>

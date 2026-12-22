@@ -1,0 +1,99 @@
+---
+import { absolute, path } from '../config/site';
+import '../styles/recovery.css';
+interface Props {
+  content: {
+    name: string; first: string; accent: string; subtitle: string; prompt: string;
+    buttons: string[]; messages: string[]; initial: number; heading: string;
+    steps: string[][]; focus: string; note: string; faq: string[][]; check: string[];
+  }
+}
+const {content: c} = Astro.props;
+const canonical = absolute(Astro.url.pathname);
+---
+<!doctype html>
+<html lang="sr-Latn">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>{c.name} | LAN-ICT</title>
+  <meta name="description" content={c.subtitle} />
+  <link rel="canonical" href={canonical} />
+  <meta property="og:url" content={canonical} />
+  <link rel="icon" href={path("favicon.png")} />
+</head>
+<body>
+<header>
+  <a href={path()} aria-label="LAN-ICT početna"><strong><img src={path("images/lan-ict-logo.png")} alt="" />LAN-ICT</strong></a>
+  <nav><a href="#tok">Plan oporavka</a><a href="#faq">Česta pitanja</a></nav>
+  <button class="btn" data-open>Priprema za procenu ↗</button>
+</header>
+<main>
+  <div class="wash"><section class="grid">
+    <div>
+      <small>LAN-ICT &nbsp; / &nbsp; {c.name}</small>
+      <h1>{c.first}{' '}<span>{c.accent}</span></h1>
+      <p class="intro">{c.subtitle}</p>
+      <a href="#tok" class="btn">Pogledajte plan oporavka &nbsp; ↓</a>
+    </div>
+    <div class="screen">
+      <div class="row"><b>{c.prompt}</b>Zamišljeni primer</div>
+      <slot />
+      <div class="widget">
+        <div class="tabs" role="group" aria-label={c.prompt}>
+          {c.buttons.map((label,i) => <button data-message={c.messages[i]} aria-pressed={i === c.initial}>{label}</button>)}
+        </div>
+        <p aria-live="polite">{c.messages[c.initial]}</p>
+      </div>
+    </div>
+  </section></div>
+  <section class="flow" id="tok">
+    <small>Plan oporavka</small><h2>{c.heading}</h2>
+    <div class="steps">{c.steps.map(([title, text],i) => <article><b>0{i+1}</b><h3>{title}</h3><p>{text}</p></article>)}</div>
+  </section>
+  <div class="night"><section class="grid">
+    <div><small>Pre incidenta</small><h2>{c.focus}</h2></div><p>{c.note}</p>
+  </section></div>
+  <section class="grid faq" id="faq">
+    <div><small>Česta pitanja</small><h2>Šta očekivati od udaljene kopije?</h2></div>
+    <div>{c.faq.map(([question,answer],i) => <details open={i===0}><summary>{question}</summary><p>{answer}</p></details>)}</div>
+  </section>
+  <div class="wash"><section class="flow">
+    <small>Procena za vašu firmu</small><h2>Šta prvo mora da proradi?</h2>
+    <p>Pripremite se za razgovor sa LAN-ICT timom. Za početnu procenu nisu potrebni fajlovi ili lozinke.</p>
+    <button data-open>Pripremite podatke za procenu ↗</button>
+  </section></div>
+</main>
+<footer>LAN-ICT &nbsp; / &nbsp; ebackup.pro <a href={path('#contact')}>Kontakt</a></footer>
+<dialog aria-labelledby="label">
+  <small>Kontrolna lista</small><h2 id="label">Podaci za procenu</h2>
+  {c.check.map(item => <label><input type="checkbox" /> {item}</label>)}
+  <p>Oznake ostaju na ovoj stranici. Podaci se ne šalju.</p>
+  <a href={path('#contact')}>Zatražite procenu →</a>
+  <button id="close">Zatvori</button>
+</dialog>
+<script>
+  const dialog = document.querySelector('dialog')!;
+  document.querySelectorAll('[data-open]').forEach(b => b.addEventListener('click', () => dialog.showModal()));
+  document.getElementById('close')!.addEventListener('click', () => dialog.close());
+  const tabs = [...document.querySelectorAll<HTMLButtonElement>('.tabs button')];
+  const scenario = document.getElementById('scenario');
+  const hashes = ['poplava', 'pozar', 'kradja', 'zemljotres'];
+  function select(i: number) {
+    tabs.forEach((b,j) => b.setAttribute('aria-pressed',String(i===j)));
+    document.querySelector('.widget p')!.textContent = tabs[i].dataset.message!;
+    document.getElementById('pick')?.setAttribute('transform', 'translate(' + 186*i + ' 0)');
+    if (scenario) scenario.textContent = ['Poplava u firmi','Požar u firmi','Krađa opreme','Zemljotres'][i];
+  }
+  tabs.forEach((b,i) => b.addEventListener('click', () => {
+    select(i);
+    if (scenario) history.replaceState(null, '', '#' + hashes[i]);
+  }));
+  if (scenario) {
+    const sync = () => select(Math.max(0, hashes.indexOf(location.hash.slice(1))));
+    sync();
+    window.addEventListener('hashchange', sync);
+  }
+</script>
+</body>
+</html>

@@ -1,3 +1,5 @@
+import { path } from '../config/site';
+
 export const audiences = {
   eyebrow: "LAN-ICT BACKUP",
   title: "Za koga je namenjen naš backup?",
@@ -6,8 +8,8 @@ export const audiences = {
       icon: "video",
       title: "Tehnički pregledi",
       text: "Za preuzimanje snimaka tehničkog pregleda razvili smo poseban softver. Recite nam koliko snimaka nastaje dnevno i koliko dugo ih čuvate da bismo procenili potreban prostor.",
-      action: "Zatražite procenu prostora",
-      href: "#contact",
+      action: "Backup snimaka tehničkog pregleda",
+      href: path("backup-snimaka-tehnickog-pregleda/"),
     },
     {
       icon: "shield",

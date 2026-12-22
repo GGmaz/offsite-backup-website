@@ -1,0 +1,116 @@
+---
+import Icon from './Icon.astro';
+import { path } from '../config/site';
+const cards = [
+  {
+    scene: 'ransomware',
+    title: 'Ransomware napad',
+    text: 'Ako napad zaključa fajlove, oporavak možete započeti od ranije, neoštećene kopije.',
+    link: 'zastita-podataka-od-ransomware-napada/',
+    action: 'Kako izabrati kopiju',
+  },
+  {
+    scene: 'disaster',
+    title: 'Požar, poplava ili zemljotres',
+    text: 'Čak i ako stradaju i server i lokalni disk, LAN-ICT čuva udaljenu kopiju van vašeg objekta.',
+    link: 'oporavak-podataka-posle-katastrofe/',
+    action: 'Pogledajte plan oporavka',
+  },
+  {
+    scene: 'theft',
+    title: 'Krađa opreme',
+    text: 'Ako ostanete bez računara, sačuvane podatke možete vratiti na zamensku opremu.',
+    link: 'oporavak-podataka-posle-katastrofe/#kradja',
+    action: 'Šta posle krađe',
+  },
+];
+---
+<section class="container risks" aria-labelledby="risks-heading">
+  <p class="eyebrow">Zaštita poslovnih podataka</p>
+  <h2 id="risks-heading">Šta ako već sutra ostanete bez poslovnih podataka?</h2>
+  <div class="risk-grid">
+    {cards.map(card => (
+      <a href={path(card.link)}>
+        <svg class="scene" viewBox="0 0 108 84" fill="none" stroke="#1766b4" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="52" cy="42" r="40" fill="#d9edff" stroke="none" />
+          <path d="M90 15h8m-4-4v8M6 39h6m-3-3v6" stroke="#80c8f4" stroke-width="2" />
+          {card.scene === 'ransomware' && (
+            <g>
+              <rect x="20" y="21" width="61" height="41" rx="4" fill="white" />
+              <path d="M27 28h47v27H27zM12 62h77l-6 7H18Z" fill="#cce9ff" />
+              <path d="M34 37h15m-15 8h9" stroke="#5ca9e3" />
+              <path d="M64 47v-7a10 10 0 0 1 20 0v7" stroke-width="4" />
+              <rect x="58" y="46" width="32" height="25" rx="5" fill="#1674cf" />
+              <circle cx="74" cy="56" r="3" fill="white" stroke="none" />
+              <path d="M74 56v6" stroke="white" />
+            </g>
+          )}
+          {card.scene === 'disaster' && (
+            <g>
+              <path d="M23 59V33l28-20 28 20v26" fill="white" />
+              <path d="M16 37 51 11l35 26" stroke-width="4" />
+              <rect x="36" y="32" width="27" height="12" rx="2" fill="#cce9ff" />
+              <rect x="36" y="46" width="27" height="12" rx="2" fill="#cce9ff" />
+              <path d="M42 38h4m-4 14h4" />
+              <path d="M14 60q8-7 16 0t16 0 16 0 16 0 16 0M22 69q8-7 16 0t16 0 16 0 16 0" stroke="#2696da" stroke-width="3.5" />
+            </g>
+          )}
+          {card.scene === 'theft' && (
+            <g>
+              <path d="M12 30h19M6 41h20m-11 11h16" stroke="#68b9ed" stroke-width="3" />
+              <rect x="34" y="18" width="50" height="49" rx="5" fill="white" />
+              <rect x="41" y="25" width="36" height="14" rx="2" fill="#cce9ff" />
+              <path d="M48 32h10m-15 16h13m-13 8h7" />
+              <circle cx="79" cy="56" r="17" fill="#1674cf" />
+              <path d="M72 56h14" stroke="white" stroke-width="3.5" />
+            </g>
+          )}
+        </svg>
+        <h3>{card.title}</h3>
+        <p>{card.text}</p>
+        <span>{card.action}<span class="arrow"><Icon name="arrow" size={16} /></span></span>
+      </a>
+    ))}
+  </div>
+</section>
+<style>
+  .risks { padding-top: clamp(2.5rem, 5vw, 4.5rem); }
+  h2 { max-width: 31ch; text-wrap: balance; }
+  .risk-grid {
+    display: grid;
+    margin-top: clamp(1.25rem, 3vw, 2rem);
+    gap: clamp(.85rem, 1.5vw, 1.3rem);
+  }
+  a {
+    display: grid;
+    grid-template-columns: clamp(4.5rem, 17vw, 6.5rem) 1fr;
+    column-gap: clamp(.9rem, 3vw, 1.75rem);
+    padding: clamp(1.15rem, 3.6vw, 2rem);
+    text-decoration: none;
+    align-content: start;
+    border-radius: 1rem;
+    border: 1px solid #cbdff5;
+    background: linear-gradient(145deg, #eff7ff, #fff 80%);
+    box-shadow: 0 5px 14px #073e800d;
+    transition: border-color .18s, box-shadow .18s;
+  }
+  .scene { width: 100%; grid-row: 1 / 4; }
+  h3 { font-size: clamp(1.15rem, 1.55vw, 1.4rem); font-weight: 700; line-height: 1.25; margin: 0; }
+  a p { margin: .5rem 0 .9rem; color: var(--muted); font-size: .94rem; line-height: 1.55; }
+  a > span { display: flex; align-items: center; gap: .5rem; font-size: .94rem; font-weight: 650; color: var(--blue-dark); }
+  .arrow { display: grid; place-items: center; width: 1.55rem; height: 1.55rem; border-radius: 50%; color: white; background: var(--blue); }
+  a:is(:hover, :focus-visible) { border-color: #78b1eb; box-shadow: 0 6px 20px #073e801a; }
+  a:is(:hover, :focus-visible) > span { text-decoration: underline; text-underline-offset: 4px; }
+  @media (max-width: 27rem) {
+    a { grid-template-columns: 3.9rem 1fr; align-items: center; }
+    .scene { grid-row: 1; }
+    a p, a > span { grid-column: 1 / -1; }
+  }
+  @media (min-width: 54rem) {
+    .risk-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    a { display: flex; flex-direction: column; padding: clamp(1.4rem, 2.4vw, 2.25rem); }
+    .scene { width: 6.7rem; margin: 0 0 1.15rem -.45rem; }
+    a p { margin: .75rem 0 1.4rem; }
+    a > span { margin-top: auto; }
+  }
+</style>

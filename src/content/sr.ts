@@ -33,8 +33,8 @@ export const sr: Content = {
   },
   about: {
     eyebrow: "PRILAGOĐENO VAŠEM POSLOVANJU",
-    title: "Druga kopija. Pouzdaniji plan oporavka.",
-    text: "Udaljena kopija pomaže u oporavku podataka kada vaša oprema ili primarna lokacija nisu dostupne. Mi upravljamo backup sistemom i održavamo opremu. Uslugu prilagođavamo vašim podacima i potrebnom periodu čuvanja. Sistem je osmišljen da smanji rizik od gubitka podataka usled kvara opreme, požara, krađe ili napada virusa, uz garantovano čuvanje podataka u skladu sa ugovorenim periodom.",
+    title: "Kako funkcioniše udaljeni backup?",
+    text: "LAN-ICT održava opremu i upravlja rezervnim kopijama. Zajedno dogovaramo raspored prenosa, period čuvanja i pristup ključu za oporavak. Preporučujemo da zadržite i nezavisnu lokalnu kopiju.",
     steps: [
       {
         title: "Podešavanje",

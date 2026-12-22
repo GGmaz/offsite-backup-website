@@ -1,0 +1,404 @@
+@font-face {
+  font-family: I;
+  src: url(/fonts/inter-latin.woff2);
+}
+@font-face {
+  font-family: I;
+  src: url(/fonts/inter-latin-ext.woff2);
+  unicode-range: U+0100-024F;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font:
+    16px/1.6 I,
+    Arial;
+  color: #0c2549;
+}
+header,
+section,
+footer {
+  width: min(1160px, 90%);
+  margin: auto;
+}
+header,
+nav,
+.row,
+footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 22px;
+}
+header {
+  height: 86px;
+  font-size: 14px;
+  font-weight: 600;
+}
+img {
+  width: 51px;
+  vertical-align: middle;
+  margin-right: 10px;
+}
+strong {
+  font-size: 21px;
+  letter-spacing: -1px;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+nav a:hover,
+summary:hover {
+  color: #1363ee;
+}
+.btn,
+button {
+  display: inline-block;
+  color: white;
+  background: #075ee6;
+  border-radius: 40px;
+  padding: 14px 23px;
+  font: 600 15px I;
+  cursor: pointer;
+  border: none;
+}
+.btn:hover,
+button:hover {
+  background: #064ab1;
+}
+header .btn {
+  padding: 11px 18px;
+  font-size: 14px;
+}
+.wash {
+  background:
+    radial-gradient(ellipse at 85% 50%, #c6e3ff, transparent 55%),
+    linear-gradient(115deg, #f8fbff, #e7f3ff);
+  border-block: 1px solid #deebfa;
+}
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 6%;
+  padding: 80px 0;
+}
+small {
+  display: block;
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  color: #0859c8;
+}
+h1,
+h2,
+h3 {
+  line-height: 1.08;
+  letter-spacing: -0.05em;
+  margin: 20px 0;
+}
+h1 {
+  font-size: clamp(43px, 4.65vw, 69px);
+}
+span {
+  color: #075ee6;
+}
+p {
+  color: #465e7b;
+  margin: 12px 0 24px;
+}
+.intro {
+  font-size: 18px;
+  max-width: 485px;
+}
+.screen {
+  border: 6px solid white;
+  box-shadow: 0 26px 55px #104c9730;
+  border-radius: 25px;
+  background: #081f40;
+  color: white;
+  overflow: hidden;
+}
+.row {
+  padding: 17px 22px;
+  font-size: 13px;
+  gap: 5px;
+}
+.row b {
+  color: #8ddcff;
+}
+svg {
+  display: block;
+  width: 100%;
+}
+.rail {
+  padding: 16px 22px 19px;
+  font: 13px monospace;
+  color: #c9dcff;
+}
+input[type="range"] {
+  display: block;
+  width: 100%;
+  margin: 0 0 10px;
+  accent-color: #49c7ff;
+  cursor: pointer;
+}
+.rail div {
+  display: flex;
+  justify-content: space-between;
+}
+output {
+  color: #74dcff;
+}
+.flow {
+  padding: 65px 0;
+}
+h2 {
+  font-size: clamp(31px, 3.1vw, 46px);
+}
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 38px;
+  margin-top: 37px;
+}
+article {
+  border-top: 2px solid #c9defa;
+  padding-top: 17px;
+}
+article b {
+  color: #0862ea;
+  font: bold 16px monospace;
+}
+h3 {
+  font-size: 23px;
+  letter-spacing: -0.03em;
+  margin: 14px 0 0;
+}
+.faq {
+  align-items: start;
+  grid-template-columns: 2fr 3fr;
+}
+details {
+  border-bottom: 1px solid #cbddef;
+}
+summary {
+  cursor: pointer;
+  font-weight: 600;
+  padding: 17px 0;
+  list-style: none;
+}
+summary:after {
+  content: "+";
+  float: right;
+  color: #075ee6;
+}
+details[open] summary:after {
+  content: "−";
+}
+label {
+  display: block;
+  padding: 8px 0;
+}
+input {
+  accent-color: #075ee6;
+}
+dialog {
+  max-width: min(92%, 505px);
+  color: inherit;
+  border: 0;
+  border-radius: 22px;
+  padding: 30px;
+}
+dialog::backdrop {
+  background: #051d40aa;
+}
+footer {
+  padding: 28px 0;
+  font-size: 13px;
+}
+@media (max-width: 850px) {
+  nav {
+    display: none;
+  }
+  .grid,
+  .steps {
+    grid-template-columns: 1fr;
+    gap: 30px;
+    padding: 42px 0;
+  }
+  .grid {
+    max-width: 590px;
+  }
+  .steps {
+    padding: 0;
+    gap: 10px;
+  }
+  .intro {
+    font-size: 16px;
+  }
+  header {
+    height: 70px;
+  }
+  img {
+    width: 35px;
+    margin-right: 5px;
+  }
+  strong {
+    font-size: 17px;
+  }
+  header .btn {
+    font-size: 12px;
+    padding: 10px 12px;
+  }
+  .row,
+  .rail {
+    padding: 12px;
+    font-size: 11px;
+  }
+  .flow {
+    padding: 42px 0;
+  }
+  h1 {
+    font-size: clamp(36px, 9vw, 52px);
+  }
+  small {
+    font-size: 11px;
+  }
+  footer {
+    flex-wrap: wrap;
+  }
+}
+
+h1 {
+  font-size: clamp(39px, 4.4vw, 66px);
+}
+.grid {
+  gap: 5%;
+}
+.screen {
+  border-width: 5px;
+}
+.screen p {
+  color: #d6e6fa;
+  margin: 14px 0 0;
+  font-size: 15px;
+  min-height: 4.8em;
+}
+.widget {
+  padding: 22px 25px 26px;
+}
+.tabs {
+  display: flex;
+  gap: 6px;
+  border-radius: 13px;
+  background: #06162e;
+  padding: 5px;
+}
+.tabs button {
+  flex: 1;
+  background: transparent;
+  color: #cedff4;
+  font-size: 14px;
+  padding: 13px 4px;
+  border-radius: 10px;
+}
+.tabs button[aria-pressed="true"] {
+  color: white;
+  background: #1263d9;
+}
+.tabs button:hover {
+  box-shadow: inset 0 0 0 1px #74bbff;
+}
+.tabs button:focus-visible {
+  outline: 2px solid white;
+}
+.screen svg {
+  background: linear-gradient(140deg, #122d54, #113a6b);
+}
+.screen text {
+  font: 600 14px I;
+  fill: #c3e3ff;
+}
+.screen .big {
+  font-size: 19px;
+  fill: #fff;
+}
+.screen .on {
+  fill: #6de5ce;
+}
+.screen .hot {
+  fill: #ffbc94;
+}
+.widget b {
+  color: #7ce7d3;
+}
+.night {
+  background: #092449;
+  color: white;
+}
+.night small {
+  color: #8cceff;
+}
+.night p {
+  color: #d6e4f9;
+}
+.night h2 {
+  margin-bottom: 0;
+}
+.night .grid {
+  padding: 55px 0;
+}
+.faq {
+  padding: 58px 0;
+}
+.fine {
+  border-top: 1px solid #d2e1f2;
+}
+button:focus-visible {
+  outline-offset: 2px;
+}
+@media (max-width: 850px) {
+  .grid {
+    gap: 28px;
+  }
+  .widget {
+    padding: 15px;
+  }
+  .tabs button {
+    font-size: 12px;
+  }
+  .screen p {
+    font-size: 14px;
+  }
+  .screen {
+    width: 100%;
+    min-width: 0;
+  }
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .row {
+    font-size: 11px;
+  }
+  h1 {
+    font-size: clamp(35px, 9vw, 51px);
+  }
+  .night .grid {
+    padding: 40px 0;
+    gap: 10px;
+  }
+}
+dialog a {
+  display: block;
+  color: #0551c5;
+  text-decoration: underline;
+  margin-bottom: 18px;
+}
+.row b {
+  text-transform: uppercase;
+}

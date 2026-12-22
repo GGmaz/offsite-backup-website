@@ -1,0 +1,69 @@
+---
+import RecoveryPage from '../components/RecoveryPage.astro';
+const content = {
+  "name": "Oporavak posle katastrofe",
+  "first": "Oprema je izgubljena.",
+  "accent": "Odakle vraćate podatke?",
+  "subtitle": "Požar, poplava ili krađa mogu u istom danu odneti i server i lokalnu kopiju. LAN-ICT čuva šifrovanu kopiju na udaljenoj lokaciji, izvan vašeg objekta.",
+  "buttons": [
+    "Poplava",
+    "Požar",
+    "Krađa",
+    "Zemljotres"
+  ],
+  "messages": [
+    "Poplava je oštetila server i disk u istoj prostoriji. Za vraćanje udaljene kopije pripremite zamenski uređaj na bezbednoj lokaciji.",
+    "Posle požara kancelarija je nedostupna. Odredite gde tim može da radi i koje su mu datoteke potrebne prvog dana.",
+    "Odneti su računari i diskovi. Opozovite pristup ukradenih uređaja i proverite dostupnost ključa za vraćanje na novoj opremi.",
+    "Objekat je zatvoren, a veza u prekidu. Na drugoj lokaciji proverite da li imate napajanje, internet i dovoljno prostora za vraćanje."
+  ],
+  "steps": [
+    [
+      "Odredite gde nastavljate rad",
+      "Ako je objekat nedostupan, unapred odaberite alternativnu lokaciju. Proverite napajanje, internet i pristup potrebnim programima."
+    ],
+    [
+      "Pripremite opremu i pristup",
+      "Obezbedite računar sa dovoljno prostora, odgovarajuće aplikacije i ključ za dešifrovanje. Proverite koja je poslednja uspešna kopija."
+    ],
+    [
+      "Počnite od najvažnijih podataka",
+      "Na primer, prvo vratite evidenciju porudžbina i proverite da li tim može da nastavi rad. Zatim vratite ostatak arhive."
+    ]
+  ],
+  "focus": "Da li je i ključ ostao u kancelariji?",
+  "note": "Ako se jedini ključ za dešifrovanje nalazi na izgubljenom računaru, udaljena kopija može ostati neupotrebljiva. Dogovorite ko je zadužen za ključ i kako će mu ovlašćeno lice pristupiti sa druge lokacije.",
+  "faq": [
+    [
+      "Koliko vremena traje vraćanje?",
+      "Trajanje zavisi od količine podataka, dostupne veze i spremnosti zamenske opreme. Probno vraćanje pomaže da procenite realan rok."
+    ],
+    [
+      "Da li se vraćaju i programi?",
+      "Kopija fajlova sama po sebi ne obezbeđuje funkcionalan server. Posebno proverite instalacije, licence, podešavanja i baze podataka."
+    ],
+    [
+      "Da li je sačuvano sve do trenutka incidenta?",
+      "Dostupne su uspešno prenete kopije u okviru ugovorenog perioda čuvanja. Izmene posle poslednjeg uspešnog prenosa mogu nedostajati."
+    ]
+  ],
+  "check": [
+    "Podaci potrebni prvog dana rada",
+    "Ukupna veličina arhive",
+    "Raspoloživa zamenska oprema i lokacija",
+    "Pristup internetu, aplikacijama i ključu",
+    "Prihvatljiv gubitak poslednjih izmena i vreme prekida"
+  ],
+  "initial": 0,
+  "heading": "Od zamenske opreme do nastavka rada",
+  "prompt": "Izaberite događaj"
+};
+---
+<RecoveryPage content={content}><svg viewBox="0 0 560 285" aria-hidden="true"><defs><pattern id="dots" width="17" height="17" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#5583ac"/></pattern></defs>
+<rect width="560" height="280" fill="url(#dots)" opacity=".5"/>
+<path d="M112 135Q279 12 445 135" stroke="#89ceff" stroke-width="3" fill="none" stroke-dasharray="6 7"/>
+<rect x="209" y="57" width="142" height="34" rx="17" fill="#092448"/><text x="280" y="79" text-anchor="middle">Udaljena kopija</text>
+<g transform="translate(36 99)"><path fill="#82aff1" d="M0 45 79 0 158 45 79 89Z"/><path fill="#406eb2" d="M0 45v58l79 44V89Z"/><path fill="#214b87" d="M79 89v58l79-44V45Z"/><path stroke="#a0d9ff" stroke-width="8" d="M13 70l49 27m-49-7 49 27m37-21 43-24m-43 45 43-24"/>
+<circle cx="147" cy="43" r="22" fill="#ffbd8d"/><path d="M147 30v15m0 4v5" stroke="#63280f" stroke-width="4"/></g>
+<g transform="translate(381 97)"><rect width="126" height="136" rx="13" fill="#87b9ea"/><g fill="#0b2548"><rect x="9" y="10" width="108" height="33" rx="6"/><rect x="9" y="51" width="108" height="33" rx="6"/><rect x="9" y="92" width="108" height="33" rx="6"/></g><path stroke="#64efc6" stroke-width="6" d="M20 26h8m-8 41h8m-8 41h8"/><path stroke="#6794c1" stroke-width="5" d="M47 26h58M47 67h58M47 108h58"/><circle cx="119" cy="12" r="23" fill="#61e5c7"/><path d="M108 12l8 8 15-17" fill="none" stroke="#07443a" stroke-width="4"/></g>
+<text x="115" y="271" text-anchor="middle" class="hot" id="scenario">Poplava u firmi</text><text x="444" y="271" class="on" text-anchor="middle">LAN-ICT</text></svg></RecoveryPage>

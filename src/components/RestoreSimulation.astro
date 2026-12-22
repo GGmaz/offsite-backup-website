@@ -1,0 +1,653 @@
+---
+interface Props {
+  en: boolean;
+}
+const { en } = Astro.props;
+const translations = {
+  sr: {
+    title: "Vraćanje snimka",
+    demo: "Simulacija",
+    local: "Lokalni snimač",
+    offline: "Nedostupan",
+    backup: "Udaljena kopija",
+    available: "Dostupna",
+    date: "Datum",
+    time: "Vreme",
+    lane: "Linija",
+    note: "Primer bez stvarnih snimaka. Trajanje simulacije je ilustrativno.",
+    actions: [
+      "Vrati snimak iz kopije",
+      "Pretraga udaljene kopije…",
+      "Vraćanje snimka…",
+      "Provera snimka…",
+    ],
+    success: "Snimak je vraćen iz udaljene kopije",
+    start: "Početak",
+    requested: "Traženi kadar",
+    end: "Kraj",
+    reset: "Ponovi simulaciju",
+    error:
+      "U ovom primeru nema snimka za 09:30. Izaberite vreme od 10:10 do 10:40.",
+    scene: "Ilustracija vozila na liniji tehničkog pregleda",
+    frames: "Izaberite kadar za proveru",
+  },
+  en: {
+    title: "Footage recovery",
+    demo: "Simulation",
+    local: "Local recorder",
+    offline: "Unavailable",
+    backup: "Offsite copy",
+    available: "Available",
+    date: "Date",
+    time: "Time",
+    lane: "Lane",
+    note: "Illustration only. No real footage or actual recovery times.",
+    actions: [
+      "Restore from backup",
+      "Searching the offsite copy…",
+      "Restoring footage…",
+      "Checking footage…",
+    ],
+    success: "Footage restored from the offsite copy",
+    start: "Start",
+    requested: "Requested frame",
+    end: "End",
+    reset: "Run again",
+    error:
+      "There is no example footage for 09:30. Choose a time between 10:10 and 10:40.",
+    scene: "Illustration of a vehicle in an inspection lane",
+    frames: "Select a frame to check",
+  },
+};
+const copy = translations[en ? "en" : "sr"];
+const { actions, lane: laneLabel } = copy;
+---
+  <section class="screen" aria-labelledby="heading">
+    <div class="bar">
+      <h2 id="heading">{copy.title}</h2>
+      <div class="badge">{copy.demo}</div>
+    </div>
+    <form id="picker">
+      <div class="diagram">
+        <div class="device">
+          <svg viewBox="0 0 160 95" aria-hidden="true">
+            <defs>
+              <linearGradient id="top" x2=".3" y2="1"><stop stop-color="#d6e6f7"/><stop offset=".9" stop-color="#7698bf"/></linearGradient>
+              <linearGradient id="front" x2="0" y2="1"><stop stop-color="#4b6a95"/><stop offset="1" stop-color="#263f65"/></linearGradient>
+            </defs>
+            <ellipse cx="80" cy="78" rx="68" ry="8" fill="#041631" opacity=".5"/>
+            <path d="M19 41 39 18Q41 15 47 15H114Q119 15 122 19L141 41V69H19Z" stroke="#cedeef" fill="url(#top)"/>
+            <path d="M37 35H119M45 23H65M43 26H64M41 29H63" fill="none" stroke="#537498" stroke-width="1.4" stroke-linecap="round"/>
+            <rect x="18" y="40" width="124" height="34" rx="5" stroke="#b1c9e4" fill="url(#front)"/>
+            <rect x="24" y="46" width="112" height="22" rx="3" fill="#0b203e"/>
+            <path d="M33 52V62M37 52V62M41 52V62M45 52V62M49 52V62M53 52V62M57 52V62M61 52V62M65 52V62M69 52V62M73 52V62M77 52V62" stroke="#627c9b" stroke-width="1.6"/>
+            <path d="M93 57H101" stroke="#ff8c86" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="120" cy="57" r="6" fill="#2e486b" stroke="#a9c4e2"/>
+            <circle cx="130" cy="70" r="16" fill="#ff9994" stroke="#102c50" stroke-width="4"/>
+            <path d="M125.5 65.5 134.5 74.5M134.5 65.5 125.5 74.5" stroke="#601e32" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+          <div>{copy.local}</div><span>{copy.offline}</span>
+        </div>
+        <div class="divider"></div>
+        <div class="device">
+          <svg viewBox="0 0 160 95" aria-hidden="true">
+            <defs>
+              <linearGradient id="cloud" x1=".25" x2=".6" y2="1"><stop stop-color="#e4fbff"/><stop offset=".45" stop-color="#82d9ff"/><stop offset="1" stop-color="#3395ed"/></linearGradient>
+              <linearGradient id="disk" x2="0" y2="1"><stop stop-color="#c9f4ff"/><stop offset="1" stop-color="#59b5fa"/></linearGradient>
+            </defs>
+            <ellipse cx="79" cy="78" rx="65" ry="8" fill="#041631" opacity=".4"/>
+            <path d="M40 70A21 21 0 0 1 38 28A31 31 0 0 1 97 25A24 24 0 1 1 106 70Z" fill="url(#cloud)" stroke="#a9eaff" stroke-width="1.5"/>
+            <path d="M26 49Q26 34 42 33Q47 12 68 12" stroke="#fff" stroke-width="3" fill="none" opacity=".65" stroke-linecap="round"/>
+            <rect x="55" y="34" width="66" height="44" rx="6" fill="#10487e"/>
+            <g fill="url(#disk)" stroke="#b9eaff">
+              <rect x="57" y="36" width="62" height="12" rx="3"/>
+              <rect x="57" y="50" width="62" height="12" rx="3"/>
+              <rect x="57" y="64" width="62" height="12" rx="3"/>
+            </g>
+            <path d="M64 42H70M64 56H70M64 70H70M89 42H110M89 56H110M89 70H110" stroke="#226aa6" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="122" cy="70" r="16" fill="#61e9c6" stroke="#10365b" stroke-width="4"/>
+            <path d="m116 70 4 4 8-9" fill="none" stroke="#013e48" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <div>{copy.backup}</div><span>{copy.available}</span>
+        </div>
+      </div>
+      <div class="inputs">
+        <label><span>{copy.date}</span><span class="select"><select id="date">
+          <option value="15">{en ? '15 Dec 2026' : '15.12.2026.'}</option>
+          <option value="14">{en ? '14 Dec 2026' : '14.12.2026.'}</option>
+        </select></span></label>
+        <label><span>{copy.time}</span><span class="select"><select id="time">
+          <option>09:30</option>
+          <option>10:12</option>
+          <option selected>10:24</option>
+          <option>10:36</option>
+        </select></span></label>
+        <label><span>{copy.lane}</span><span class="select"><select id="lane">
+          <option>01</option>
+          <option selected>02</option>
+        </select></span></label>
+      </div>
+      <div class="error" role="alert" id="error" hidden>{copy.error}</div>
+      <button id="restore" class="action" type="submit">
+        <svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 1 1 1.8 6M3 5v6h6M12 7v5l3 2"/></svg>
+        <span id="actionText" aria-live="polite">{copy.actions[0]}</span>
+      </button>
+    </form>
+    <div id="result" hidden>
+      <div class="frame">
+        <svg viewBox="0 0 540 186" role="img" aria-labelledby="scene">
+          <title id="scene">{copy.scene}</title>
+          <defs>
+            <linearGradient id="floor" x2="0" y2="1"><stop stop-color="#537897"/><stop offset="1" stop-color="#294967"/></linearGradient>
+            <linearGradient id="bodywork" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".45" stop-color="#a4bdd5"/><stop offset=".85" stop-color="#e2f4ff"/><stop offset="1" stop-color="#7790ad"/></linearGradient>
+            <pattern id="door" width="9" height="9" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill="#b4cde1"/><path d="M0 0H9" stroke="#7899b3" stroke-width="2"/></pattern>
+            <g id="side">
+              <path d="M0 0H109V79L0 123Z" fill="#7b9bb4"/>
+              <path d="M0 95 109 67V79L0 123Z" fill="#194b81"/>
+              <path d="M24 0V107M72 0V89" stroke="#597791" stroke-width="2"/>
+              <path d="M31 2V51L65 48V8Z" fill="#d6f5ff" stroke="#c4e1f9" stroke-width="5"/>
+              <path d="M182 79 76 186M167 79 36 186" stroke="#ffd584" stroke-width="3"/>
+              <path d="M202 79 127 186H174L224 79Z" fill="#163451" stroke="#aac1d2" stroke-width="2"/>
+              <path d="M188 109H207M183 116H204M178 123H200M147 166H181M142 173H177" stroke="#7194ac" stroke-width="4"/>
+              <path d="M104 0V139H132V0" fill="#2063a5"/>
+              <path d="M99 0V139H115V0" fill="#347fc2"/>
+              <path d="M99 137H135" stroke="#0b2846" stroke-width="6"/>
+              <path d="M107 50V93" stroke="#b3deff" stroke-width="4"/>
+            </g>
+          </defs>
+          <rect width="540" height="186" fill="#94b3ce"/>
+          <rect x="185" y="0" width="170" height="80" fill="url(#door)" stroke="#4a6983" stroke-width="5"/>
+          <path d="M0 79H540V186H0Z" fill="url(#floor)"/>
+          <path d="M0 98H540M0 125H540M0 159H540M270 79V186M145 79 0 174M395 79 540 174" stroke="#92afc5" opacity=".45"/>
+          <use href="#side"/><use href="#side" transform="translate(540) scale(-1 1)"/>
+          <g id="vehicle" transform="translate(270 147)">
+            <ellipse cy="-6" rx="89" ry="12" opacity=".5" fill="#00142a"/>
+            <path d="M-72 -27V-6Q-72 0 -67 0H-54Q-49 0 -49 -6V-27M72 -27V-6Q72 0 67 0H54Q49 0 49 -6V-27" fill="#091a31"/>
+            <path d="M-62 -62Q-87 -69 -85 -58Q-84 -52 -64 -53M62 -62Q87 -69 85 -58Q84 -52 64 -53" fill="#d4eafa" stroke="#728da5"/>
+            <path d="M-75 -22Q-79 -47 -64 -59L-53 -83Q-50 -93 -40 -94Q0 -98 40 -94Q50 -93 53 -83L64 -59Q79 -47 75 -22Q73 -11 64 -10H-64Q-73 -11 -75 -22" fill="url(#bodywork)" stroke="#536e84"/>
+            <path d="M-58 -58 -47 -83Q-45 -88 -39 -88Q0 -91 39 -88Q45 -88 47 -83L58 -58Q0 -64 -58 -58" fill="#163452"/>
+            <path d="M-51 -63 -43 -82 12 -85 -15 -66Z" fill="#82adce" opacity=".4"/>
+            <path d="M-54 -53 -38 -39H38L54 -53M-69 -22H69" fill="none" stroke="#708eaa" stroke-width="1.5"/>
+            <path d="M-43 -34H43L35 -17H-35Z" fill="#172d44"/>
+            <path d="M-68 -41 -42 -36 -48 -29 -66 -32ZM68 -41 42 -36 48 -29 66 -32Z" fill="#f9fcff" stroke="#67859f"/>
+            <rect x="-16" y="-29" width="32" height="8" rx="1" fill="#a5bfd7"/>
+          </g>
+        </svg>
+        <div class="timestamp" aria-live="polite" aria-atomic="true"><span id="camera"></span><span id="stamp"></span></div>
+      </div>
+      <div class="caption" tabindex="-1" id="success">
+        <svg viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="2" fill="none"><circle cx="12" cy="12" r="10"/><path d="m7 12 3 3 7-7"/></svg>
+        <span>{copy.success}</span>
+      </div>
+      <div class="frames" role="group" id="frames" aria-label={copy.frames}>
+        <button type="button" id="start"><span>{copy.start}</span><b>10:10</b></button>
+        <button type="button" id="requested"><span>{copy.requested}</span><b id="selectedTime"></b></button>
+        <button type="button" id="end"><span>{copy.end}</span><b>10:40</b></button>
+      </div>
+      <button id="reset" type="button" class="action">{copy.reset}</button>
+    </div>
+    <p class="note">{copy.note}</p>
+  </section>
+
+<script define:vars={{ en, actions, laneLabel }}>
+const byId = (id) => document.getElementById(id);
+const form = byId("picker"),
+  restore = byId("restore"),
+  result = byId("result");
+const date = byId("date"),
+  time = byId("time"),
+  lane = byId("lane");
+let step = 0;
+const dateLabel = (day) => (!en ? day + ".12.2026." : day + " Dec 2026");
+function showFrame(id) {
+  const value =
+    id === "requested" ? time.value : id === "start" ? "10:10" : "10:40";
+  const fraction = (Number(value.slice(3)) - 10) / 30;
+  const y = 103 + 76 * fraction;
+  const scale = 0.53 + 0.77 * fraction;
+  byId("vehicle").setAttribute(
+    "transform",
+    "translate(270 " + y + ") scale(" + scale + ")",
+  );
+  byId("selectedTime").textContent = time.value;
+  byId("camera").textContent = laneLabel.toUpperCase() + " " + lane.value;
+  byId("stamp").textContent = dateLabel(date.value) + "  " + value + ":00";
+  for (const button of byId("frames").children)
+    button.setAttribute("aria-pressed", button.id === id);
+}
+function setStep(index) {
+  step = index;
+  restore.setAttribute("aria-disabled", step !== 0);
+  restore.style.setProperty("--progress", [0, 30, 65, 100][step] + "%");
+  restore.querySelector("svg").toggleAttribute("hidden", step !== 0);
+  byId("actionText").textContent = actions[step];
+  for (const select of form.querySelectorAll("select"))
+    select.disabled = step !== 0;
+}
+form.addEventListener("change", () => {
+  byId("error").hidden = true;
+  time.removeAttribute("aria-invalid");
+  time.removeAttribute("aria-describedby");
+});
+form.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  if (step) return;
+  if (time.value === "09:30") {
+    byId("error").hidden = false;
+    time.setAttribute("aria-invalid", "true");
+    time.setAttribute("aria-describedby", "error");
+    time.focus({ preventScroll: true });
+    return;
+  }
+  for (const index of [1, 2, 3]) {
+    setStep(index);
+    await new Promise((resolve) => setTimeout(resolve, 850));
+  }
+  const keepFocus =
+    form.contains(document.activeElement) ||
+    document.activeElement === document.body;
+  showFrame("requested");
+  form.hidden = true;
+  result.hidden = false;
+  setStep(0);
+  if (keepFocus) byId("success").focus({ preventScroll: true });
+});
+byId("reset").addEventListener("click", () => {
+  form.reset();
+  result.hidden = true;
+  form.hidden = false;
+  date.focus({ preventScroll: true });
+});
+for (const button of byId("frames").children)
+  button.addEventListener("click", () => showFrame(button.id));
+</script>
+
+<style>
+[hidden] {
+  display: none !important;
+}
+button,
+select {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+button {
+  border: 0;
+  background: none;
+}
+button:focus-visible,
+select:focus-visible {
+  outline: 3px solid #76ddff;
+  outline-offset: 3px;
+}
+.bar,
+.action,
+.badge,
+.caption,
+.timestamp {
+  display: flex;
+  align-items: center;
+}
+.screen {
+  width: 100%;
+  margin: 0;
+  min-width: 0;
+  border: 6px solid #fff;
+  border-radius: 26px;
+  box-shadow: 0 26px 55px #104c9730;
+  background: #081f40;
+  color: #fff;
+  overflow: hidden;
+  --gutter: clamp(19px, 2.2vw, 30px);
+}
+.bar {
+  padding: 19px var(--gutter);
+  justify-content: space-between;
+  gap: 8px;
+  border-bottom: 1px solid #ffffff1a;
+}
+h2 {
+  font-size: 20px;
+  line-height: 1.2;
+  font-weight: 650;
+  letter-spacing: -0.04em;
+  margin: 0;
+}
+.badge {
+  color: #9adfff;
+  letter-spacing: 1.1px;
+  font-weight: 650;
+  font-size: 10px;
+  text-transform: uppercase;
+  gap: 7px;
+}
+.badge::before {
+  content: "";
+  display: block;
+  border-radius: 50%;
+  background: #7fd8ff;
+  width: 6px;
+  height: 6px;
+  box-shadow: 0 0 0 4px #72dcff17;
+}
+.diagram {
+  position: relative;
+  padding: 18px 0 22px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background:
+    radial-gradient(ellipse at 75% 48%, #154e80a8, transparent 48%),
+    linear-gradient(#102f55, #0c284c);
+  border-bottom: 1px solid #ffffff1a;
+}
+.diagram::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(#8bc4ff30 1px, transparent 1px);
+  background-size: 14px 14px;
+  mask-image: linear-gradient(180deg, black, transparent 88%);
+}
+.device {
+  text-align: center;
+  position: relative;
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: -0.015em;
+}
+.device svg {
+  display: block;
+  margin: 0 auto 6px;
+  width: 72%;
+  max-width: 158px;
+  filter: drop-shadow(0 7px 11px #030e274d);
+}
+.device span {
+  display: block;
+  line-height: 1.6;
+  font-size: 13px;
+  font-weight: 500;
+  color: #ffaaa7;
+}
+.device:last-child span {
+  color: #67edcf;
+}
+.divider {
+  position: absolute;
+  inset: 16% 50%;
+  width: 1px;
+  background: linear-gradient(
+    transparent,
+    #a9ceff45 38%,
+    #a9ceff45 62%,
+    transparent
+  );
+}
+.inputs {
+  padding: 20px var(--gutter) 0;
+  display: grid;
+  grid-template-columns: 1.55fr 1fr 0.85fr;
+  gap: 10px;
+}
+label {
+  min-width: 0;
+  color: #b7ceeb;
+  font-size: 13px;
+  font-weight: 500;
+}
+.select {
+  display: block;
+  position: relative;
+  margin-top: 6px;
+}
+.select::after {
+  content: "";
+  position: absolute;
+  right: 14px;
+  top: 46%;
+  width: 6px;
+  height: 6px;
+  border: solid #acccf4;
+  border-width: 0 1.6px 1.6px 0;
+  pointer-events: none;
+  transform: translateY(-50%) rotate(45deg);
+}
+select {
+  appearance: none;
+  width: 100%;
+  min-height: 46px;
+  border-radius: 10px;
+  padding: 0 27px 0 12px;
+  border: 1px solid #456181;
+  background: #153355;
+  color: #fff;
+  letter-spacing: -0.02em;
+  font-size: 15px;
+  font-weight: 550;
+  font-variant-numeric: tabular-nums;
+}
+select:hover {
+  border-color: #8cc8f9;
+}
+select:disabled {
+  opacity: 0.75;
+  cursor: wait;
+}
+.action {
+  width: calc(100% - 2 * var(--gutter));
+  min-height: 49px;
+  margin: 20px var(--gutter) 0;
+  justify-content: center;
+  gap: 10px;
+  color: #062347;
+  background: #7fdaff;
+  border-radius: 50px;
+  position: relative;
+  overflow: hidden;
+  font-weight: 680;
+  font-size: 15px;
+  letter-spacing: -0.02em;
+}
+.action:hover {
+  background: #afeaff;
+}
+.action svg {
+  width: 21px;
+  height: 21px;
+}
+.action[aria-disabled="true"] {
+  cursor: wait;
+  color: white;
+  background: #153960;
+}
+.action[aria-disabled="true"]::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--progress);
+  background: #0759cc;
+  transition: width 0.55s linear;
+}
+.action span {
+  position: relative;
+}
+.note {
+  text-align: center;
+  margin: 13px var(--gutter) 18px;
+  color: #b5cce8;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.error {
+  margin: 12px var(--gutter) 0;
+  color: #ffc3b7;
+  font-size: 13px;
+}
+.frame {
+  position: relative;
+  background: #0b2447;
+}
+.frame > svg {
+  display: block;
+  width: 100%;
+}
+.timestamp {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  padding: 12px 16px 28px;
+  justify-content: space-between;
+  background: linear-gradient(#04142ad9, transparent);
+  font:
+    600 13px/1.4 ui-monospace,
+    monospace;
+  color: white;
+}
+.caption {
+  gap: 8px;
+  padding: 15px var(--gutter) 11px;
+  color: #81efd5;
+  font-size: 15px;
+  font-weight: 620;
+}
+.caption svg {
+  width: 19px;
+  height: 19px;
+}
+.frames {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5px;
+  margin: 0 var(--gutter);
+}
+.frames button {
+  background: #143455;
+  border-radius: 9px;
+  border: 1px solid transparent;
+  font-size: 12px;
+  color: #c7def9;
+  padding: 6px 0;
+}
+.frames button:hover {
+  border-color: #659ccc;
+}
+.frames button[aria-pressed="true"] {
+  border-color: #7fdaff;
+  color: #92e1ff;
+  background: #123e67;
+}
+.frames b {
+  display: block;
+  font-size: 15px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+#reset {
+  margin-top: 14px;
+}
+@media (max-width: 1000px) {
+  select {
+    font-size: 14px;
+    padding-left: 9px;
+  }
+}
+@media (max-width: 850px) {
+  .screen {
+    --gutter: 22px;
+  }
+}
+@media (max-width: 490px) {
+  .screen {
+    border-width: 4px;
+    border-radius: 21px;
+    --gutter: 15px;
+  }
+  h2 {
+    font-size: 17px;
+  }
+  .bar {
+    padding-block: 15px;
+  }
+  .badge {
+    font-size: 9px;
+    letter-spacing: 0.9px;
+  }
+  .diagram {
+    padding: 13px 0 14px;
+  }
+  .device {
+    font-size: 13px;
+  }
+  .device span,
+  .note {
+    font-size: 12px;
+  }
+  .device svg {
+    max-width: 125px;
+    margin-bottom: 4px;
+  }
+  .inputs {
+    gap: 7px;
+    padding-top: 14px;
+    grid-template-columns: 1.6fr 1fr 0.78fr;
+  }
+  label {
+    font-size: 12px;
+  }
+  select {
+    font-size: 14px;
+    min-height: 44px;
+    padding: 0 19px 0 8px;
+  }
+  .select::after {
+    right: 9px;
+    width: 5px;
+    height: 5px;
+  }
+  .action {
+    margin-top: 15px;
+    min-height: 46px;
+    font-size: 14px;
+  }
+  .note {
+    margin: 11px 14px 14px;
+    font-size: 11px;
+  }
+  .timestamp {
+    font-size: 11px;
+    padding: 10px 12px 22px;
+  }
+  .frames button {
+    font-size: 11px;
+  }
+  .caption {
+    padding-block: 13px 10px;
+    font-size: 14px;
+  }
+}
+@media (max-width: 365px) {
+  .screen {
+    --gutter: 10px;
+  }
+  select {
+    font-size: 13px;
+    padding-left: 5px;
+  }
+  h2 {
+    font-size: 16px;
+  }
+  .badge {
+    font-size: 8px;
+  }
+  .frames button {
+    font-size: 10px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
+</style>

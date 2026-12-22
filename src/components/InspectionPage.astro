@@ -1,4 +1,5 @@
 ---
+import RestoreSimulation from './RestoreSimulation.astro';
 import TopicLinks from './TopicLinks.astro';
 import { topicUrls } from '../config/topics';
 import { absolute, path } from '../config/site';
@@ -49,7 +50,6 @@ const canonical = absolute(Astro.url.pathname);
       }
       header,
       nav,
-      .row,
       footer {
         display: flex;
         align-items: center;
@@ -79,7 +79,9 @@ const canonical = absolute(Astro.url.pathname);
         color: #1363ee;
       }
       .btn {
-        display: inline-block;
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
         color: white;
         background: #075ee6;
         border-radius: 40px;
@@ -126,7 +128,7 @@ const canonical = absolute(Astro.url.pathname);
       h1 {
         font-size: clamp(43px, 4.65vw, 69px);
       }
-      span {
+      h1 span {
         color: #075ee6;
       }
       p {
@@ -136,45 +138,6 @@ const canonical = absolute(Astro.url.pathname);
       .intro {
         font-size: 18px;
         max-width: 485px;
-      }
-      .screen {
-        border: 6px solid white;
-        box-shadow: 0 26px 55px #104c9730;
-        border-radius: 25px;
-        background: #081f40;
-        color: white;
-        overflow: hidden;
-      }
-      .row {
-        padding: 17px 22px;
-        font-size: 13px;
-        gap: 5px;
-      }
-      .row b {
-        color: #8ddcff;
-      }
-      .screen svg {
-        display: block;
-        width: 100%;
-      }
-      .rail {
-        padding: 16px 22px 19px;
-        font: 13px monospace;
-        color: #c9dcff;
-      }
-      input[type="range"] {
-        display: block;
-        width: 100%;
-        margin: 0 0 10px;
-        accent-color: #49c7ff;
-        cursor: pointer;
-      }
-      .rail div {
-        display: flex;
-        justify-content: space-between;
-      }
-      output {
-        color: #74dcff;
       }
       .flow {
         padding: 65px 0;
@@ -226,6 +189,12 @@ const canonical = absolute(Astro.url.pathname);
         padding: 28px 0;
         font-size: 13px;
       }
+      @media (min-width: 851px) and (max-width: 1000px) {
+        .wash .grid {
+          gap: 4%;
+          grid-template-columns: .95fr 1.05fr;
+        }
+      }
       @media (max-width: 850px) {
         nav {
           display: none;
@@ -259,11 +228,6 @@ const canonical = absolute(Astro.url.pathname);
         header .btn {
           font-size: 12px;
           padding: 10px 12px;
-        }
-        .row,
-        .rail {
-          padding: 12px;
-          font-size: 11px;
         }
         .flow {
           padding: 42px 0;
@@ -358,101 +322,7 @@ const canonical = absolute(Astro.url.pathname);
             </p>
             <a class="btn" href="#tok">{en ? "See how we test playback ↓" : "Kako se proverava snimak ↓"}</a>
           </div>
-          <div class="screen">
-            <div class="row">
-              <b>{en ? "LANE 02" : "LINIJA 02"}</b>
-              {en ? "Example · 15 Dec 2026" : "Zamišljeni primer · 15.12.2026."}
-            </div>
-            <svg
-              viewBox="0 0 560 292"
-              role="img"
-              aria-label={en ? "Overhead view of a car in a vehicle inspection lane" : "Ilustracija automobila na liniji tehničkog pregleda, pogled odozgo"}
-            >
-              <defs>
-                <pattern id="tile" width="36" height="36" patternUnits="userSpaceOnUse">
-                  <rect width="36" height="36" fill="#27476b" stroke="#345375" />
-                </pattern>
-                <linearGradient id="paint" x2="0" y2="1">
-                  <stop stop-color="#7497c6" />
-                  <stop offset=".2" stop-color="#fff" />
-                  <stop offset=".55" stop-color="#e1efff" />
-                  <stop offset=".8" stop-color="#fff" />
-                  <stop offset="1" stop-color="#6488b4" />
-                </linearGradient>
-                <pattern
-                  id="bars"
-                  width="12"
-                  height="12"
-                  patternUnits="userSpaceOnUse"
-                  patternTransform="rotate(35)"
-                >
-                  <rect width="6" height="12" fill="#8fb6d8" />
-                </pattern>
-                <g id="track">
-                  <rect x="0" y="47" width="560" height="51" fill="#122e52" />
-                  <path stroke="#9ebbd9" stroke-width="3" d="M0 47H560M0 98H560" />
-                  <rect x="165" y="52" width="239" height="41" fill="url(#bars)" opacity=".4" />
-                  <path stroke="#49caff" stroke-dasharray="20 12" stroke-width="3" d="M0 34H560" />
-                </g>
-              </defs>
-              <rect width="560" height="292" fill="url(#tile)" />
-              <use href="#track" />
-              <use href="#track" transform="translate(0 292) scale(1 -1)" />
-              <path
-                d="M52 125l20 21-20 21m20-42 20 21-20 21m390-42 20 21-20 21m20-42 20 21-20 21"
-                stroke="#76caff"
-                stroke-width="5"
-                fill="none"
-              />
-              <g id="car" style="filter: drop-shadow(0 8px 6px #04132f99)">
-                <rect
-                  x="130"
-                  y="80"
-                  width="301"
-                  height="132"
-                  rx="40"
-                  fill="url(#paint)"
-                  stroke="#b2ceef"
-                  stroke-width="2"
-                />
-                <path
-                  fill="#0d2544"
-                  d="M180 102Q254 79 341 101Q357 146 341 191Q254 213 180 190Q165 146 180 102"
-                />
-                <path
-                  fill="url(#paint)"
-                  d="M205 104Q244 99 299 104Q310 146 299 188Q244 193 205 188Q197 146 205 104"
-                />
-                <path fill="#1c456a" d="M307 107l29-4q15 43 0 86l-29-4q10-39 0-78" />
-                <path
-                  stroke="#90afcf"
-                  fill="none"
-                  d="M352 104L399 107Q422 146 399 185L352 188M247 89v14m0 86v14"
-                />
-                <path
-                  stroke="#fff"
-                  stroke-linecap="round"
-                  stroke-width="9"
-                  d="M406 94l14 17m-14 87 14-17M329 88l-8-15m8 131-8 15"
-                />
-                <path stroke="#fa5561" stroke-width="7" d="M146 98l-9 18m9 78-9-18" />
-              </g>
-              <path
-                d="M120 88V65h24m270 0h24v23M120 204v23h24m270 0h24v-23"
-                fill="none"
-                stroke="#62eaff"
-                stroke-width="3"
-              />
-            </svg>
-            <div class="rail">
-              <input aria-label={en ? "Minute of the sample inspection" : "Minut zamišljenog pregleda"} type="range" min="0" max="30" value="14" />
-              <div>
-                10:10
-                <output>10:24</output>
-                10:40
-              </div>
-            </div>
-          </div>
+          <RestoreSimulation en={en} />
         </section>
       </div>
       <section class="flow">
@@ -599,13 +469,5 @@ const canonical = absolute(Astro.url.pathname);
       LAN-ICT &nbsp; / &nbsp; ebackup.pro
       <b><a href={quoteHref}>{en ? "Contact" : "Kontakt"}</a></b>
     </footer>
-    <script is:inline>
-      const slider = document.querySelector("[type=range]");
-      slider.oninput = () => {
-        let t = +slider.value;
-        document.querySelector("output").textContent = "10:" + (10 + t);
-        document.querySelector("#car").setAttribute("transform", "translate(" + (t - 14) * 4 + ",0)");
-      };
-    </script>
   </body>
 </html>

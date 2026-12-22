@@ -1,8 +1,8 @@
 import type { Content } from "./types";
 export const en: Content = {
-  title: "Offsite Data Backup for Businesses | LAN-ICT",
+  title: "LAN-ICT | Offsite Data Backup",
   description:
-    "Automatically back up business data offsite with encryption before upload. Compare packages, prices and recovery options.",
+    "Encrypted offsite backup for business data. Compare packages, retention periods and recovery options.",
   skip: "Skip to content",
   navLabel: "Main navigation",
   menu: "Menu",

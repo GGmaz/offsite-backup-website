@@ -18,8 +18,7 @@ test('Serbian audience cards link to the inspection page and existing sections w
   await expect(page).toHaveURL(/\/backup-snimaka-tehnickog-pregleda\/$/);
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://ebackup.pro/backup-snimaka-tehnickog-pregleda/');
   await expect(page.locator('.risks article')).toHaveCount(3);
-  await page.locator('input[type="range"]').press('ArrowRight');
-  await expect(page.locator('output')).toHaveText('10:25');
+  await expect(page.getByRole('combobox').nth(1)).toHaveValue('10:24');
   await expect(page.locator('dialog')).toHaveCount(0);
   await page.getByRole('link', { name: 'Zatražite ponudu', exact: true }).first().click();
   await expect(page.locator('#package')).toHaveValue('consultation');

@@ -87,7 +87,10 @@ const canonical = absolute(Astro.url.pathname);
     if (scenario) history.replaceState(null, '', '#' + hashes[i]);
   }));
   if (scenario) {
-    const sync = () => select(Math.max(0, hashes.indexOf(location.hash.slice(1))));
+    const sync = () => {
+      const index = hashes.indexOf(location.hash.slice(1));
+      if (index >= 0) select(index);
+    };
     sync();
     window.addEventListener('hashchange', sync);
   }

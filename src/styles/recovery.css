@@ -56,7 +56,11 @@ summary:hover {
 }
 .btn,
 button {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 44px;
   color: white;
   background: #075ee6;
   border-radius: 40px;

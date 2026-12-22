@@ -3,6 +3,8 @@ name: seo-audit
 description: Assess technical SEO and indexability of ebackup.pro when investigating visibility, deployment or crawl issues.
 ---
 
+Target Serbia and Serbian pages only for search research, recommendations and reporting. Check English routes only for technical integrity and language parity.
+
 Use read-only checks. Distinguish live HTTP responses, exported files and Astro source. Skip builds and mutations. If production is unavailable, label local evidence.
 
 1. Check HTTPS root, /en/, robots.txt and sitemap.xml. Record status, redirect destination, content type and indexing directives in headers and HTML. Check relevant host variants for consolidation. Robots access alone cannot establish index status.

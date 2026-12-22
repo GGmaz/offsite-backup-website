@@ -18,7 +18,7 @@ test('English topics preserve language, scenario and quote context', async ({ pa
     await expect(page.locator('link[hreflang=en]')).toHaveAttribute('href', url);
     expect(sitemap).toContain('<loc>' + url + '</loc>');
     if (label) await expect(page.locator('[aria-pressed=true]')).toHaveText(label);
-    else await expect(page.locator('output')).toHaveText('10:24');
+    else await expect(page.getByRole('combobox').nth(1)).toHaveValue('10:24');
     const viewport = page.viewportSize()!;
     for (const width of [320, 375, 390, 1440]) {
       await page.setViewportSize({ width, height: 820 });

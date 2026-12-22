@@ -10,8 +10,9 @@ const language = Astro.url.pathname.includes('/en/') ? 'en' : 'sr-Latn';
 const details = [site.business.address, site.business.phone, site.business.email, site.business.hours];
 ---
 <section id="contact" class="section surface" aria-labelledby="contact-heading"><div class="container contact-grid">
-  <div><p class="eyebrow">{c.eyebrow}</p><h2 id="contact-heading">{c.title}</h2><p class="section-text">{c.text}</p>
-    <dl class="business-details">{c.details.map((label, i) => details[i] && <div><dt>{label}</dt><dd>{details[i] ? i === 1 ? <a href={`tel:${details[i].replace(/\s/g, '')}`}>{details[i]}</a> : i === 2 ? <a href={`mailto:${details[i]}`}>{details[i]}</a> : details[i] : <span class="pending">{c.pending}</span>}</dd></div>)}</dl>
+  <div><p class="eyebrow">{c.eyebrow}</p><h2 id="contact-heading">{c.title}</h2>
+    <p id="inquiry-context" role="status" data-package-label={c.package}></p>
+    <p class="section-text">{c.text}</p>
   </div>
   <div class="form-card">
     {!formspreeEndpoint && <p id="inquiry-notice" class="form-notice"><Icon name="clock" size={20} /><span>{c.notice} <a href={`mailto:${site.business.email}`}>{site.business.email}</a></span></p>}
@@ -32,10 +33,41 @@ const details = [site.business.address, site.business.phone, site.business.email
     <p id="inquiry-status" class="form-status" role="status" aria-live="polite" aria-atomic="true" tabindex="-1"></p>
     </Form>
   </div>
+  <dl class="business-details">{c.details.map((label, i) => details[i] && <div><dt>{label}</dt><dd>{details[i] ? i === 1 ? <a href={`tel:${details[i].replace(/\s/g, '')}`}>{details[i]}</a> : i === 2 ? <a href={`mailto:${details[i]}`}>{details[i]}</a> : details[i] : <span class="pending">{c.pending}</span>}</dd></div>)}</dl>
 </div></section>
 <script>
   const inquiry = document.querySelector('#inquiry-form');
   const topic = new URLSearchParams(location.search).get('upit');
+  const context = document.querySelector<HTMLElement>('#inquiry-context')!;
+  const message = document.querySelector<HTMLTextAreaElement>('#message')!;
+  const pkg = document.querySelector<HTMLSelectElement>('#package')!;
+  const english = document.documentElement.lang === 'en';
+  const topics = new Map([
+    ['tehnicki-pregled', english ? 'Vehicle inspection footage' : 'Snimci tehničkog pregleda'],
+    ['ransomware', english ? 'Ransomware protection' : 'Zaštita od ransomware napada'],
+    ['katastrofa', english ? 'Disaster recovery' : 'Oporavak posle katastrofe'],
+  ]);
+  function showSelection() {
+    const subject = topic && pkg.value === 'consultation' && topics.get(topic);
+    context.textContent = subject
+      ? (english ? 'Topic: ' : 'Tema: ') + subject
+      : context.dataset.packageLabel + ': ' + pkg.selectedOptions[0].text;
+  }
+  function fitMessage() {
+    message.style.height = 'auto';
+    message.style.height = (message.scrollHeight + message.offsetHeight - message.clientHeight) + 'px';
+  }
+  message.addEventListener('input', fitMessage);
+  pkg.addEventListener('change', showSelection);
+  window.addEventListener('resize', fitMessage);
+  window.addEventListener('pageshow', () => {
+    fitMessage();
+    if (context.textContent || pkg.value !== 'consultation') showSelection();
+  });
+  inquiry?.addEventListener('reset', () => queueMicrotask(() => {
+    context.textContent = '';
+    fitMessage();
+  }));
   if (topic) {
     const templates = document.documentElement.lang === 'en' ? new Map([
       ['tehnicki-pregled', 'Please send me a quote for backing up vehicle inspection footage. I would like to check compatibility with our recorder and estimate how much storage we need.'],
@@ -47,11 +79,10 @@ const details = [site.business.address, site.business.phone, site.business.email
       ['katastrofa', 'Molim vas za ponudu za udaljeni backup i oporavak podataka posle požara, poplave, zemljotresa ili krađe opreme. Zanima me postupak vraćanja podataka na zamensku opremu.'],
     ]);
     const template = templates.get(topic);
-    const message = inquiry?.querySelector<HTMLTextAreaElement>('#message');
-    const pkg = inquiry?.querySelector<HTMLSelectElement>('#package');
-    if (template && message && pkg && !message.value) {
-      pkg.value = 'consultation';
-      message.value = template;
+    if (template) {
+      if (!message.value) message.value = template;
+      showSelection();
+      fitMessage();
     }
   }
 
@@ -109,12 +140,23 @@ const details = [site.business.address, site.business.phone, site.business.email
   }
   document.addEventListener('click', event => {
     const link = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>('a[data-package]') : null;
-    const select = document.querySelector<HTMLSelectElement>('#package');
-    if (link && select) select.value = link.dataset.package!;
+    if (link) {
+      pkg.value = link.dataset.package!;
+      showSelection();
+    }
   });
 </script>
 <style>
   .contact-grid { display: grid; gap: 2.5rem; }
+  #inquiry-context { color: var(--blue-dark); font-weight: 600; margin: .6rem 0 0; }
+  #inquiry-context:empty { display: none; }
+  @media (width < 48rem) {
+    #contact { padding-top: 1.5rem; }
+    .contact-grid { gap: 1rem; }
+    .contact-grid .section-text { font-size: .9rem; margin: .5rem 0 0; }
+    .contact-grid .business-details { margin-top: .5rem; }
+    .required-note { margin: 0; }
+  }
   .business-details { display: grid; gap: 1.25rem; margin-top: 2rem; }
   dt { font-size: .8rem; font-weight: 600; }
   dd { margin: .3rem 0 0; font-size: .85rem; }
@@ -139,5 +181,5 @@ const details = [site.business.address, site.business.phone, site.business.email
   label { font-size: .76rem; font-weight: 550; }
   input, select, textarea { width: 100%; border: 1px solid #b6c2cf; border-radius: 5px; background: var(--white); color: var(--navy); font: inherit; font-size: 1rem; padding: .7rem .8rem; min-height: 44px; }
   textarea { resize: vertical; }
-  @media (min-width: 48rem) { .contact-grid { grid-template-columns: .85fr 1.15fr; gap: 3.5rem; } .inquiry-fields { grid-template-columns: repeat(2, minmax(0,1fr)); } .field-wide { grid-column: 1 / -1; } }
+  @media (min-width: 48rem) { .contact-grid { grid-template-columns: .85fr 1.15fr; gap: 0 3.5rem; grid-template-rows: auto 1fr; } .form-card { grid-area: 1 / 2 / 3 / 3; } .business-details { align-self: start; } .inquiry-fields { grid-template-columns: repeat(2, minmax(0,1fr)); } .field-wide { grid-column: 1 / -1; } }
 </style>

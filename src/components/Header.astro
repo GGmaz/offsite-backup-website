@@ -4,6 +4,10 @@ import { site, path, localePath, type Locale } from '../config/site';
 import type { Content } from '../content/types';
 interface Props { content: Content; locale: Locale }
 const { content: c, locale } = Astro.props;
+import { topics } from '../config/topics';
+const solutions = locale === 'sr'
+  ? ['Tehnički pregledi', 'Zaštita od ransomware-a', 'Oporavak posle katastrofe']
+  : ['Vehicle inspections', 'Ransomware protection', 'Disaster recovery'];
 const pagePath = localePath;
 const ids = ['about', 'technical', 'pricing', 'faq'];
 ---
@@ -13,6 +17,12 @@ const ids = ['about', 'technical', 'pricing', 'faq'];
     <button class="menu-toggle" hidden aria-expanded="false" aria-controls="main-nav" data-open={c.menu} data-close={c.close}>{c.menu}<span aria-hidden="true">☰</span></button>
     <nav id="main-nav" aria-label={c.navLabel}>
       <div class="nav-links">{ids.map((id, i) => <a href={`#${id}`}>{c.nav[i]}</a>)}</div>
+      <div class="solutions">
+        <p class="eyebrow">{locale === 'sr' ? 'Rešenja' : 'Solutions'}</p>
+        {([topics.inspection, topics.ransomware, topics.katastrofa]).map(([sr, en], i) =>
+          <a href={path(locale === 'sr' ? sr + '/' : 'en/' + en + '/')}>{solutions[i]}<Icon name="arrow" size={16} /></a>
+        )}
+      </div>
       <div class="header-actions">
         <div class="languages"><a href={pagePath('sr')} lang="sr-Latn" aria-label="Srpski" aria-current={locale === 'sr' ? 'page' : undefined}>SR</a><span aria-hidden="true">/</span><a href={pagePath('en')} lang="en" aria-label="English" aria-current={locale === 'en' ? 'page' : undefined}>EN</a></div>
         <a class="button button-small" href="#contact">{c.quote}<Icon name="arrow" size={17} /></a>
@@ -155,8 +165,13 @@ const ids = ['about', 'technical', 'pricing', 'faq'];
   .drawer-close { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; border: 0; background: transparent; color: var(--navy); font-size: .8rem; }
   .drawer-close span { font-size: 1.75rem; }
   .mobile-drawer nav.enhanced { display: block; }
+  .solutions { display: none; }
+  .mobile-drawer .solutions { display: grid; margin-bottom: .65rem; }
+  .solutions p { margin: .35rem .25rem .15rem; text-transform: uppercase; }
+  .solutions a { display: flex; align-items: center; justify-content: space-between; gap: .4rem; padding: .45rem .25rem; min-height: 44px; font-size: .9rem; font-weight: 600; color: var(--blue-dark); text-decoration: none; }
+  .mobile-drawer .languages a { display: grid; place-items: center; min-width: 44px; min-height: 44px; }
   .mobile-drawer .nav-links { flex-direction: column; align-items: stretch; gap: 0; margin-block: 1rem; }
-  .mobile-drawer .nav-links a { font-size: .9rem; text-transform: none; padding: 1rem .25rem; border-bottom: 1px solid var(--border); }
+  .mobile-drawer .nav-links a { font-size: .9rem; text-transform: none; min-height: 44px; padding: .65rem .25rem; border-bottom: 1px solid var(--border); }
   .mobile-drawer .header-actions { flex-direction: column; align-items: stretch; gap: 1rem; }
   .mobile-drawer .languages { gap: .75rem; }
   @keyframes drawer-enter { from { transform: translateX(100%); } to { transform: translateX(0); } }

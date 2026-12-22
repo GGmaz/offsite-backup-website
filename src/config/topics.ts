@@ -1,6 +1,6 @@
 import { absolute, path } from './site';
 
-const topics = {
+export const topics = {
   "inspection": [
     "backup-snimaka-tehnickog-pregleda",
     "vehicle-inspection-video-backup"

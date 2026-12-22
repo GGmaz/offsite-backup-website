@@ -69,6 +69,10 @@ const { hero: h } = Astro.props.content;
     .trust-item:last-child p { display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem; }
     .trust-item:last-child span { margin: 0; }
   }
+  @media (max-width: 22rem) {
+    .trust-item { gap: .3rem; padding: .55rem .4rem; }
+    .trust-item svg { width: 21px; height: 21px; }
+  }
   @media (min-width: 48rem) { .trust-items { grid-template-columns: repeat(5,minmax(0,1fr)); gap: 0; } .trust-item { padding-inline: 1rem; border-right: 1px solid #d1dfeb; } .trust-item:first-child { padding-left: 0; } .trust-item:last-child { border: 0; padding-right: 0; } }
   @media (min-width: 64rem) {
     .hero-content { min-height: 500px; display: flex; align-items: center; padding-block: 3.3rem 4rem; }

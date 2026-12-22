@@ -7,3 +7,8 @@ An explicit request to push the current changes (for example, "odradi push") aut
 Other shortcuts do not grant Git permission. Do not automatically build, publish, force-push or rewrite history as part of Git operations.
 
 Keep commit messages simple. Use one English line of at most 50 characters including spaces. Prefer shorter wording.
+
+## Website languages and search
+
+- Apply every visual, layout, navigation, accessibility and interaction change to both Serbian and English, including new pages. Test both languages on mobile and desktop. Preserve equivalent user journeys with natural translations.
+- Limit SEO improvements, keyword and competitor research, AI search work and search reporting to the Serbian market and Serbian pages. Do not optimize English copy or metadata for search. Preserve functional English routes, indexing, canonical links and reciprocal language annotations.

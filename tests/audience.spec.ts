@@ -20,9 +20,10 @@ test('Serbian audience cards link to the inspection page and existing sections w
   await expect(page.locator('.risks article')).toHaveCount(3);
   await page.locator('input[type="range"]').press('ArrowRight');
   await expect(page.locator('output')).toHaveText('10:25');
-  await page.locator('header button').click();
-  await expect(page.locator('dialog a')).toHaveAttribute('href', '/#contact');
-  await page.locator('#close').click();
+  await expect(page.locator('dialog')).toHaveCount(0);
+  await page.getByRole('link', { name: 'Zatražite ponudu', exact: true }).first().click();
+  await expect(page.locator('#package')).toHaveValue('consultation');
+  await expect(page.locator('#message')).toHaveValue(/tehničkog pregleda/);
   await page.goto('/en/');
   await expect(page.locator('#audience')).toHaveCount(0);
 });

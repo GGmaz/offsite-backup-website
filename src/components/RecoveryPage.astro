@@ -2,13 +2,15 @@
 import { absolute, path } from '../config/site';
 import '../styles/recovery.css';
 interface Props {
+  topic: 'ransomware' | 'katastrofa';
   content: {
     name: string; first: string; accent: string; subtitle: string; prompt: string;
     buttons: string[]; messages: string[]; initial: number; heading: string;
-    steps: string[][]; focus: string; note: string; faq: string[][]; check: string[];
+    steps: string[][]; focus: string; note: string; faq: string[][];
   }
 }
-const {content: c} = Astro.props;
+const {content: c, topic} = Astro.props;
+const quoteHref = path('?' + new URLSearchParams({ upit: topic }) + '#contact');
 const canonical = absolute(Astro.url.pathname);
 ---
 <!doctype html>
@@ -26,7 +28,7 @@ const canonical = absolute(Astro.url.pathname);
 <header>
   <a href={path()} aria-label="LAN-ICT početna"><strong><img src={path("images/lan-ict-logo.png")} alt="" />LAN-ICT</strong></a>
   <nav><a href="#tok">Plan oporavka</a><a href="#faq">Česta pitanja</a></nav>
-  <button class="btn" data-open>Priprema za procenu ↗</button>
+  <a class="btn" href={quoteHref}>Zatražite ponudu</a>
 </header>
 <main>
   <div class="wash"><section class="grid">
@@ -61,21 +63,11 @@ const canonical = absolute(Astro.url.pathname);
   <div class="wash"><section class="flow">
     <small>Procena za vašu firmu</small><h2>Šta prvo mora da proradi?</h2>
     <p>Pripremite se za razgovor sa LAN-ICT timom. Za početnu procenu nisu potrebni fajlovi ili lozinke.</p>
-    <button data-open>Pripremite podatke za procenu ↗</button>
+    <a class="btn" href={quoteHref}>Zatražite ponudu</a>
   </section></div>
 </main>
-<footer>LAN-ICT &nbsp; / &nbsp; ebackup.pro <a href={path('#contact')}>Kontakt</a></footer>
-<dialog aria-labelledby="label">
-  <small>Kontrolna lista</small><h2 id="label">Podaci za procenu</h2>
-  {c.check.map(item => <label><input type="checkbox" /> {item}</label>)}
-  <p>Oznake ostaju na ovoj stranici. Podaci se ne šalju.</p>
-  <a href={path('#contact')}>Zatražite procenu →</a>
-  <button id="close">Zatvori</button>
-</dialog>
+<footer>LAN-ICT &nbsp; / &nbsp; ebackup.pro <a href={quoteHref}>Kontakt</a></footer>
 <script>
-  const dialog = document.querySelector('dialog')!;
-  document.querySelectorAll('[data-open]').forEach(b => b.addEventListener('click', () => dialog.showModal()));
-  document.getElementById('close')!.addEventListener('click', () => dialog.close());
   const tabs = [...document.querySelectorAll<HTMLButtonElement>('.tabs button')];
   const scenario = document.getElementById('scenario');
   const hashes = ['poplava', 'pozar', 'kradja', 'zemljotres'];

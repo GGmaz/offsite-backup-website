@@ -21,8 +21,10 @@ test('Serbian risk cards open recovery examples and preserve contact links', asy
     await expect(page.locator('.widget p')).toContainText(index ? 'Objekat' : '11:00');
     await page.locator('summary').nth(1).click();
     await expect(page.locator('details').nth(1).locator('p')).toBeVisible();
-    await page.locator('header button').click();
-    await page.locator('dialog a').click();
+    await expect(page.locator('dialog')).toHaveCount(0);
+    await page.getByRole('link', { name: 'Zatražite ponudu', exact: true }).last().click();
+    await expect(page.locator('#package')).toHaveValue('consultation');
+    await expect(page.locator('#message')).toHaveValue(index ? /zamensku opremu/ : /ransomware/);
     await expect(page.locator('#contact')).toBeVisible();
     await page.goto('/');
   }

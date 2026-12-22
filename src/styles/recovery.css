@@ -200,23 +200,6 @@ summary:after {
 details[open] summary:after {
   content: "−";
 }
-label {
-  display: block;
-  padding: 8px 0;
-}
-input {
-  accent-color: #075ee6;
-}
-dialog {
-  max-width: min(92%, 505px);
-  color: inherit;
-  border: 0;
-  border-radius: 22px;
-  padding: 30px;
-}
-dialog::backdrop {
-  background: #051d40aa;
-}
 footer {
   padding: 28px 0;
   font-size: 13px;
@@ -392,12 +375,6 @@ button:focus-visible {
     padding: 40px 0;
     gap: 10px;
   }
-}
-dialog a {
-  display: block;
-  color: #0551c5;
-  text-decoration: underline;
-  margin-bottom: 18px;
 }
 .row b {
   text-transform: uppercase;

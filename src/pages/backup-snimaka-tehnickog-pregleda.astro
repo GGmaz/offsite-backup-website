@@ -1,5 +1,6 @@
 ---
 import { absolute, path } from '../config/site';
+const quoteHref = path('?upit=tehnicki-pregled#contact');
 const canonical = absolute(Astro.url.pathname);
 ---
 <!doctype html>
@@ -72,8 +73,7 @@ const canonical = absolute(Astro.url.pathname);
       summary:hover {
         color: #1363ee;
       }
-      .btn,
-      button {
+      .btn {
         display: inline-block;
         color: white;
         background: #075ee6;
@@ -83,8 +83,7 @@ const canonical = absolute(Astro.url.pathname);
         cursor: pointer;
         border: none;
       }
-      .btn:hover,
-      button:hover {
+      .btn:hover {
         background: #064ab1;
       }
       header .btn {
@@ -218,23 +217,6 @@ const canonical = absolute(Astro.url.pathname);
       details[open] summary:after {
         content: "−";
       }
-      label {
-        display: block;
-        padding: 8px 0;
-      }
-      input {
-        accent-color: #075ee6;
-      }
-      dialog {
-        max-width: min(92%, 505px);
-        color: inherit;
-        border: 0;
-        border-radius: 22px;
-        padding: 30px;
-      }
-      dialog::backdrop {
-        background: #051d40aa;
-      }
       footer {
         padding: 28px 0;
         font-size: 13px;
@@ -330,12 +312,6 @@ const canonical = absolute(Astro.url.pathname);
       .band h2 {
         margin-bottom: 0;
       }
-      dialog a {
-        display: block;
-        color: #0551c5;
-        text-decoration: underline;
-        margin-bottom: 18px;
-      }
       @media (max-width: 850px) {
         .risks {
           grid-template-columns: 1fr;
@@ -362,7 +338,7 @@ const canonical = absolute(Astro.url.pathname);
         <a href="#pravila">Čuvanje snimaka</a>
         <a href="#faq">Česta pitanja</a>
       </nav>
-      <button class="btn">Priprema za procenu ↗</button>
+      <a class="btn" href={quoteHref}>Zatražite ponudu</a>
     </header>
     <main>
       <div class="wash">
@@ -625,48 +601,15 @@ const canonical = absolute(Astro.url.pathname);
         <small>Procena za vaš centar</small>
         <h2>Počnite od modela snimača.</h2>
         <p>Za prvi razgovor dovoljni su tehnički podaci. Ne šaljite snimke, tablice ili lozinke.</p>
-        <button>Pripremite podatke za procenu ↗</button>
+        <a class="btn" href={quoteHref}>Zatražite ponudu</a>
       </section>
     </main>
     <footer>
       LAN-ICT &nbsp; / &nbsp; ebackup.pro
-      <b><a href={path("#contact")}>Kontakt</a></b>
+      <b><a href={quoteHref}>Kontakt</a></b>
     </footer>
-    <dialog aria-labelledby="title">
-      <small>Priprema za razgovor</small>
-      <h2 id="title">Šta ste već proverili?</h2>
-      <label>
-        <input type="checkbox" />
-        Model snimača i broj linija
-      </label>
-      <label>
-        <input type="checkbox" />
-        Format i način izvoza snimaka
-      </label>
-      <label>
-        <input type="checkbox" />
-        Količina snimaka dnevno u GB
-      </label>
-      <label>
-        <input type="checkbox" />
-        Izmerena brzina slanja u Mbps
-      </label>
-      <label>
-        <input type="checkbox" />
-        Ko sme da zatraži vraćanje i u kom roku
-      </label>
-      <p>
-        Lista ostaje na ovom uređaju. U upitu navedite samo tehničke podatke, bez snimaka ili lozinki.
-      </p>
-      <a href={path("#contact")}>Zatražite procenu →</a>
-      <button id="close">Zatvori</button>
-    </dialog>
     <script is:inline>
-      const dialog = document.querySelector("dialog"),
-        slider = document.querySelector("[type=range]");
-      document
-        .querySelectorAll("button")
-        .forEach((b) => (b.onclick = () => (b.id === "close" ? dialog.close() : dialog.showModal())));
+      const slider = document.querySelector("[type=range]");
       slider.oninput = () => {
         let t = +slider.value;
         document.querySelector("output").textContent = "10:" + (10 + t);

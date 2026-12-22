@@ -35,6 +35,22 @@ const details = [site.business.address, site.business.phone, site.business.email
 </div></section>
 <script>
   const inquiry = document.querySelector('#inquiry-form');
+  const topic = new URLSearchParams(location.search).get('upit');
+  if (document.documentElement.lang === 'sr-Latn' && topic) {
+    const templates = new Map([
+      ['tehnicki-pregled', 'Molim vas za ponudu za backup snimaka tehničkog pregleda. Želim da proverim kompatibilnost sa našim snimačem i potreban prostor za čuvanje snimaka.'],
+      ['ransomware', 'Molim vas za ponudu za zaštitu poslovnih podataka od ransomware napada. Zanima me koliko dugo možemo da čuvamo prethodne verzije i kako se podaci vraćaju.'],
+      ['katastrofa', 'Molim vas za ponudu za udaljeni backup i oporavak podataka posle požara, poplave, zemljotresa ili krađe opreme. Zanima me postupak vraćanja podataka na zamensku opremu.'],
+    ]);
+    const template = templates.get(topic);
+    const message = inquiry?.querySelector<HTMLTextAreaElement>('#message');
+    const pkg = inquiry?.querySelector<HTMLSelectElement>('#package');
+    if (template && message && pkg && !message.value) {
+      pkg.value = 'consultation';
+      message.value = template;
+    }
+  }
+
   if (inquiry instanceof HTMLFormElement) {
     const fields = inquiry.querySelector<HTMLFieldSetElement>('fieldset')!;
     const label = inquiry.querySelector<HTMLElement>('[data-submit-label]')!;

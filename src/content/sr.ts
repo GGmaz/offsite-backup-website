@@ -105,6 +105,11 @@ export const sr: Content = {
     ],
   },
   pricing: {
+    customCapacity: {
+      title: "Potrebno vam je više od 15 TB?",
+      text: "Pošaljite upit da proverimo kako možemo da prilagodimo backup vašim potrebama. U poruci navedite koliko prostora vam je potrebno, koliko podataka dnevno dodajete i koliko dugo želite da ih čuvate. Dovoljno je da navedete ono što znate.",
+      cta: "Zatražite ponudu po meri",
+    },
     eyebrow: "JASNI LIMITI PAKETA",
     title: "Izaberite prostor i period čuvanja.",
     text: "Pomažemo vam da izaberete paket prema količini podataka i periodu čuvanja.",

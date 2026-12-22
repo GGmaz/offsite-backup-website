@@ -22,6 +22,15 @@ const setupPrice = (fee: number) => fee === 0 ? p.free : `€${fee}`;
     <a class:list={['button', { 'button-outline': !pkg.recommended }]} href="#contact" data-package={pkg.id}>{p.choose} {pkg.id}<Icon name="arrow" size={18} /></a>
     </div>
   </article>)}</div>
+  {p.customCapacity && (
+    <aside id="capacity" aria-labelledby="capacity-title">
+      <div>
+        <h3 id="capacity-title">{p.customCapacity.title}</h3>
+        <p>{p.customCapacity.text}</p>
+      </div>
+      <a href="#contact" data-package="consultation">{p.customCapacity.cta}<Icon name="arrow" size={18} /></a>
+    </aside>
+  )}
 </div></section>
 <script>
   import '../scripts/mobile-accordions';
@@ -72,4 +81,13 @@ const setupPrice = (fee: number) => fee === 0 ? p.free : `€${fee}`;
   }
   .price-content[hidden] { display: none; }
   @media (min-width: 64rem) { .pricing-grid { grid-template-columns: repeat(3,1fr); } .recommended { transform: translateY(-8px); } }
+  #capacity { display: flex; align-items: center; justify-content: space-between; gap: 2rem; margin-top: 2.5rem; padding-top: 1.75rem; border-top: 1px solid #ffffff40; }
+  #capacity h3 { color: var(--white); font-size: 1.2rem; letter-spacing: -.02em; margin: 0; }
+  #capacity p { max-width: 78ch; color: #d0e1f3; font-size: .95rem; line-height: 1.6; margin: .45rem 0 0; }
+  #capacity a { display: inline-flex; align-items: center; gap: .5rem; font-size: .95rem; font-weight: 650; color: #b5dfff; min-height: 44px; flex: none; text-decoration: none; }
+  #capacity a:hover { text-decoration: underline; }
+  #capacity a:focus-visible { outline: 2px solid white; }
+  @media (max-width: 900px) {
+    #capacity { flex-direction: column; align-items: flex-start; gap: .5rem; margin-top: 1.75rem; padding-top: 1.4rem; }
+  }
 </style>

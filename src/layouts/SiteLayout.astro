@@ -1,9 +1,10 @@
 ---
 import '../styles/global.css';
-import { site, path, localePath, absolute, type Locale } from '../config/site';
+import StructuredData from '../components/StructuredData.astro';
+import { site, path, localePath, aboutPath, guidePath, absolute, type Locale } from '../config/site';
 import type { Content } from '../content/types';
-interface Props { content: Content; locale: Locale }
-const { content: c, locale } = Astro.props;
+interface Props { content: Content; locale: Locale; aboutPage?: boolean; guidePage?: boolean }
+const { content: c, locale, aboutPage = false, guidePage = false } = Astro.props;
 const lang = locale === 'sr' ? 'sr-Latn' : 'en';
 const fontStyles = `@font-face {
   font-family: Inter;
@@ -22,8 +23,9 @@ const fontStyles = `@font-face {
   unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
 }
 `;
-const canonical = absolute(localePath(locale));
-// Organization / Service JSON-LD awaits confirmed legal business details.
+const pagePath = guidePage ? guidePath : aboutPage ? aboutPath : localePath;
+const canonical = absolute(pagePath(locale));
+const schemaPage = guidePage ? 'guide' : aboutPage ? 'about' : 'home';
 ---
 <!doctype html>
 <html lang={lang}>
@@ -35,9 +37,9 @@ const canonical = absolute(localePath(locale));
     <title>{c.title}</title>
     <meta name="description" content={c.description} />
     <link rel="canonical" href={canonical} />
-    <link rel="alternate" hreflang="sr-Latn" href={absolute(localePath('sr'))} />
-    <link rel="alternate" hreflang="en" href={absolute(localePath('en'))} />
-    <link rel="alternate" hreflang="x-default" href={absolute(localePath('sr'))} />
+    <link rel="alternate" hreflang="sr-Latn" href={absolute(pagePath('sr'))} />
+    <link rel="alternate" hreflang="en" href={absolute(pagePath('en'))} />
+    <link rel="alternate" hreflang="x-default" href={absolute(pagePath('sr'))} />
     <link rel="icon" type="image/png" sizes="96x96" href={path('favicon.png')} />
     <link rel="apple-touch-icon" sizes="180x180" href={path('apple-touch-icon.png')} />
     <link rel="preload" href={path('fonts/inter-latin.woff2')} as="font" type="font/woff2" crossorigin />
@@ -56,6 +58,7 @@ const canonical = absolute(localePath(locale));
     <meta name="twitter:title" content={c.title} />
     <meta name="twitter:description" content={c.description} />
     <meta name="twitter:image" content={absolute(path(`social-preview-${locale}.png`))} />
+    <StructuredData {locale} page={schemaPage} {canonical} title={c.title} description={c.description} />
   </head>
   <body id="top"><a class="skip-link" href="#main">{c.skip}</a><slot /></body>
 </html>

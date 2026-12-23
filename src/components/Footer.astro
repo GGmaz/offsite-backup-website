@@ -1,9 +1,11 @@
 ---
-import { site, path, localePath, type Locale } from '../config/site';
+import { pageLabels } from '../config/pageLabels';
+import { site, path, localePath, aboutPath, guidePath, type Locale } from '../config/site';
 import type { Content } from '../content/types';
-interface Props { content: Content; locale: Locale }
-const { content: c, locale } = Astro.props;
-const pagePath = localePath;
+interface Props { content: Content; locale: Locale; aboutPage?: boolean; guidePage?: boolean }
+const { content: c, locale, aboutPage = false, guidePage = false } = Astro.props;
+const pagePath = guidePage ? guidePath : aboutPage ? aboutPath : localePath;
+const homePrefix = aboutPage || guidePage ? localePath(locale) : '';
 const labels = locale === 'sr'
   ? { contact: 'Kontaktirajte nas', phone: 'Telefon:', links: 'Brzi linkovi' }
   : { contact: 'Contact us', phone: 'Phone:', links: 'Quick links' };
@@ -13,7 +15,7 @@ const displayPhone = site.business.phone === '+381604740388' ? '+381 60 474 0388
   <div class="container">
     <div class="footer-main">
       <div class="footer-identity">
-        <a class="footer-brand" href={pagePath(locale)}><img class="footer-logo" src={path('images/lan-ict-logo-160.webp')} width="160" height="149" alt="" loading="lazy" />{site.name}</a>
+        <a class="footer-brand" href={localePath(locale)}><img class="footer-logo" src={path('images/lan-ict-logo-160.webp')} width="160" height="149" alt="" loading="lazy" />{site.name}</a>
         <p class="footer-description">{c.footer.description}</p>
         {site.business.legalName && <p class="legal-name">{site.business.legalName}</p>}
       </div>
@@ -26,9 +28,10 @@ const displayPhone = site.business.phone === '+381604740388' ? '+381 60 474 0388
       </div>
       <nav class="footer-nav" aria-label={labels.links}>
         <h2 class="footer-heading">{labels.links}</h2>
-        <a href="#about">{c.nav[0]}</a>
-        <a href="#pricing">{c.nav[2]}</a>
-        <a href="#faq">{c.nav[3]}</a>
+        <a href={`${homePrefix}#about`}>{c.nav[0]}</a>
+        <a href={`${homePrefix}#pricing`}>{c.nav[2]}</a>
+        <a href={`${homePrefix}#faq`}>{c.nav[3]}</a>
+        <a href={aboutPath(locale)} aria-current={aboutPage ? 'page' : undefined}>{pageLabels.about[locale]}</a><a href={guidePath(locale)} aria-current={guidePage ? 'page' : undefined}>{pageLabels.guide[locale]}</a>
       </nav>
     </div>
     <div class="footer-bottom">

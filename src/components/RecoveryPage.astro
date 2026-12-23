@@ -1,8 +1,10 @@
 ---
+import Breadcrumbs from './Breadcrumbs.astro';
+import StructuredData from './StructuredData.astro';
 import TopicLinks from './TopicLinks.astro';
 import TopicSocialMeta from './TopicSocialMeta.astro';
-import { topicUrls } from '../config/topics';
-import { absolute, path } from '../config/site';
+import { topicUrls, topicPaths } from '../config/topics';
+import { absolute, path, aboutPath, guidePath, localePath } from '../config/site';
 import '../styles/recovery.css';
 interface Props {
   en?: boolean;
@@ -14,6 +16,7 @@ interface Props {
   }
 }
 const {en = false, content: c, topic} = Astro.props;
+const locale = en ? 'en' : 'sr';
 const quoteHref = path((en ? 'en/' : '') + '?' + new URLSearchParams({ upit: topic }) + '#contact');
 const canonical = absolute(Astro.url.pathname);
 const title = `${c.name} | LAN-ICT`;
@@ -24,6 +27,7 @@ const title = `${c.name} | LAN-ICT`;
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>{title}</title>
+  <StructuredData {locale} page={topic} {canonical} {title} description={c.subtitle} />
   <meta name="description" content={c.subtitle} />
   <link rel="canonical" href={canonical} />
     <TopicLinks urls={topicUrls(topic)} />
@@ -39,7 +43,7 @@ const title = `${c.name} | LAN-ICT`;
 <main>
   <div class="wash"><section class="grid">
     <div>
-      <small>LAN-ICT &nbsp; / &nbsp; {c.name}</small>
+      <Breadcrumbs {locale} page={topic} />
       <h1>{c.headline}</h1>
       <p class="scenario-question">{c.first}{' '}{c.accent}</p>
       <p class="intro">{c.subtitle}</p>
@@ -59,6 +63,7 @@ const title = `${c.name} | LAN-ICT`;
   <section class="flow" id="tok">
     <small>{en ? 'Recovery plan' : 'Plan oporavka'}</small><h2>{c.heading}</h2>
     <div class="steps">{c.steps.map(([title, text],i) => <article><b>0{i+1}</b><h3>{title}</h3><p>{text}</p></article>)}</div>
+    {topic === 'ransomware' ? <p class="context-links">{en ? 'For a wider recovery plan, see' : 'Za širi plan oporavka pogledajte'} <a href={topicPaths('katastrofa')[locale]}>{en ? 'disaster recovery' : 'oporavak podataka posle katastrofe'}</a>. {en ? 'Our guide also explains' : 'Naš vodič objašnjava i'} <a href={`${guidePath(locale)}#restore`}>{en ? 'how to check backup recovery' : 'kako proveriti mogućnost vraćanja backup-a'}</a>.</p> : <p class="context-links">{en ? 'Prepare for future incidents with' : 'Za pripremu za buduće incidente pogledajte'} <a href={`${guidePath(locale)}#backup-location`}>{en ? 'the guide to local and offsite copies' : 'vodič o lokalnim i udaljenim kopijama'}</a>.</p>}
   </section>
   <div class="night"><section class="grid">
     <div><small>{en ? 'Before an incident' : 'Pre incidenta'}</small><h2>{c.focus}</h2></div><p>{c.note}</p>
@@ -70,10 +75,11 @@ const title = `${c.name} | LAN-ICT`;
   <div class="wash"><section class="flow">
     <small>{en ? 'Business assessment' : 'Procena za vašu firmu'}</small><h2>{en ? 'What needs to be back online first?' : 'Šta prvo mora da proradi?'}</h2>
     <p>{en ? 'Tell LAN-ICT which systems matter most. No files or passwords are needed for an initial assessment.' : 'Pripremite se za razgovor sa LAN-ICT timom. Za početnu procenu nisu potrebni fajlovi ili lozinke.'}</p>
+    {topic === 'katastrofa' && <p class="context-links">{en ? 'Compare our' : 'Pogledajte naše'} <a href={`${localePath(locale)}#pricing`}>{en ? 'backup packages and pricing' : 'pakete i cene za backup'}</a>.</p>}
     <a class="btn" href={quoteHref}>{en ? 'Request a quote' : 'Zatražite ponudu'}</a>
   </section></div>
 </main>
-<footer>LAN-ICT &nbsp; / &nbsp; ebackup.pro <a href={quoteHref}>{en ? 'Contact' : 'Kontakt'}</a></footer>
+<footer>LAN-ICT &nbsp; / &nbsp; ebackup.pro <span><a href={aboutPath(en ? 'en' : 'sr')}>{en ? 'About us' : 'O nama'}</a> &nbsp; / &nbsp; <a href={quoteHref}>{en ? 'Contact' : 'Kontakt'}</a></span></footer>
 <script>
   const tabs = [...document.querySelectorAll<HTMLButtonElement>('.tabs button')];
   const scenario = document.getElementById('scenario');
@@ -98,5 +104,8 @@ const title = `${c.name} | LAN-ICT`;
     window.addEventListener('hashchange', sync);
   }
 </script>
+<style>
+  .context-links a { color: #075ee6; text-decoration: underline; text-underline-offset: .2em; font-weight: 650; }
+</style>
 </body>
 </html>

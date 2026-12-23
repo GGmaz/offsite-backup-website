@@ -15,7 +15,12 @@ export const topics = {
   ]
 } as const;
 
-export function topicUrls(topic: keyof typeof topics) {
+export function topicPaths(topic: keyof typeof topics) {
   const [sr, en] = topics[topic];
-  return { sr: absolute(path(sr + '/')), en: absolute(path('en/' + en + '/')) };
+  return { sr: path(sr + '/'), en: path('en/' + en + '/') };
+}
+
+export function topicUrls(topic: keyof typeof topics) {
+  const { sr, en } = topicPaths(topic);
+  return { sr: absolute(sr), en: absolute(en) };
 }

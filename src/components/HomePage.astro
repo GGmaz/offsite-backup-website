@@ -17,7 +17,7 @@ const { content, locale } = Astro.props;
 ---
 <SiteLayout content={content} locale={locale}><Header content={content} locale={locale} /><main id="main"><Hero content={content} />
   <RiskCards locale={locale} />
-  <ServiceOverview content={content} />
+  <ServiceOverview content={content} locale={locale} />
   <slot name="audience" />
   <TechnicalSpecs content={content} />
   <Pricing content={content} />

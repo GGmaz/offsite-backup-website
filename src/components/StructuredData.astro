@@ -1,0 +1,24 @@
+---
+import { site, absolute, localePath, path, type Locale } from '../config/site';
+import { pageLabels, type PageKey } from '../config/pageLabels';
+interface Props { locale: Locale; page: PageKey; canonical: string; title: string; description: string }
+const { locale, page, canonical, title, description } = Astro.props;
+const origin = absolute(localePath('sr'));
+const organizationId = `${origin}#organization`;
+const websiteId = `${origin}#website`;
+const backupId = `${origin}#backup-service`;
+const org = { '@id': organizationId };
+const website = { '@id': websiteId };
+const backup = { '@id': backupId };
+const graph = page === 'home' ? [
+  { '@type': 'WebSite', '@id': websiteId, url: origin, name: site.name, alternateName: 'ebackup.pro', publisher: org, inLanguage: 'sr-Latn' },
+  { '@type': 'Organization', '@id': organizationId, name: site.name, url: origin, logo: absolute(path('images/lan-ict-logo-160.webp')), telephone: site.business.phone, email: site.business.email },
+  { '@type': 'Service', '@id': backupId, name: 'Backup podataka za firme', serviceType: 'Backup poslovnih podataka', url: origin, provider: org, description },
+] : [
+  { '@type': page === 'about' ? 'AboutPage' : 'WebPage', '@id': `${canonical}#webpage`, url: canonical, name: title, description, inLanguage: 'sr-Latn', isPartOf: website, ...(page === 'about' ? { mainEntity: org } : page === 'inspection' ? { mainEntity: { '@id': `${canonical}#service` } } : { about: backup }), breadcrumb: { '@id': `${canonical}#breadcrumb` } },
+  { '@type': 'BreadcrumbList', '@id': `${canonical}#breadcrumb`, itemListElement: [ { '@type': 'ListItem', position: 1, name: pageLabels.home.sr, item: origin }, { '@type': 'ListItem', position: 2, name: pageLabels[page].sr, item: canonical } ] },
+  ...(page === 'inspection' ? [{ '@type': 'Service', '@id': `${canonical}#service`, name: 'Backup snimaka tehničkog pregleda', serviceType: 'Backup video-snimaka tehničkih pregleda', url: canonical, provider: org, description }] : []),
+];
+const json = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\u003c');
+---
+{locale === 'sr' && <script type="application/ld+json" is:inline set:html={json} />}

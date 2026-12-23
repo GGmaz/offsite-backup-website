@@ -1,0 +1,108 @@
+---
+import Breadcrumbs from './Breadcrumbs.astro';
+import SiteLayout from '../layouts/SiteLayout.astro';
+import Header from './Header.astro';
+import Footer from './Footer.astro';
+import Icon from './Icon.astro';
+import { sr } from '../content/sr';
+import { en } from '../content/en';
+import { localePath, type Locale } from '../config/site';
+import { topicPaths } from '../config/topics';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const english = locale === 'en';
+const home = localePath(locale);
+const base = english ? en : sr;
+const copy = english ? {
+  title: 'Business data backup guide | LAN-ICT', description: 'A practical guide to planning business backups, choosing capacity and checking recovery.',
+  heading: 'How to create a backup plan for your business',
+  intro: 'Consider which information your business depends on, how much you can afford to lose and how quickly operations need to resume. Use this guide to plan your backups.',
+  toc: 'In this guide',
+  sections: [
+    { id: 'what-is-backup', title: 'What is a backup?', paragraphs: ['A backup is a separate copy of your data that can be used to recover an earlier version after loss or damage. Synchronisation alone can copy unwanted changes or deletions, so your plan should include independent backups and retained versions.'] },
+    { id: 'what-to-protect', title: 'What data should your business protect?', paragraphs: ['Identify information needed to keep operating. Include data held on computers, servers and business applications. Agree with your IT provider which applications require a dedicated backup method.'], items: ['Accounting records, invoices and contracts', 'Business databases and application data', 'Documents, shared folders and important records', 'Video recordings needed for business operations', 'Configuration files and other data needed to resume work'] },
+    { id: 'risks', title: 'What can put business data at risk?', paragraphs: ['Cyber attacks, equipment failures and accidents can all interrupt operations. A copy saved separately from the working environment can improve the chances of restoring data when an intact version is available.'], items: ['Ransomware can lock files or disrupt systems.', 'Data theft or unauthorised copying can expose confidential information. Backups can help restore availability, but disclosure also requires incident containment and investigation.', 'Destructive attacks can delete or damage files, including connected copies.', 'Stolen equipment, fire or flooding can destroy or remove devices and local copies.'], link: 'Learn more about ransomware protection', secondLink: 'Recovery after a disaster' },
+    { id: 'backup-location', title: 'Local and offsite copies: the 3-2-1 rule', paragraphs: ['Local copies can be useful for quick access. Offsite copies are kept in another physical location, reducing reliance on equipment in the same building. A separate, restricted or offline copy can also help reduce the risk of an incident affecting every version.'], diagram: [{ n: '3', text: 'Copies of your data, including the original' },{n:'2',text:'Different types of storage'},{n:'1',text:'Copy at a separate location'}], after: 'The 3-2-1 approach is a useful starting point. Choose storage and access arrangements that suit your business, and regularly check that copies can be restored.' },
+    { id: 'capacity', title: 'How much backup space do you need?', paragraphs: ['Start by measuring the data that will be protected. Estimate how much new or changed data is produced daily and how many versions need to be retained. Storage requirements also depend on the backup method, compression, deduplication and any additional copies.'], exampleTitle: 'Illustrative capacity calculation', example: 'If 20 GB of additional data is stored each day for 365 days, the total is 20 × 365 = 7,300 GB, or about 7.3 TB using decimal units, before extra copies or overhead. Your actual requirements may differ.', link: 'View packages and pricing' },
+    { id: 'frequency', title: 'How often to back up and how long to keep copies?', paragraphs: ['Choose a backup schedule based on how much recent work you could afford to lose. Daily backups may suit some workloads, while frequently changing databases may require a shorter interval.', 'Choose a retention period that lets you recover useful earlier versions. Longer retention usually needs more space. Monitor backup completion and errors so that an interrupted transfer is investigated.'] },
+    { id: 'encryption', title: 'Encryption and access control', paragraphs: ['Protect copies in transit and at rest with appropriate encryption. Limit permissions to authorised people and systems, and separate backup administration from everyday accounts where possible. Consider multi-factor authentication for supported systems.', 'Maintain a secure, documented way for authorised personnel to access encryption keys when recovery is needed.'], link: 'View technical specifications' },
+    { id: 'restore', title: 'Check whether your backups can be restored', paragraphs: ['Confirm that backup jobs are completing successfully and that earlier versions remain accessible. Periodically verify restored files or application data in a safe environment and document the steps and responsibilities.', 'After a cyber incident, first contain the incident with your IT or security team and verify the recovery environment. Restore from a known-good backup where available. Recovery time depends on the data volume, connection speed and the state of systems.'] },
+  ],
+  planHeading: 'Illustrative business backup plan', plan: 'A business may choose its documents, accounting records and application data as priorities, copy them daily, keep an independently protected copy in a separate location and agree retention based on its needs. It should monitor successful backups and periodically verify access to earlier versions. The schedule and retention are illustrative and should be adapted to each workload.', checklistHeading: 'Your backup plan checklist', checklist: ['List important data and its owners.','Measure the current data volume and daily changes.','Choose backup frequency and retention.','Keep a protected copy in a separate location.','Define and check access permissions.','Monitor backups and verify recovery regularly.'],
+  ctaHeading: 'Plan your business backup with LAN-ICT', ctaText: 'Tell us about the data you need to protect and your retention requirements.',
+} : {
+  title: 'Vodič za backup podataka u firmi | LAN-ICT', description: 'Praktičan vodič za planiranje backup-a poslovnih podataka, procenu prostora, izbor perioda čuvanja i proveru oporavka.',
+  heading: 'Kako da napravite plan backup-a za svoju firmu',
+  intro: 'Razmislite od kojih podataka zavisi vaše poslovanje, koliko skorašnjih izmena možete priuštiti da izgubite i koliko brzo morate ponovo da radite. Ovaj vodič pomaže da isplanirate backup.',
+  toc: 'Sadržaj vodiča',
+  sections: [
+    { id: 'what-is-backup', title: 'Šta je backup?', paragraphs: ['Backup je odvojena rezervna kopija podataka koja omogućava vraćanje prethodnog stanja ako dođe do gubitka ili oštećenja. Sama sinhronizacija može da prenese i neželjene izmene ili brisanje, pa plan treba da obuhvati nezavisne rezervne kopije i sačuvane prethodne verzije.'] },
+    { id: 'what-to-protect', title: 'Koje podatke vaša firma treba da zaštiti?', paragraphs: ['Napravite popis podataka bez kojih poslovanje ne može da se nastavi. Uključite podatke na računarima, serverima i u poslovnim aplikacijama. Sa IT podrškom dogovorite koje aplikacije zahtevaju poseban način pravljenja rezervnih kopija.'], items: ['Računovodstvena dokumentacija, fakture i ugovori', 'Poslovne baze i podaci iz aplikacija', 'Dokumenti, zajednički folderi i važna evidencija', 'Video-snimci potrebni za poslovanje', 'Konfiguracione datoteke i ostali podaci potrebni za nastavak rada'] },
+    { id: 'risks', title: 'Od čega mogu biti ugroženi poslovni podaci?', paragraphs: ['Sajber napadi, kvarovi opreme i nezgode mogu da prekinu poslovanje. Kopija sačuvana odvojeno od radnog okruženja pomaže pri oporavku ako je dostupna neoštećena verzija.'], items: ['Ransomware napadi mogu da zaključaju fajlove ili poremete rad sistema.', 'Krađa podataka ili neovlašćeno kopiranje mogu da otkriju poverljive informacije. Backup pomaže pri vraćanju dostupnosti podataka, a njihovo otkrivanje zahteva i zaustavljanje incidenta i istragu.', 'Destruktivni napadi mogu da obrišu ili oštete fajlove, uključujući povezane kopije.', 'Krađa opreme, požar ili poplava mogu da unište ili odnesu računare i lokalne kopije.'], link: 'Saznajte više o zaštiti od ransomware napada', secondLink: 'Oporavak podataka posle katastrofe' },
+    { id: 'backup-location', title: 'Lokalna i udaljena kopija: pravilo 3-2-1', paragraphs: ['Lokalne kopije mogu biti praktične za brz pristup. Udaljena kopija čuva se na drugoj fizičkoj lokaciji, čime se smanjuje zavisnost od opreme u istoj prostoriji ili zgradi. Odvojena kopija sa ograničenim pristupom ili kopija koja je van mreže dodatno smanjuje rizik da incident zahvati sve verzije.'], diagram: [{ n: '3', text: 'Kopije podataka, uključujući original' },{n:'2',text:'Različite vrste medija za čuvanje'},{n:'1',text:'Kopija na drugoj lokaciji'}], after: 'Pravilo 3-2-1 je korisna polazna tačka. Odaberite način čuvanja i pristupa koji odgovara vašoj firmi i redovno proveravajte mogućnost vraćanja kopija.' },
+    { id: 'capacity', title: 'Koliko prostora vam je potrebno?', paragraphs: ['Izmerite količinu podataka koje želite da zaštitite. Procenite koliko novih ili izmenjenih podataka nastaje svakog dana i koliko prethodnih verzija je potrebno čuvati. Potreban prostor zavisi i od načina pravljenja backup-a, kompresije, deduplikacije i dodatnih kopija.'], exampleTitle: 'Ilustrativan primer računanja prostora', example: 'Ako se svakog dana sačuva dodatnih 20 GB podataka tokom 365 dana, zbir je 20 × 365 = 7.300 GB, odnosno oko 7,3 TB prema decimalnom obračunu, pre uračunavanja dodatnih kopija i režijskih troškova skladištenja. Stvarne potrebe mogu biti drugačije.', link: 'Pogledajte pakete i cene' },
+    { id: 'frequency', title: 'Koliko često praviti backup i koliko dugo čuvati kopije?', paragraphs: ['Odredite raspored prema tome koliko skorašnjeg rada možete priuštiti da izgubite. Dnevne kopije mogu odgovarati nekim podacima, dok baze koje se često menjaju mogu zahtevati kraći interval.', 'Odaberite period čuvanja koji omogućava vraćanje korisnih prethodnih verzija. Duže čuvanje obično zahteva više prostora. Pratite uspešnost prenosa i greške kako bi se prekidi na vreme istražili.'] },
+    { id: 'encryption', title: 'Šifrovanje i ograničavanje pristupa', paragraphs: ['Zaštitite kopije odgovarajućim šifrovanjem tokom prenosa i čuvanja. Ograničite pristup na ovlašćena lica i sisteme, a administraciju rezervnih kopija odvojite od svakodnevnih naloga gde je moguće. Razmotrite višefaktorsku autentifikaciju tamo gde je podržana.', 'Obezbedite dokumentovan i bezbedan način da ovlašćena lica pristupe ključevima za šifrovanje kada je potreban oporavak.'], link: 'Pogledajte tehničke specifikacije' },
+    { id: 'restore', title: 'Proverite da li se backup može vratiti', paragraphs: ['Proveravajte da li je pravljenje kopija uspešno i da li su prethodne verzije dostupne. Periodično proverite vraćene fajlove ili podatke iz aplikacija u bezbednom okruženju i dokumentujte korake i odgovornosti.', 'Posle sajber incidenta prvo sa IT ili bezbednosnim timom zaustavite incident i proverite okruženje za oporavak. Vraćajte podatke iz proverene, neoštećene kopije ako je dostupna. Trajanje oporavka zavisi od obima podataka, brzine veze i stanja sistema.'] },
+  ],
+  planHeading: 'Ilustrativan plan backup-a za firmu', plan: 'Firma može kao prioritet da odredi dokumente, računovodstvenu evidenciju i podatke iz aplikacija, pravi dnevne kopije, čuva nezavisno zaštićenu kopiju na drugoj lokaciji i odredi period čuvanja prema svojim potrebama. Potrebno je pratiti uspešnost backup-a i povremeno proveriti pristup prethodnim verzijama. Ovaj raspored i period čuvanja prilagođavaju se svakom konkretnom poslovanju.', checklistHeading: 'Kontrolna lista za plan backup-a', checklist: ['Popišite važne podatke i odgovorna lica.','Izmerite količinu podataka i dnevne izmene.','Odredite učestalost kopiranja i period čuvanja.','Čuvajte zaštićenu kopiju na drugoj lokaciji.','Definišite i proverite prava pristupa.','Pratite uspešnost backup-a i redovno proveravajte oporavak.'],
+  ctaHeading: 'Isplanirajte backup svoje firme uz LAN-ICT', ctaText: 'Recite nam koje podatke želite da zaštitite i koliko dugo treba da ih čuvate.',
+};
+const content = { ...base, title: copy.title, description: copy.description, hero: { ...base.hero, title: copy.heading } };
+const links: Record<string,string> = { risks: topicPaths('ransomware')[locale], capacity: `${home}#pricing`, encryption: `${home}#technical` };
+---
+<SiteLayout content={content} locale={locale} guidePage>
+  <Header content={content} locale={locale} guidePage />
+  <main id="main">
+    <section class="guide-hero section" aria-labelledby="guide-heading"><div class="container"><Breadcrumbs {locale} page="guide" /><h1 id="guide-heading">{copy.heading}</h1><p>{copy.intro}</p></div></section>
+    <div class="container guide-layout">
+      <aside><nav class="toc" aria-labelledby="toc-heading"><h2 id="toc-heading">{copy.toc}</h2><ol>{copy.sections.map(section => <li><a href={`#${section.id}`}>{section.title}</a></li>)}<li><a href="#checklist">{copy.checklistHeading}</a></li></ol></nav></aside>
+      <article class="guide-content">
+        {copy.sections.map(section => <section id={section.id} class="chapter"><h2>{section.title}</h2>{section.paragraphs.map(paragraph => <p>{paragraph}</p>)}
+          {'items' in section && <ul>{section.items?.map(item => <li>{item}</li>)}</ul>}
+          {'diagram' in section && <div class="rule-grid">{section.diagram?.map(item => <div><strong>{item.n}</strong><span>{item.text}</span></div>)}</div>}
+          {'after' in section && <p>{section.after}</p>}
+          {'example' in section && <div class="example"><h3>{section.exampleTitle}</h3><p>{section.example}</p></div>}
+          {'link' in section && <a class="text-link" href={links[section.id]}>{section.link}<Icon name="arrow" size={18} /></a>}
+          {'secondLink' in section && <a class="text-link" href={topicPaths('katastrofa')[locale]}>{section.secondLink}<Icon name="arrow" size={18} /></a>}
+        </section>)}
+        <section id="checklist" class="chapter checklist"><h2>{copy.checklistHeading}</h2><h3>{copy.planHeading}</h3><p>{copy.plan}</p><ul>{copy.checklist.map(item => <li><Icon name="check" size={20} />{item}</li>)}</ul></section>
+      </article>
+    </div>
+    <section class="section contact-band" aria-labelledby="guide-contact"><div class="container centered"><h2 id="guide-contact">{copy.ctaHeading}</h2><p>{copy.ctaText}</p><a class="button" href={`${home}#contact`}>{content.quote}<Icon name="arrow" size={18} /></a></div></section>
+  </main>
+  <Footer content={content} locale={locale} guidePage />
+</SiteLayout>
+<style>
+  .guide-hero { background: linear-gradient(120deg,#fff 10%,#e6f2fc 100%); border-bottom: 1px solid var(--border); }
+  h1 { font-size: clamp(2rem,5vw,3.6rem); max-width: 950px; margin: 0 0 1.5rem; line-height: 1.12; letter-spacing: -.045em; text-wrap: balance; }
+  .guide-hero p { max-width: 780px; color: var(--muted); font-size: clamp(1.05rem,1.5vw,1.25rem); }
+  .guide-layout { display: grid; gap: 2rem; padding-block: var(--section-space); align-items: start; }
+  .toc { border: 1px solid var(--border); border-radius: var(--radius); padding: 1.2rem; background: var(--surface); }
+  .toc h2 { font-size: 1.2rem; margin: 0 0 .5rem; }
+  .toc ol { margin: 0; padding-left: 1.4rem; }
+  .toc li + li { border-top: 1px solid var(--border); }
+  .toc a { display: flex; align-items: center; min-height: 44px; padding: .35rem .15rem; color: var(--blue-dark); font-size: .88rem; font-weight: 550; text-decoration: none; }
+  .toc a:is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: .2em; }
+  .guide-content { width: min(100%,850px); min-width: 0; }
+  .chapter { padding-block: 1.7rem; border-bottom: 1px solid var(--border); }
+  .chapter:first-child { padding-top: 0; }
+  .chapter h2 { font-size: clamp(1.45rem,2.7vw,2.05rem); }
+  .chapter p, .chapter li { color: #324a64; }
+  .chapter li { margin-bottom: .65rem; }
+  .chapter ul { padding-left: 1.4rem; }
+  .text-link { display: flex; align-items: center; gap: .5rem; min-height: 44px; width: fit-content; color: var(--blue-dark); font-weight: 650; }
+  .rule-grid { display: grid; gap: .75rem; margin-block: 1.5rem; }
+  .rule-grid div { background: var(--blue-light); padding: 1rem; border-radius: var(--radius); border: 1px solid var(--border); display: flex; flex-direction: column; gap: .35rem; }
+  .rule-grid strong { font-size: 2.35rem; line-height: 1; color: var(--blue-dark); }
+  .example, .checklist { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.25rem; margin-block: 1rem; }
+  .example h3 { margin: 0; }
+  .example p { margin-bottom: 0; }
+  .checklist ul { padding: 0; list-style: none; }
+  .checklist li { display: flex; gap: .6rem; align-items: flex-start; }
+  .checklist li svg { margin-top: .22rem; color: var(--blue-dark); }
+  .contact-band { background: var(--blue-light); }
+  .contact-band p { color: var(--muted); }
+  @media(min-width: 35rem) { .rule-grid { grid-template-columns: repeat(3,minmax(0,1fr)); } }
+  @media(min-width: 64rem) { .guide-layout { grid-template-columns: minmax(250px,300px) minmax(0,1fr); gap: clamp(2rem,5vw,5rem); } .guide-layout aside { position: sticky; top: 115px; max-height: calc(100vh - 135px); overflow: auto; } }
+</style>

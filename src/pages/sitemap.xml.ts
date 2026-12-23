@@ -1,13 +1,15 @@
-import { absolute, localePath } from '../config/site';
+import { absolute, localePath, aboutPath, guidePath } from '../config/site';
 import { topicUrls } from '../config/topics';
 
 export function GET() {
   const pairs = [
     // Update only the affected language date after a significant page change.
-    { sr: absolute(localePath('sr')), en: absolute(localePath('en')), lastmod: { sr: '2026-12-22', en: '2026-12-22' } },
-    { ...topicUrls('inspection'), lastmod: { sr: '2026-12-22', en: '2026-12-22' } },
-    { ...topicUrls('ransomware'), lastmod: { sr: '2026-12-22', en: '2026-12-22' } },
-    { ...topicUrls('katastrofa'), lastmod: { sr: '2026-12-22', en: '2026-12-22' } },
+    { sr: absolute(localePath('sr')), en: absolute(localePath('en')), lastmod: { sr: '2026-12-23', en: '2026-12-23' } },
+    { sr: absolute(aboutPath('sr')), en: absolute(aboutPath('en')), lastmod: { sr: '2026-12-23', en: '2026-12-23' } },
+    { sr: absolute(guidePath('sr')), en: absolute(guidePath('en')), lastmod: { sr: '2026-12-23', en: '2026-12-23' } },
+    { ...topicUrls('inspection'), lastmod: { sr: '2026-12-23', en: '2026-12-23' } },
+    { ...topicUrls('ransomware'), lastmod: { sr: '2026-12-23', en: '2026-12-23' } },
+    { ...topicUrls('katastrofa'), lastmod: { sr: '2026-12-23', en: '2026-12-23' } },
   ];
   const entries = pairs.map(({ sr, en, lastmod }) => {
     const alternatives = `<xhtml:link rel="alternate" hreflang="sr-Latn" href="${sr}"/><xhtml:link rel="alternate" hreflang="en" href="${en}"/><xhtml:link rel="alternate" hreflang="x-default" href="${sr}"/>`;

@@ -1,11 +1,14 @@
 ---
+import Breadcrumbs from './Breadcrumbs.astro';
+import StructuredData from './StructuredData.astro';
 import RestoreSimulation from './RestoreSimulation.astro';
 import TopicLinks from './TopicLinks.astro';
 import TopicSocialMeta from './TopicSocialMeta.astro';
-import { topicUrls } from '../config/topics';
-import { absolute, path } from '../config/site';
+import { topicUrls, topicPaths } from '../config/topics';
+import { absolute, path, aboutPath, guidePath } from '../config/site';
 interface Props { en: boolean }
 const { en } = Astro.props;
+const locale = en ? 'en' : 'sr';
 const quoteHref = path((en ? 'en/' : '') + '?upit=tehnicki-pregled#contact');
 const canonical = absolute(Astro.url.pathname);
 const title = `${en ? 'Vehicle inspection video backup' : 'Backup snimaka tehničkog pregleda'} | LAN-ICT`;
@@ -24,6 +27,7 @@ const description = en
     <link rel="icon" href={path("favicon.png")} />
     <meta name="description" content={description} />
     <title>{title}</title>
+    <StructuredData {locale} page="inspection" {canonical} {title} {description} />
     <style is:global>
       @font-face {
         font-family: I;
@@ -279,6 +283,8 @@ const description = en
         height: 32px;
       }
       .risks p,
+      .context-link { text-decoration: underline; text-underline-offset: .2em; font-weight: 650; }
+      .band .context-link { color: inherit; }
       .band p {
         margin-bottom: 0;
       }
@@ -331,7 +337,7 @@ const description = en
       <div class="wash">
         <section class="grid">
           <div>
-            <small>{en ? "Vehicle inspections / Video backup" : "Tehnički pregledi / Backup snimaka"}</small>
+            <Breadcrumbs {locale} page="inspection" />
             <h1>{en ? "Vehicle inspection video backup" : <>Backup <span class="headline-word">video-snimaka</span> tehničkog pregleda</>}</h1>
             <p class="scenario-question">{en ? "Can you retrieve footage from Tuesday at 10:24?" : "Možete li da vratite snimak od utorka u 10:24?"}</p>
             <p class="intro">
@@ -406,6 +412,7 @@ const description = en
           <br />
           <p>
             {en ? "We check access permissions for your system before connecting it. Recovery covers intact copies successfully transferred within the agreed retention period." : "Pre povezivanja proveravamo prava pristupa za vaš sistem. Oporavak obuhvata uspešno prenete, neoštećene kopije u okviru ugovorenog perioda čuvanja."}
+            {' '}<a class="context-link" href={topicPaths('ransomware')[locale]}>{en ? 'Read more about ransomware recovery.' : 'Saznajte više o zaštiti podataka od ransomware napada.'}</a>
           </p>
         </div>
       </section>
@@ -457,7 +464,7 @@ const description = en
             <details>
               <summary>{en ? "How much storage does one lane need?" : "Koliko prostora treba za jednu liniju?"}</summary>
               <p>
-                {en ? "For example, 20 GB per day for 365 days requires 7.3 TB before adding spare capacity. We measure the actual volume across all lanes. Published packages cover up to 15 TB." : "Zamišljeni primer sa 20 GB dnevno tokom 365 dana daje 7,3 TB bez rezerve. Za procenu merimo stvarnu količinu sa svih linija. Gornja granica ponude je 15 TB."}
+                {en ? "For example, 20 GB per day for 365 days requires 7.3 TB before adding spare capacity. We measure the actual volume across all lanes. Published packages cover up to 15 TB." : "Zamišljeni primer sa 20 GB dnevno tokom 365 dana daje 7,3 TB bez rezerve. Za procenu merimo stvarnu količinu sa svih linija. Gornja granica ponude je 15 TB."}{' '}<a class="context-link" href={`${guidePath(locale)}#capacity`}>{en ? 'How to estimate backup storage.' : 'Kako proceniti potreban prostor za backup.'}</a>
               </p>
             </details>
             <details>
@@ -484,7 +491,7 @@ const description = en
     </main>
     <footer>
       LAN-ICT &nbsp; / &nbsp; ebackup.pro
-      <b><a href={quoteHref}>{en ? "Contact" : "Kontakt"}</a></b>
+      <b><a href={aboutPath(en ? 'en' : 'sr')}>{en ? "About us" : "O nama"}</a> &nbsp; / &nbsp; <a href={quoteHref}>{en ? "Contact" : "Kontakt"}</a></b>
     </footer>
   </body>
 </html>

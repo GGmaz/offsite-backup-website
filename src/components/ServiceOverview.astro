@@ -1,13 +1,18 @@
 ---
+import { guidePath, type Locale } from '../config/site';
 import type { Content } from '../content/types';
-interface Props { content: Content }
+interface Props { content: Content; locale: Locale }
 const { about: a } = Astro.props.content;
+const { locale } = Astro.props;
 ---
 <section id="about" class="section" aria-labelledby="about-heading"><div class="container">
   <div class="section-intro split-intro"><div><p class="eyebrow">{a.eyebrow}</p><h2 id="about-heading">{a.title}</h2></div><div class="about-description">{a.text.split("\n\n").map(paragraph => <p class="section-text">{paragraph}</p>)}</div></div>
+  <p class="guide-more">{locale === 'sr' ? 'Za planiranje rezervnih kopija u vašoj firmi pogledajte naš' : 'To plan backups for your business, read our'} <a href={guidePath(locale)}>{locale === 'sr' ? 'vodič za backup podataka' : 'business backup guide'}</a>.</p>
   <ol class="steps">{a.steps.map((step, i) => <li><span class="step-number">0{i + 1}</span><h3>{step.title}</h3><p>{step.text}</p></li>)}</ol>
 </div></section>
 <style>
+  .guide-more { color: var(--muted); margin: 1.25rem 0 0; }
+  .guide-more a { color: var(--blue-dark); font-weight: 650; text-underline-offset: .2em; }
   .about-description p { margin: 0; }
   .about-description p + p { margin-top: 1rem; }
   .steps { list-style: none; padding: 0; margin: 2.5rem 0 0; display: grid; gap: 2rem; }

@@ -1,0 +1,58 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import Header from './Header.astro';
+import Footer from './Footer.astro';
+import Breadcrumbs from './Breadcrumbs.astro';
+import Contact from './Contact.astro';
+import VideoCalculator from './VideoCalculator.astro';
+import { calculatorContent } from '../content/videoCalculator';
+import { sr } from '../content/sr';
+import { en } from '../content/en';
+import type { Locale } from '../config/site';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const copy = calculatorContent[locale];
+const base = locale === 'en' ? en : sr;
+const content = { ...base, title: copy.title, description: copy.description, hero: { ...base.hero, title: copy.heading } };
+---
+<SiteLayout {content} {locale} calculatorPage>
+  <Header {content} {locale} page="calculator" quoteHref="#contact" />
+  <main id="main">
+    <section class="section calculator-hero" aria-labelledby="calculator-heading">
+      <div class="container calculator-container">
+        <Breadcrumbs {locale} page="calculator" />
+        <h1 id="calculator-heading">{copy.heading}</h1>
+        <p class="calculator-intro">{copy.intro}</p>
+        <VideoCalculator {locale} />
+      </div>
+    </section>
+    <section class="section calculator-method" aria-labelledby="calculator-method-heading">
+      <div class="container calculator-container">
+        <h2 id="calculator-method-heading">{copy.methodHeading}</h2>
+        <p>{copy.calculation}</p>
+        <p>{copy.example}</p>
+        <p>{copy.assumptions}</p>
+      </div>
+    </section>
+    <Contact {content} />
+  </main>
+  <Footer {content} {locale} calculatorPage />
+</SiteLayout>
+
+<style>
+  .calculator-hero {
+    padding-block: clamp(1.6rem, 3.5vw, 3.2rem) clamp(2rem, 5vw, 4rem);
+    background: linear-gradient(120deg, #fff 10%, #e6f2fc 100%);
+    border-bottom: 1px solid var(--border);
+  }
+  .calculator-container { max-width: 68rem; }
+  h1 {
+    max-width: 24ch; margin: 0 0 .65rem; font-size: clamp(2rem, 5vw, 3.55rem); line-height: 1.1;
+    letter-spacing: -.045em; text-wrap: balance;
+  }
+  .calculator-intro { max-width: 44rem; margin: 0 0 clamp(1.1rem, 2.8vw, 1.8rem); color: var(--muted); }
+  .calculator-method { padding-block: clamp(2rem, 4.2vw, 3.5rem); }
+  .calculator-method h2 { font-size: clamp(1.55rem, 3vw, 2.1rem); }
+  .calculator-method p { max-width: 48rem; color: var(--muted); }
+</style>

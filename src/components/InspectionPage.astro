@@ -10,7 +10,7 @@ import RestoreSimulation from './RestoreSimulation.astro';
 import TopicLinks from './TopicLinks.astro';
 import TopicSocialMeta from './TopicSocialMeta.astro';
 import { topicUrls, topicPaths } from '../config/topics';
-import { absolute, path, aboutPath, guidePath } from '../config/site';
+import { absolute, path, aboutPath, guidePath, calculatorPath } from '../config/site';
 interface Props { en: boolean }
 const { en } = Astro.props;
 const locale = en ? 'en' : 'sr';
@@ -246,7 +246,6 @@ const description = en
         width: 32px;
         height: 32px;
       }
-      .risks p,
       .context-link { text-decoration: underline; text-underline-offset: .2em; font-weight: 650; }
       .band .context-link { color: inherit; }
       .band p {
@@ -422,6 +421,7 @@ const description = en
               <summary>{en ? "How much storage does one lane need?" : "Koliko prostora treba za jednu liniju?"}</summary>
               <p>
                 {en ? "For example, 20 GB per day for 365 days requires 7.3 TB before adding spare capacity. We measure the actual volume across all lanes. Published packages cover up to 15 TB." : "Zamišljeni primer sa 20 GB dnevno tokom 365 dana daje 7,3 TB bez rezerve. Za procenu merimo stvarnu količinu sa svih linija. Gornja granica ponude je 15 TB."}{' '}<a class="context-link" href={`${guidePath(locale)}#capacity`}>{en ? 'How to estimate backup storage.' : 'Kako proceniti potreban prostor za backup.'}</a>
+                {' '}<a class="context-link" href={calculatorPath(locale)}>{en ? 'Estimate storage and upload time.' : 'Izračunajte potreban prostor i trajanje slanja.'}</a>
               </p>
             </details>
             <details>

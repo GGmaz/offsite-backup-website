@@ -1,4 +1,4 @@
-import { absolute, localePath, aboutPath, guidePath } from '../config/site';
+import { absolute, localePath, aboutPath, guidePath, calculatorPath } from '../config/site';
 import { topicUrls } from '../config/topics';
 
 export function GET() {
@@ -7,6 +7,7 @@ export function GET() {
     { sr: absolute(localePath('sr')), en: absolute(localePath('en')), lastmod: { sr: '2026-12-23', en: '2026-12-23' } },
     { sr: absolute(aboutPath('sr')), en: absolute(aboutPath('en')), lastmod: { sr: '2026-12-23', en: '2026-12-23' } },
     { sr: absolute(guidePath('sr')), en: absolute(guidePath('en')), lastmod: { sr: '2026-12-23', en: '2026-12-23' } },
+    { sr: absolute(calculatorPath('sr')), en: absolute(calculatorPath('en')), lastmod: { sr: '2026-12-24', en: '2026-12-24' } },
     { ...topicUrls('inspection'), lastmod: { sr: '2026-12-23', en: '2026-12-23' } },
     { ...topicUrls('ransomware'), lastmod: { sr: '2026-12-23', en: '2026-12-23' } },
     { ...topicUrls('katastrofa'), lastmod: { sr: '2026-12-23', en: '2026-12-23' } },

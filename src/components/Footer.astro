@@ -1,11 +1,11 @@
 ---
 import { pageLabels } from '../config/pageLabels';
-import { site, path, localePath, aboutPath, guidePath, type Locale } from '../config/site';
+import { site, path, localePath, aboutPath, guidePath, calculatorPath, type Locale } from '../config/site';
 import type { Content } from '../content/types';
-interface Props { content: Content; locale: Locale; aboutPage?: boolean; guidePage?: boolean }
-const { content: c, locale, aboutPage = false, guidePage = false } = Astro.props;
-const pagePath = guidePage ? guidePath : aboutPage ? aboutPath : localePath;
-const homePrefix = aboutPage || guidePage ? localePath(locale) : '';
+interface Props { content: Content; locale: Locale; aboutPage?: boolean; guidePage?: boolean; calculatorPage?: boolean }
+const { content: c, locale, aboutPage = false, guidePage = false, calculatorPage = false } = Astro.props;
+const pagePath = calculatorPage ? calculatorPath : guidePage ? guidePath : aboutPage ? aboutPath : localePath;
+const homePrefix = pagePath === localePath ? '' : localePath(locale);
 const labels = locale === 'sr'
   ? { contact: 'Kontaktirajte nas', phone: 'Telefon:', links: 'Brzi linkovi' }
   : { contact: 'Contact us', phone: 'Phone:', links: 'Quick links' };

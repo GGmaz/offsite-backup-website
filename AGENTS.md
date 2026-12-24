@@ -7,4 +7,8 @@
 
 - Begin commit messages for Linear-linked work with the issue identifier(s), followed by a concise English summary, for example `NIC-6 Add Search Console integration`. For multiple related issues, list all applicable IDs first. Keep the commit message to one line of at most 50 characters.
 
-- After a successful push, do not check the live website or monitor deployment. Mark the associated Linear issue Done.
+- After a successful push, do not check the live website or monitor deployment.
+
+## Linear workflow
+
+- Read a linked Linear issue at intake and set it to In Progress once when work starts. Use Linear again only when the owner explicitly requests additional Linear work, including notes, status updates, and re-reading issues.

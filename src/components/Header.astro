@@ -1,7 +1,7 @@
 ---
 import Icon from './Icon.astro';
 import { pageLabels, type PageKey } from '../config/pageLabels';
-import { site, path, localePath, aboutPath, guidePath, type Locale } from '../config/site';
+import { site, path, localePath, aboutPath, guidePath, calculatorPath, type Locale } from '../config/site';
 import { topics, topicPaths } from '../config/topics';
 import type { Content } from '../content/types';
 
@@ -12,6 +12,7 @@ const pagePaths = {
   home: { sr: localePath('sr'), en: localePath('en') },
   about: { sr: aboutPath('sr'), en: aboutPath('en') },
   guide: { sr: guidePath('sr'), en: guidePath('en') },
+  calculator: { sr: calculatorPath('sr'), en: calculatorPath('en') },
   inspection: topicPaths('inspection'),
   ransomware: topicPaths('ransomware'),
   katastrofa: topicPaths('katastrofa'),

@@ -1,10 +1,10 @@
 ---
 import '../styles/global.css';
 import StructuredData from '../components/StructuredData.astro';
-import { site, path, localePath, aboutPath, guidePath, absolute, type Locale } from '../config/site';
+import { site, path, localePath, aboutPath, guidePath, calculatorPath, absolute, type Locale } from '../config/site';
 import type { Content } from '../content/types';
-interface Props { content: Content; locale: Locale; aboutPage?: boolean; guidePage?: boolean }
-const { content: c, locale, aboutPage = false, guidePage = false } = Astro.props;
+interface Props { content: Content; locale: Locale; aboutPage?: boolean; guidePage?: boolean; calculatorPage?: boolean }
+const { content: c, locale, aboutPage = false, guidePage = false, calculatorPage = false } = Astro.props;
 const lang = locale === 'sr' ? 'sr-Latn' : 'en';
 const fontStyles = `@font-face {
   font-family: Inter;
@@ -23,9 +23,9 @@ const fontStyles = `@font-face {
   unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
 }
 `;
-const pagePath = guidePage ? guidePath : aboutPage ? aboutPath : localePath;
+const pagePath = calculatorPage ? calculatorPath : guidePage ? guidePath : aboutPage ? aboutPath : localePath;
 const canonical = absolute(pagePath(locale));
-const schemaPage = guidePage ? 'guide' : aboutPage ? 'about' : 'home';
+const schemaPage = calculatorPage ? 'calculator' : guidePage ? 'guide' : aboutPage ? 'about' : 'home';
 ---
 <!doctype html>
 <html lang={lang}>

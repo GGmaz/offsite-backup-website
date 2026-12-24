@@ -1,0 +1,332 @@
+---
+import Icon from './Icon.astro';
+import { calculatorContent } from '../content/videoCalculator';
+import { defaults, estimateVideoBackup, formatCalculatorNumber, formatStorage, formatUploadTime, packageLimit, type CalculatorField } from '../lib/videoCalculator';
+import type { Locale } from '../config/site';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const copy = calculatorContent[locale];
+const groups = [
+  { id: 'calculator-daily', name: copy.dailyMode, fields: ['daily'], group: 'daily' },
+  { id: 'calculator-cameras', name: copy.cameraMode, fields: ['cameras', 'bitrate', 'recording'], group: 'cameras' },
+  { id: 'calculator-shared', name: copy.inputs, fields: ['days', 'reserve', 'uploadMbps'], group: 'shared' },
+] as const satisfies readonly { id: string; name: string; fields: readonly CalculatorField[]; group: string }[];
+const initial = estimateVideoBackup('daily', defaults).estimate!;
+---
+<div class="calculator" data-video-calculator={locale}>
+  <section class="calculator-controls" aria-labelledby="calculator-fields-heading">
+    <h2 id="calculator-fields-heading">{copy.inputs}</h2>
+    <div class="calculator-modes" role="group" aria-label={copy.method}>
+      <button type="button" aria-pressed="true" aria-controls="calculator-daily" data-mode="daily" disabled>{copy.dailyMode}</button>
+      <button type="button" aria-pressed="false" aria-controls="calculator-cameras" data-mode="cameras" disabled>{copy.cameraMode}</button>
+    </div>
+    {groups.map(({ id, name, fields, group }) => (
+      <fieldset id={id} class="calculator-fields" hidden={group === 'cameras'} data-fields={group} disabled>
+        <legend class="calculator-visually-hidden">{name}</legend>
+        {fields.map(field => (
+          <div class:list={['calculator-field', { 'field-wide': fields.length === 1 || field === 'recording' || field === 'uploadMbps' }]}>
+            <label for={`calculator-field-${field}`}>{copy.fields[field]}</label>
+            <div class="calculator-input">
+              <input id={`calculator-field-${field}`} inputmode={field === 'cameras' || field === 'days' ? 'numeric' : 'decimal'}
+                value={defaults[field]} maxlength="14" data-field={field} aria-describedby={copy.units[field] ? `calculator-unit-${field}` : undefined} />
+              {copy.units[field] && <span id={`calculator-unit-${field}`}>{copy.units[field]}</span>}
+            </div>
+          </div>
+        ))}
+      </fieldset>
+    ))}
+    <p id="calculator-error" role="alert" hidden></p>
+    <noscript><p class="calculator-noscript">{copy.noScript}</p></noscript>
+  </section>
+
+  <section class="calculator-results" aria-labelledby="calculator-result-heading" data-results>
+    <h2 id="calculator-result-heading">{copy.estimate}</h2>
+    <div class="calculator-visually-hidden" role="status" aria-atomic="true" data-result-announcement></div>
+    <dl class="calculator-storage">
+      <dt>{copy.storage}</dt>
+      <dd><output aria-live="off" data-storage>{formatStorage(initial.total, locale)}</output></dd>
+    </dl>
+    <div class="calculator-meter" aria-hidden="true">
+      <span data-meter-base style={`width: ${initial.storage / packageLimit * 100}%`}></span><span data-meter-reserve></span>
+    </div>
+    <div class="calculator-capacity"><span data-reserve-note>{copy.noReserve}</span><span>{copy.limit}</span></div>
+    <dl class="calculator-transfers">
+      <div><dt>{copy.transfer}</dt><dd><output aria-live="off" data-transfer>{formatCalculatorNumber(initial.daily, locale)} GB</output></dd></div>
+      <div><dt>{copy.duration}</dt><dd><output aria-live="off" data-duration>{formatUploadTime(initial.uploadSeconds, locale)}</output></dd></div>
+    </dl>
+    <p class="calculator-upload-note" data-slow-upload hidden>{copy.slowUpload}</p>
+    <p class="calculator-fit" data-fit>{initial.fit.packageId}</p>
+    <p class="calculator-reason" data-fit-reason>{copy.fit[initial.fit.reason]}</p>
+    <a href="#contact" class="button calculator-action" data-prepare>{copy.prepare}<Icon name="arrow" size={18} /></a>
+    <p class="calculator-reason" role="status" data-inquiry-feedback hidden></p>
+    <button class="button calculator-action" type="button" data-append hidden>{copy.append}</button>
+    <p class="calculator-visually-hidden" role="status" data-inquiry-announcement></p>
+  </section>
+</div>
+
+<script>
+  import { calculatorContent } from '../content/videoCalculator';
+  import {
+    defaults, estimateVideoBackup, fieldRules, formatCalculatorNumber, formatStorage, formatUploadTime, fullDaySeconds, packageLimit,
+    type CalculatorField, type CalculatorMode,
+  } from '../lib/videoCalculator';
+
+  const calculator = document.querySelector<HTMLElement>('[data-video-calculator]');
+  if (calculator) initialize(calculator);
+
+  function initialize(root: HTMLElement) {
+    const locale = root.dataset.videoCalculator === 'en' ? 'en' : 'sr';
+    const copy = calculatorContent[locale];
+    const modes = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-mode]'));
+    const groups = Array.from(root.querySelectorAll<HTMLFieldSetElement>('[data-fields]'));
+    const inputs = Array.from(root.querySelectorAll<HTMLInputElement>('[data-field]'));
+    const error = root.querySelector<HTMLElement>('#calculator-error')!;
+    const results = root.querySelector<HTMLElement>('[data-results]')!;
+    const storage = root.querySelector<HTMLOutputElement>('[data-storage]')!;
+    const transfer = root.querySelector<HTMLOutputElement>('[data-transfer]')!;
+    const duration = root.querySelector<HTMLOutputElement>('[data-duration]')!;
+    const slowUpload = root.querySelector<HTMLElement>('[data-slow-upload]')!;
+    const meterBase = root.querySelector<HTMLElement>('[data-meter-base]')!;
+    const meterReserve = root.querySelector<HTMLElement>('[data-meter-reserve]')!;
+    const reserveNote = root.querySelector<HTMLElement>('[data-reserve-note]')!;
+    const fit = root.querySelector<HTMLElement>('[data-fit]')!;
+    const reason = root.querySelector<HTMLElement>('[data-fit-reason]')!;
+    const announcement = root.querySelector<HTMLElement>('[data-result-announcement]')!;
+    const prepare = root.querySelector<HTMLAnchorElement>('[data-prepare]')!;
+    const append = root.querySelector<HTMLButtonElement>('[data-append]')!;
+    const feedback = root.querySelector<HTMLElement>('[data-inquiry-feedback]')!;
+    const inquiryAnnouncement = root.querySelector<HTMLElement>('[data-inquiry-announcement]')!;
+    const message = document.querySelector<HTMLTextAreaElement>('#message');
+    const packageField = document.querySelector<HTMLSelectElement>('#package');
+    const contactHeading = document.querySelector<HTMLElement>('#contact-heading');
+    const storageKey = 'video-backup-calculator-v1';
+    let mode: CalculatorMode = 'daily';
+    let estimate: ReturnType<typeof estimateVideoBackup>['estimate'] = null;
+    let generatedDraft = '';
+    let announceTimer = 0;
+    let inquiryPackage = '';
+
+    function values() {
+      const current = { ...defaults };
+      for (const input of inputs) current[input.dataset.field as CalculatorField] = input.value;
+      return current;
+    }
+
+    try {
+      const saved = JSON.parse(sessionStorage.getItem(storageKey) || 'null');
+      if (saved?.mode === 'cameras') mode = 'cameras';
+      for (const input of inputs) {
+        const value = saved?.fields?.[input.dataset.field!];
+        if (typeof value === 'string' && value.length <= input.maxLength) input.value = value;
+      }
+    } catch {
+      // The calculator also works when session storage is unavailable.
+    }
+
+    function persist() {
+      try {
+        sessionStorage.setItem(storageKey, JSON.stringify({ mode, fields: values() }));
+      } catch {
+        // Storage is optional.
+      }
+    }
+
+    function update(announce = true) {
+      const next = estimateVideoBackup(mode, values());
+      estimate = next.estimate;
+      const firstInvalid = next.invalid[0];
+      const errorText = firstInvalid ? copy.fields[firstInvalid] + ' — ' + copy.errors[fieldRules[firstInvalid].error] : '';
+      if (error.textContent !== errorText) error.textContent = errorText;
+      error.hidden = !firstInvalid;
+      for (const input of inputs) {
+        const field = input.dataset.field as CalculatorField;
+        const invalid = next.invalid.includes(field);
+        const description = [copy.units[field] && `calculator-unit-${field}`, invalid && error.id].filter(Boolean).join(' ');
+        input.setAttribute('aria-invalid', String(invalid));
+        if (description) input.setAttribute('aria-describedby', description);
+        else input.removeAttribute('aria-describedby');
+      }
+      prepare.hidden = !estimate;
+      feedback.hidden = true;
+      append.hidden = true;
+      window.clearTimeout(announceTimer);
+      if (!estimate) {
+        for (const value of [storage, transfer, duration, fit]) value.textContent = '—';
+        reason.textContent = copy.invalid;
+        slowUpload.hidden = true;
+        reserveNote.textContent = '';
+        meterBase.style.width = meterReserve.style.width = '0%';
+        results.dataset.over = 'false';
+        return;
+      }
+
+      const over = estimate.fit.reason === 'over';
+      storage.textContent = formatStorage(estimate.total, locale);
+      transfer.textContent = formatCalculatorNumber(estimate.daily, locale) + ' GB';
+      duration.textContent = formatUploadTime(estimate.uploadSeconds, locale);
+      slowUpload.hidden = estimate.uploadSeconds <= fullDaySeconds;
+      reserveNote.textContent = over ? copy.overReserve : estimate.reserve ? copy.withReserve : copy.noReserve;
+      const baseWidth = Math.min(estimate.storage / packageLimit * 100, 100);
+      meterBase.style.width = baseWidth + '%';
+      meterReserve.style.width = Math.max(0, Math.min(estimate.total / packageLimit * 100, 100) - baseWidth) + '%';
+      const conditional = estimate.fit.reason === 'basic' || estimate.fit.reason === 'extended';
+      fit.textContent = estimate.fit.packageId === 'consultation'
+        ? copy.consultation
+        : estimate.fit.packageId + (conditional ? ' · ' + copy.conditional : '');
+      reason.textContent = copy.fit[estimate.fit.reason];
+      results.dataset.over = String(over);
+      if (announce) {
+        announceTimer = window.setTimeout(() => {
+          const summary = [storage.textContent, transfer.textContent, duration.textContent, fit.textContent];
+          if (!slowUpload.hidden) summary.push(copy.slowUpload);
+          announcement.textContent = summary.join(' · ');
+        }, 350);
+      }
+    }
+
+    function updateMode(announce: boolean) {
+      for (const button of modes) button.setAttribute('aria-pressed', String(button.dataset.mode === mode));
+      for (const group of groups) {
+        group.hidden = group.dataset.fields !== 'shared' && group.dataset.fields !== mode;
+        group.disabled = group.hidden;
+      }
+      update(announce);
+    }
+
+    function prepareContact(forceAppend = false) {
+      if (!message || !packageField || !contactHeading || !estimate) return;
+      const current = message.value;
+      const oldDraft = generatedDraft && current.endsWith(generatedDraft) ? generatedDraft : '';
+      if (!forceAppend && generatedDraft && current && !oldDraft) {
+        feedback.textContent = copy.edited;
+        feedback.hidden = append.hidden = false;
+        return;
+      }
+      const lines = [
+        `${copy.transfer}: ${transfer.textContent}`,
+        `${copy.fields.days}: ${formatCalculatorNumber(estimate.days, locale, 0)} ${copy.units.days}`,
+        `${copy.fields.reserve}: ${formatCalculatorNumber(estimate.reserve, locale)}%`,
+        `${copy.storage}: ${storage.textContent}`,
+        `${copy.fields.uploadMbps}: ${formatCalculatorNumber(estimate.uploadMbps, locale)} Mb/s`,
+        `${copy.duration}: ${duration.textContent}`,
+      ];
+      const prefix = oldDraft ? current.slice(0, -oldDraft.length).trimEnd() : current.trimEnd();
+      const details = lines.join('\n');
+      const nextDraft = prefix ? details : copy.draftIntro + '\n\n' + details;
+      const nextMessage = prefix ? prefix + '\n\n' + nextDraft : nextDraft;
+      if (nextMessage.length > message.maxLength) {
+        feedback.textContent = copy.full;
+        feedback.hidden = false;
+        return;
+      }
+      message.value = nextMessage;
+      message.dispatchEvent(new Event('input', { bubbles: true }));
+      if (packageField.value === 'consultation' || packageField.value === inquiryPackage) {
+        packageField.value = estimate.fit.packageId;
+        inquiryPackage = packageField.value;
+        packageField.dispatchEvent(new Event('change', { bubbles: true }));
+      }
+      generatedDraft = nextDraft;
+      feedback.hidden = append.hidden = true;
+      inquiryAnnouncement.textContent = copy.ready;
+      contactHeading.setAttribute('tabindex', '-1');
+      contactHeading.focus({ preventScroll: true });
+      contactHeading.scrollIntoView({ block: 'start' });
+    }
+
+    for (const button of modes) {
+      button.disabled = false;
+      button.addEventListener('click', () => {
+        mode = button.dataset.mode === 'cameras' ? 'cameras' : 'daily';
+        updateMode(true);
+        persist();
+      });
+    }
+    for (const input of inputs) input.addEventListener('input', () => {
+      update();
+      persist();
+    });
+    prepare.addEventListener('click', event => {
+      if (!message || !packageField || !contactHeading) return;
+      event.preventDefault();
+      prepareContact();
+    });
+    append.addEventListener('click', () => prepareContact(true));
+    updateMode(false);
+  }
+</script>
+
+<style>
+  .calculator {
+    display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(.9rem, 2vw, 1.5rem);
+    max-width: 68rem; overflow-wrap: anywhere;
+  }
+  .calculator-controls, .calculator-results {
+    min-width: 0; padding: clamp(.9rem, 2.7vw, 1.75rem); border-radius: .875rem;
+  }
+  .calculator-controls { background: var(--white); border: 1px solid var(--border); color: var(--navy); }
+  .calculator-controls h2 { margin: 0 0 1rem; font-size: clamp(1.2rem, 2.2vw, 1.5rem); }
+  .calculator-modes { display: flex; gap: .25rem; border-radius: .625rem; padding: .25rem; background: var(--surface); }
+  .calculator-modes button {
+    flex: 1; min-width: 0; min-height: 44px; padding: .35rem .3rem; border: 1px solid transparent;
+    border-radius: .45rem; background: transparent; color: var(--muted); font-size: .88rem; font-weight: 650; line-height: 1.25;
+  }
+  .calculator-modes button[aria-pressed="true"] { color: var(--blue-dark); background: var(--blue-light); border-color: #b6cfe8; }
+  .calculator-fields {
+    position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .85rem;
+    min-width: 0; margin: 1rem 0 0; padding: 0; border: 0;
+  }
+  .calculator-field { min-width: 0; display: flex; flex-direction: column; gap: .28rem; }
+  .field-wide { grid-column: 1 / -1; }
+  .calculator-field label { color: var(--navy); font-size: .88rem; font-weight: 650; line-height: 1.4; }
+  .calculator-input {
+    display: flex; align-items: center; gap: .3rem; margin-top: auto; min-height: 46px; padding-right: .55rem;
+    border: 1px solid #b6c2cf; border-radius: .5rem; background: var(--white);
+  }
+  .calculator-input:focus-within { outline: 3px solid #1688c7; outline-offset: 2px; }
+  .calculator-input:has([aria-invalid="true"]) { border-color: #9b2424; }
+  .calculator-input input {
+    flex: 1; width: 0; min-width: 0; min-height: 44px; padding: .4rem 0 .4rem .6rem;
+    border: 0; border-radius: .5rem; background: transparent; color: var(--navy); font-size: 1rem; font-weight: 650;
+  }
+  .calculator-input input:focus { outline: 0; }
+  .calculator-input span { font-size: .79rem; color: var(--muted); white-space: nowrap; }
+  #calculator-error { color: #9b2424; font-size: .86rem; margin: .8rem 0 0; }
+  .calculator-noscript { color: var(--muted); font-size: .88rem; margin: .75rem 0 0; }
+  .calculator-results {
+    background: var(--navy); color: #f4f8ff; line-height: 1.45;
+  }
+  .calculator-results h2 { display: flex; align-items: center; gap: .65rem; font-size: 1rem; letter-spacing: 0; margin: 0 0 1rem; }
+  .calculator-results h2::before { content: ""; width: .48rem; height: .48rem; border-radius: 50%; background: #a5e4ff; box-shadow: 0 0 0 4px #a5e4ff26; }
+  .calculator-results dl, .calculator-results dd { margin: 0; }
+  .calculator-results dt, .calculator-capacity, .calculator-reason { color: #d5e5fa; }
+  .calculator-results dt { font-size: .875rem; }
+  .calculator-results output { font-variant-numeric: tabular-nums; }
+  .calculator-storage dd { font-size: clamp(2.3rem, 5vw, 3.7rem); font-weight: 750; letter-spacing: -.045em; line-height: 1.1; }
+  .calculator-meter { display: flex; height: .45rem; border-radius: 99px; background: #406092; overflow: hidden; margin: .75rem 0 .35rem; }
+  .calculator-meter span:first-child { background: #6bc8ff; }
+  .calculator-meter span:last-child { background: #c4eaff; }
+  [data-over="true"] .calculator-meter span:first-child { background: #ffc78a; }
+  [data-over="true"] .calculator-meter span:last-child { background: #ffe0b3; }
+  .calculator-capacity { display: flex; justify-content: space-between; gap: .5rem; font-size: .77rem; }
+  .calculator-capacity span:last-child { text-align: right; }
+  .calculator-results .calculator-transfers {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; margin: 1rem 0;
+    padding: .75rem 0; border-block: 1px solid #406092;
+  }
+  .calculator-transfers dd { margin-top: .15rem; font-weight: 720; font-size: clamp(1.15rem, 2.6vw, 1.4rem); letter-spacing: -.02em; }
+  .calculator-fit { margin: 0; font-size: 1.13rem; font-weight: 700; }
+  .calculator-upload-note { margin: 0 0 .85rem; color: #ffe0b3; font-size: .875rem; }
+  .calculator-reason { margin: .35rem 0 0; font-size: .875rem; }
+  .calculator-action { margin-top: .85rem; color: var(--navy); background: #e6f3ff; border-color: #e6f3ff; }
+  .calculator-action:hover { color: var(--navy); background: #c4eaff; border-color: #c4eaff; }
+  .calculator-action:focus-visible { outline-color: #a5e4ff; }
+  .calculator-visually-hidden {
+    position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden;
+    clip-path: inset(50%); white-space: nowrap;
+  }
+  @media (min-width: 48rem) {
+    .calculator { grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); }
+  }
+</style>

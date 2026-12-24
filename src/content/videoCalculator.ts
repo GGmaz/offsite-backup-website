@@ -40,9 +40,10 @@ export const calculatorContent = {
     ready: 'Procena je dodata u poruku.',
     noScript: 'Za izmenu proračuna uključite JavaScript. Ispod možete pročitati primer i poslati upit.',
     methodHeading: 'Kako se računaju prostor i trajanje slanja?',
-    calculation: 'Potreban prostor je dnevna količina snimaka pomnožena brojem dana čuvanja, uz dodatak rezerve. Dnevnu količinu uzmite sa snimača ili je procenite prema broju kamera, prosečnom bitrate-u i satima snimanja.',
+    calculation: 'Potreban prostor je dnevna količina snimaka pomnožena brojem dana čuvanja, uz dodatak rezerve. Dnevnu količinu uzmite sa snimača ili je procenite prema broju kamera, prosečnom bitrate-u i satima snimanja. Za trajanje slanja u sekundama pomnožite dnevnu količinu u GB sa 8.000 i podelite dostupnom brzinom slanja u Mb/s.',
     example: 'Na primer, 20 GB novih snimaka dnevno tokom 365 dana zauzima 7,3 TB bez rezerve. Od početka do kraja slanja tih 20 GB pri brzini od 10 Mb/s prođe oko 4 sata i 27 minuta. Računica koristi decimalne jedinice (1 TB = 1.000 GB).',
     assumptions: 'Procena trajanja pretpostavlja da je uneta brzina dostupna tokom celog slanja. U praksi na prenos utiču drugi korisnici veze, prekidi i režijski troškovi prenosa. Za konkretnu ponudu proveravamo količinu podataka i period čuvanja.',
+    comparePricing: 'Uporedite pakete i cene',
   },
   en: {
     title: 'Video backup calculator | LAN-ICT',
@@ -83,5 +84,6 @@ export const calculatorContent = {
     calculation: 'Storage is the daily recording volume multiplied by the retention period, plus any reserve you add. Use the recorded volume from your recorder or estimate it from the number of cameras, average bitrate and recording hours.',
     example: 'For example, 20 GB of new recordings per day over 365 days needs 7.3 TB before reserve. At 10 Mb/s, uploading that 20 GB takes about 4 hours and 27 minutes from start to finish. The estimate uses decimal units (1 TB = 1,000 GB).',
     assumptions: 'The estimate assumes your entered upload speed is available for the whole transfer. Connection sharing, interruptions and transfer overhead affect real upload times. We confirm your recording volume and retention requirements before quoting.',
+    comparePricing: 'Compare plans and pricing',
   },
 } as const;

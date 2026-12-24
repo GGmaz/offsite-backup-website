@@ -10,8 +10,9 @@ import FAQ from './FAQ.astro';
 import Contact from './Contact.astro';
 import References from './References.astro';
 import Footer from './Footer.astro';
+import { calculatorContent } from '../content/videoCalculator';
+import { calculatorPath, type Locale } from '../config/site';
 import type { Content } from '../content/types';
-import type { Locale } from '../config/site';
 interface Props { content: Content; locale: Locale }
 const { content, locale } = Astro.props;
 ---
@@ -20,7 +21,7 @@ const { content, locale } = Astro.props;
   <ServiceOverview content={content} locale={locale} />
   <slot name="audience" />
   <TechnicalSpecs content={content} />
-  <Pricing content={content} />
+  <Pricing content={content} calculatorHref={calculatorPath(locale)} calculatorLabel={calculatorContent[locale].heading} />
   <References content={content} />
   <FAQ content={content} />
   <Contact content={content} /></main><Footer content={content} locale={locale} /></SiteLayout>

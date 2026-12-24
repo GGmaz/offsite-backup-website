@@ -1,15 +1,33 @@
 import { expect, test } from '@playwright/test';
 
 const routes = [
-  { path: '/kalkulator-backupa/', alternate: '/en/video-backup-calculator/', lang: 'sr-Latn',
+  { path: '/kalkulator-backupa/', alternate: '/en/video-backup-calculator/', pricing: '/#pricing', lang: 'sr-Latn',
     heading: 'Kalkulator za backup snimaka', defaultStorage: '7,3 TB', durationLabel: 'Trajanje slanja',
-    largeStorage: '18,25 TB', cameraStorage: '10,512 TB', switchLanguage: 'English' },
-  { path: '/en/video-backup-calculator/', alternate: '/kalkulator-backupa/', lang: 'en',
+    largeStorage: '18,25 TB', cameraStorage: '10,512 TB', switchLanguage: 'English', comparePricing: 'Uporedite pakete i cene' },
+  { path: '/en/video-backup-calculator/', alternate: '/kalkulator-backupa/', pricing: '/en/#pricing', lang: 'en',
     heading: 'Video backup calculator', defaultStorage: '7.3 TB', durationLabel: 'Upload time',
-    largeStorage: '18.25 TB', cameraStorage: '10.512 TB', switchLanguage: 'Srpski' },
+    largeStorage: '18.25 TB', cameraStorage: '10.512 TB', switchLanguage: 'Srpski', comparePricing: 'Compare plans and pricing' },
 ] as const;
 
 for (const route of routes) {
+  test(`Pricing and the video calculator link to each other (${route.lang})`, async ({ page }, testInfo) => {
+    await page.setViewportSize(testInfo.project.name === 'phone' ? { width: 320, height: 812 } : { width: 1280, height: 900 });
+    await page.goto(route.pricing);
+    const calculator = page.locator('#pricing .section-intro').getByRole('link', { name: route.heading });
+    await expect(calculator).toHaveAttribute('href', route.path);
+    await expect(calculator).toBeVisible();
+    expect((await calculator.boundingBox())?.height).toBeGreaterThanOrEqual(44);
+    await calculator.click();
+    await expect(page).toHaveURL(route.path);
+    const pricing = page.getByRole('link', { name: route.comparePricing });
+    await expect(pricing).toHaveAttribute('href', route.pricing);
+    await expect(pricing).toBeVisible();
+    expect((await pricing.boundingBox())?.height).toBeGreaterThanOrEqual(44);
+    await pricing.click();
+    await expect(page).toHaveURL(route.pricing);
+    await expect(page.locator('#pricing-heading')).toBeVisible();
+  });
+
   test(`Video calculator estimates and contact handoff (${route.lang})`, async ({ page }, testInfo) => {
     let submissions = 0;
     await page.route('https://formspree.io/**', request => {

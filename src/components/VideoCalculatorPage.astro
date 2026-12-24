@@ -4,11 +4,12 @@ import Header from './Header.astro';
 import Footer from './Footer.astro';
 import Breadcrumbs from './Breadcrumbs.astro';
 import Contact from './Contact.astro';
+import Icon from './Icon.astro';
 import VideoCalculator from './VideoCalculator.astro';
 import { calculatorContent } from '../content/videoCalculator';
 import { sr } from '../content/sr';
 import { en } from '../content/en';
-import type { Locale } from '../config/site';
+import { localePath, type Locale } from '../config/site';
 
 interface Props { locale: Locale }
 const { locale } = Astro.props;
@@ -33,6 +34,7 @@ const content = { ...base, title: copy.title, description: copy.description, her
         <p>{copy.calculation}</p>
         <p>{copy.example}</p>
         <p>{copy.assumptions}</p>
+        <a class="pricing-link" href={`${localePath(locale)}#pricing`}>{copy.comparePricing}<Icon name="arrow" size={18} /></a>
       </div>
     </section>
     <Contact {content} />
@@ -55,4 +57,8 @@ const content = { ...base, title: copy.title, description: copy.description, her
   .calculator-method { padding-block: clamp(2rem, 4.2vw, 3.5rem); }
   .calculator-method h2 { font-size: clamp(1.55rem, 3vw, 2.1rem); }
   .calculator-method p { max-width: 48rem; color: var(--muted); }
+  .pricing-link {
+    display: inline-flex; align-items: center; gap: .5rem; min-height: 44px;
+    color: var(--blue-dark); font-weight: 650; text-underline-offset: .2em;
+  }
 </style>

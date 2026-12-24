@@ -1,4 +1,9 @@
 ---
+import '../styles/global.css';
+import Header from './Header.astro';
+import TopicShortcuts from './TopicShortcuts.astro';
+import { en as englishContent } from '../content/en';
+import { sr as serbianContent } from '../content/sr';
 import Breadcrumbs from './Breadcrumbs.astro';
 import StructuredData from './StructuredData.astro';
 import TopicLinks from './TopicLinks.astro';
@@ -17,6 +22,7 @@ interface Props {
 }
 const {en = false, content: c, topic} = Astro.props;
 const locale = en ? 'en' : 'sr';
+const content = en ? englishContent : serbianContent;
 const quoteHref = path((en ? 'en/' : '') + '?' + new URLSearchParams({ upit: topic }) + '#contact');
 const canonical = absolute(Astro.url.pathname);
 const title = `${c.name} | LAN-ICT`;
@@ -35,12 +41,9 @@ const title = `${c.name} | LAN-ICT`;
   <link rel="icon" href={path("favicon.png")} />
 </head>
 <body>
-<header>
-  <a href={path(en ? 'en/' : '')} aria-label={en ? 'LAN-ICT home' : 'LAN-ICT početna'}><strong><img src={path("images/lan-ict-logo-160.webp")} width="160" height="149" alt="" />LAN-ICT</strong></a>
-  <nav><a href="#tok">{en ? 'Recovery plan' : 'Plan oporavka'}</a><a href="#faq">{en ? 'FAQ' : 'Česta pitanja'}</a></nav>
-  <a class="btn" href={quoteHref}>{en ? 'Request a quote' : 'Zatražite ponudu'}</a>
-</header>
-<main>
+<a class="skip-link" href="#main">{content.skip}</a>
+<Header {content} {locale} page={topic} {quoteHref} />
+<main id="main">
   <div class="wash"><section class="grid">
     <div>
       <Breadcrumbs {locale} page={topic} />
@@ -48,6 +51,9 @@ const title = `${c.name} | LAN-ICT`;
       <p class="scenario-question">{c.first}{' '}{c.accent}</p>
       <p class="intro">{c.subtitle}</p>
       <a href="#tok" class="btn">{en ? 'View the recovery plan' : 'Pogledajte plan oporavka'} &nbsp; ↓</a>
+      <TopicShortcuts label={en ? 'On this page' : 'Na ovoj stranici'} links={[
+        ['#faq', en ? 'FAQ' : 'Česta pitanja'],
+      ]} />
     </div>
     <div class="screen">
       <div class="row"><b>{c.prompt}</b>{en ? 'Example' : 'Zamišljeni primer'}</div>
@@ -79,7 +85,7 @@ const title = `${c.name} | LAN-ICT`;
     <a class="btn" href={quoteHref}>{en ? 'Request a quote' : 'Zatražite ponudu'}</a>
   </section></div>
 </main>
-<footer>LAN-ICT &nbsp; / &nbsp; ebackup.pro <span><a href={aboutPath(en ? 'en' : 'sr')}>{en ? 'About us' : 'O nama'}</a> &nbsp; / &nbsp; <a href={quoteHref}>{en ? 'Contact' : 'Kontakt'}</a></span></footer>
+<footer class="topic-footer">LAN-ICT &nbsp; / &nbsp; ebackup.pro <span><a href={aboutPath(en ? 'en' : 'sr')}>{en ? 'About us' : 'O nama'}</a> &nbsp; / &nbsp; <a href={quoteHref}>{en ? 'Contact' : 'Kontakt'}</a></span></footer>
 <script>
   const tabs = [...document.querySelectorAll<HTMLButtonElement>('.tabs button')];
   const scenario = document.getElementById('scenario');

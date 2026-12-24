@@ -7,7 +7,7 @@ for (const en of [false, true]) {
     await page.setViewportSize({width:320,height:568});
     await page.goto(home);
     await page.locator('.menu-toggle').click();
-    const links = page.locator('.mobile-drawer .solutions a');
+    const links = page.locator('.mobile-drawer .solutions a:visible');
     await expect(links).toHaveCount(3);
     await links.first().click();
     const controls = page.locator('main select, main button:visible');
@@ -15,7 +15,8 @@ for (const en of [false, true]) {
     for (const control of await controls.all()) {
       expect((await control.boundingBox())!.height).toBeGreaterThanOrEqual(44);
     }
-    await page.locator('header .btn').click();
+    await page.locator('.menu-toggle').click();
+    await page.locator('#main-nav .header-actions > a').click();
     await expect(page.locator('#inquiry-context')).toContainText(en ? 'Vehicle inspection' : 'tehničkog pregleda');
     await expect(page.locator('#full-name')).toBeInViewport({ratio:1});
     await expect.poll(() => page.locator('#message').evaluate(el => el.scrollHeight - el.clientHeight)).toBeLessThanOrEqual(1);

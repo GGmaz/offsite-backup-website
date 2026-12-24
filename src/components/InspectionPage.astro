@@ -1,4 +1,9 @@
 ---
+import '../styles/global.css';
+import Header from './Header.astro';
+import TopicShortcuts from './TopicShortcuts.astro';
+import { en as englishContent } from '../content/en';
+import { sr as serbianContent } from '../content/sr';
 import Breadcrumbs from './Breadcrumbs.astro';
 import StructuredData from './StructuredData.astro';
 import RestoreSimulation from './RestoreSimulation.astro';
@@ -9,6 +14,7 @@ import { absolute, path, aboutPath, guidePath } from '../config/site';
 interface Props { en: boolean }
 const { en } = Astro.props;
 const locale = en ? 'en' : 'sr';
+const content = en ? englishContent : serbianContent;
 const quoteHref = path((en ? 'en/' : '') + '?upit=tehnicki-pregled#contact');
 const canonical = absolute(Astro.url.pathname);
 const title = `${en ? 'Vehicle inspection video backup' : 'Backup snimaka tehničkog pregleda'} | LAN-ICT`;
@@ -30,64 +36,43 @@ const description = en
     <StructuredData {locale} page="inspection" {canonical} {title} {description} />
     <style is:global>
       @font-face {
-        font-family: I;
+        font-family: Inter;
         font-weight: 100 900;
         src: url(/fonts/inter-latin.woff2);
         font-display: swap;
         unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
       }
       @font-face {
-        font-family: I;
+        font-family: Inter;
         font-weight: 100 900;
         src: url(/fonts/inter-latin-ext.woff2);
         font-display: swap;
         unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
       }
-      * {
-        box-sizing: border-box;
-      }
-      body {
-        margin: 0;
+      main,
+      .topic-footer {
         font:
-          16px/1.6 I,
+          16px/1.6 Inter,
           Arial;
         color: #0c2549;
       }
-      header,
-      section,
-      footer {
+      :where(main) section,
+      .topic-footer {
         width: min(1160px, 90%);
         margin: auto;
       }
-      header,
-      nav,
-      footer {
+      .topic-footer {
         display: flex;
         align-items: center;
         justify-content: space-between;
         gap: 22px;
       }
-      header {
-        height: 86px;
-        font-size: 14px;
-        font-weight: 600;
-      }
-      img {
-        width: 51px;
-        height: auto;
-        vertical-align: middle;
-        margin-right: 10px;
-      }
-      strong {
-        font-size: 21px;
-        letter-spacing: -1px;
-      }
-      a {
+      :where(main) a,
+      .topic-footer a {
         color: inherit;
         text-decoration: none;
       }
-      nav a:hover,
-      summary:hover {
+      :where(main) summary:hover {
         color: #1363ee;
       }
       .btn {
@@ -98,16 +83,12 @@ const description = en
         background: #075ee6;
         border-radius: 40px;
         padding: 14px 23px;
-        font: 600 15px I;
+        font: 600 15px Inter;
         cursor: pointer;
         border: none;
       }
       .btn:hover {
         background: #064ab1;
-      }
-      header .btn {
-        padding: 11px 18px;
-        font-size: 14px;
       }
       .wash {
         background:
@@ -122,7 +103,7 @@ const description = en
         gap: 6%;
         padding: 80px 0;
       }
-      small {
+      :where(main) small {
         display: block;
         font-weight: 700;
         font-size: 12px;
@@ -130,14 +111,14 @@ const description = en
         text-transform: uppercase;
         color: #0859c8;
       }
-      h1,
-      h2,
-      h3 {
+      :where(main) h1,
+      :where(main) h2,
+      :where(main) h3 {
         line-height: 1.08;
         letter-spacing: -0.05em;
         margin: 20px 0;
       }
-      h1 {
+      :where(main) h1 {
         font-size: clamp(38px, 4.15vw, 61px);
         text-wrap: balance;
         overflow-wrap: break-word;
@@ -153,7 +134,7 @@ const description = en
         margin: 0 0 12px;
         text-wrap: balance;
       }
-      p {
+      :where(main) p {
         color: #465e7b;
         margin: 12px 0 24px;
       }
@@ -164,7 +145,7 @@ const description = en
       .flow {
         padding: 65px 0;
       }
-      h2 {
+      :where(main) h2 {
         font-size: clamp(31px, 3.1vw, 46px);
       }
       .steps {
@@ -173,15 +154,15 @@ const description = en
         gap: 38px;
         margin-top: 37px;
       }
-      article {
+      :where(main) article {
         border-top: 2px solid #c9defa;
         padding-top: 17px;
       }
-      article b {
+      :where(main) article b {
         color: #0862ea;
         font: bold 16px monospace;
       }
-      h3 {
+      :where(main) h3 {
         font-size: 23px;
         letter-spacing: -0.03em;
         margin: 14px 0 0;
@@ -190,24 +171,24 @@ const description = en
         align-items: start;
         grid-template-columns: 2fr 3fr;
       }
-      details {
+      :where(main) details {
         border-bottom: 1px solid #cbddef;
       }
-      summary {
+      :where(main) summary {
         cursor: pointer;
         font-weight: 600;
         padding: 17px 0;
         list-style: none;
       }
-      summary:after {
+      :where(main) summary:after {
         content: "+";
         float: right;
         color: #075ee6;
       }
-      details[open] summary:after {
+      :where(main) details[open] summary:after {
         content: "−";
       }
-      footer {
+      .topic-footer {
         padding: 28px 0;
         font-size: 13px;
       }
@@ -218,9 +199,6 @@ const description = en
         }
       }
       @media (max-width: 850px) {
-        nav {
-          display: none;
-        }
         .grid,
         .steps {
           grid-template-columns: 1fr;
@@ -237,30 +215,16 @@ const description = en
         .intro {
           font-size: 16px;
         }
-        header {
-          height: 70px;
-        }
-        img {
-          width: 35px;
-          margin-right: 5px;
-        }
-        strong {
-          font-size: 17px;
-        }
-        header .btn {
-          font-size: 12px;
-          padding: 10px 12px;
-        }
         .flow {
           padding: 42px 0;
         }
-        h1 {
+        :where(main) h1 {
           font-size: clamp(30px, 8vw, 46px);
         }
-        small {
+        :where(main) small {
           font-size: 11px;
         }
-        footer {
+        .topic-footer {
           flex-wrap: wrap;
         }
       }
@@ -319,21 +283,9 @@ const description = en
     </style>
   </head>
   <body>
-    <header>
-      <a href={path(en ? 'en/' : '')} aria-label={en ? 'LAN-ICT home' : 'LAN-ICT početna'}>
-        <strong>
-          <img src={path("images/lan-ict-logo-160.webp")} width="160" height="149" alt="" />
-          LAN-ICT
-        </strong>
-      </a>
-      <nav>
-        <a href="#tok">{en ? "How it works" : "Kako radi"}</a>
-        <a href="#pravila">{en ? "Retention" : "Čuvanje snimaka"}</a>
-        <a href="#faq">{en ? "FAQ" : "Česta pitanja"}</a>
-      </nav>
-      <a class="btn" href={quoteHref}>{en ? "Request a quote" : "Zatražite ponudu"}</a>
-    </header>
-    <main>
+    <a class="skip-link" href="#main">{content.skip}</a>
+    <Header {content} {locale} page="inspection" {quoteHref} />
+    <main id="main">
       <div class="wash">
         <section class="grid">
           <div>
@@ -344,6 +296,11 @@ const description = en
               {en ? "LAN-ICT developed software to collect vehicle inspection recordings. We can check whether your recorder supports offsite backup and whether a specific recording can be recovered." : "LAN-ICT je razvio softver za prikupljanje snimaka tehničkih pregleda. Proverite da li sa vašeg snimača možemo da napravimo udaljenu kopiju i vratimo traženi snimak."}
             </p>
             <a class="btn" href="#tok">{en ? "See how we test playback ↓" : "Kako se proverava snimak ↓"}</a>
+            <TopicShortcuts label={en ? 'On this page' : 'Na ovoj stranici'} links={[
+              ['#tok', en ? 'How it works' : 'Kako radi'],
+              ['#pravila', en ? 'Retention' : 'Čuvanje snimaka'],
+              ['#faq', en ? 'FAQ' : 'Česta pitanja'],
+            ]} />
           </div>
           <RestoreSimulation en={en} />
         </section>
@@ -489,7 +446,7 @@ const description = en
         <a class="btn" href={quoteHref}>{en ? "Request a quote" : "Zatražite ponudu"}</a>
       </section>
     </main>
-    <footer>
+    <footer class="topic-footer">
       LAN-ICT &nbsp; / &nbsp; ebackup.pro
       <b><a href={aboutPath(en ? 'en' : 'sr')}>{en ? "About us" : "O nama"}</a> &nbsp; / &nbsp; <a href={quoteHref}>{en ? "Contact" : "Kontakt"}</a></b>
     </footer>

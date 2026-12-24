@@ -6,3 +6,5 @@
 ## Git commit convention
 
 - Begin commit messages for Linear-linked work with the issue identifier(s), followed by a concise English summary, for example `NIC-6 Add Search Console integration`. For multiple related issues, list all applicable IDs first. Keep the commit message to one line of at most 50 characters.
+
+- After a successful push, do not check the live website or monitor deployment. Mark the associated Linear issue Done.

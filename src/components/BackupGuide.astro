@@ -52,7 +52,7 @@ const content = { ...base, title: copy.title, description: copy.description, her
 const links: Record<string,string> = { risks: topicPaths('ransomware')[locale], capacity: `${home}#pricing`, encryption: `${home}#technical` };
 ---
 <SiteLayout content={content} locale={locale} guidePage>
-  <Header content={content} locale={locale} guidePage />
+  <Header {content} {locale} page="guide" />
   <main id="main">
     <section class="guide-hero section" aria-labelledby="guide-heading"><div class="container"><Breadcrumbs {locale} page="guide" /><h1 id="guide-heading">{copy.heading}</h1><p>{copy.intro}</p></div></section>
     <div class="container guide-layout">

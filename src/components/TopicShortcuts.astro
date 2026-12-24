@@ -1,0 +1,11 @@
+---
+interface Props { label: string; links: [string, string][] }
+const { label, links } = Astro.props;
+---
+<nav class="topic-shortcuts" aria-label={label}>
+  {links.map(([href, text]) => <a {href}>{text}</a>)}
+</nav>
+<style>
+  .topic-shortcuts { display: flex; flex-wrap: wrap; gap: 0 1.25rem; margin-top: .75rem; }
+  .topic-shortcuts a { display: inline-flex; align-items: center; min-height: 44px; color: #0751a7; font-size: .875rem; font-weight: 650; text-decoration: underline; text-underline-offset: .2em; }
+</style>

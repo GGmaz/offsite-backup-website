@@ -59,7 +59,7 @@ const inspection = topicPaths('inspection');
 const displayPhone = site.business.phone === '+381604740388' ? '+381 60 474 0388' : site.business.phone;
 ---
 <SiteLayout content={content} locale={locale} aboutPage>
-  <Header content={content} locale={locale} aboutPage />
+  <Header {content} {locale} page="about" />
   <main id="main">
     <section class="about-hero section" aria-labelledby="about-heading">
       <div class="container about-grid">

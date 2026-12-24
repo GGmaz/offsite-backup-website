@@ -32,10 +32,10 @@ for (const locale of ['', 'en/']) {
       expect(requests).toEqual([]);
     }
     expect(await page.evaluate(() => localStorage.length)).toBe(0);
-    const summary = page.locator('summary').first();
+    const summary = page.locator('main summary').first();
     await summary.focus();
     await page.keyboard.press('Enter');
-    await expect(page.locator('details').first()).toHaveAttribute('open', '');
+    await expect(page.locator('main details').first()).toHaveAttribute('open', '');
     const results = await new AxeBuilder({ page }).withTags(['wcag2a','wcag2aa','wcag21aa','wcag22aa']).analyze();
     expect(results.violations).toEqual([]);
   });
@@ -200,7 +200,7 @@ for (const locale of ['', 'en/']) {
     await page.mouse.click(4, 400);
     await expect(drawer).toBeHidden();
     await menu.click();
-    await navLinks.nth(1).click();
+    await navLinks.filter({ hasText: locale ? 'Technical specifications' : 'Tehničke specifikacije' }).click();
     await expect(drawer).toBeHidden();
     await expect(page).toHaveURL(/#technical$/);
     const technicalButtons = page.locator('.architecture [data-architecture-toggle]');

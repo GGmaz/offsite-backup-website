@@ -1,0 +1,229 @@
+---
+import type { Locale } from '../config/site';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const text = locale === 'sr'
+  ? {
+      heading: 'Analitički kolačići',
+      description: 'Uz vašu dozvolu, Google Analytics koristi kolačiće da bismo razumeli kako posetioci dolaze na sajt i koje stranice koriste. Izbor možete promeniti u podnožju sajta.',
+      decline: 'Odbij',
+      accept: 'Prihvati',
+      privacy: 'Kako Google obrađuje podatke',
+    }
+  : {
+      heading: 'Analytics cookies',
+      description: 'With your permission, Google Analytics uses cookies to help us understand how visitors find the site and which pages they use. You can change your choice in the footer.',
+      decline: 'Decline',
+      accept: 'Accept',
+      privacy: 'How Google uses data',
+    };
+---
+<section id="analytics-consent" hidden tabindex="-1" aria-labelledby="analytics-consent-heading">
+  <div>
+    <h2 id="analytics-consent-heading">{text.heading}</h2>
+    <p>{text.description} <a href="https://policies.google.com/technologies/partner-sites">{text.privacy}</a>.</p>
+  </div>
+  <div class="analytics-actions">
+    <button type="button" data-analytics-choice="declined">{text.decline}</button>
+    <button type="button" data-analytics-choice="accepted">{text.accept}</button>
+  </div>
+</section>
+
+<script>
+  const productionOrigin = 'https://ebackup.pro';
+  const measurementId = 'G-YYRFSDNR3C';
+  const preferenceKey = 'ebackup.analytics-consent';
+  const cookiePrefix = 'ebackup';
+  const disableKey = 'ga-disable-G-YYRFSDNR3C';
+  const panel = document.querySelector<HTMLElement>('#analytics-consent');
+  const settings = document.querySelector<HTMLButtonElement>('[data-analytics-settings]');
+  const campaignParameters = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_id', 'utm_content'];
+  const analyticsWindow = window as Window & {
+    dataLayer?: unknown[];
+    [disableKey]?: boolean;
+  };
+  type Choice = 'accepted' | 'declined';
+
+  function readChoice() {
+    try {
+      return localStorage.getItem(preferenceKey);
+    } catch {
+      return null;
+    }
+  }
+
+  function removeAnalyticsCookies() {
+    for (const cookie of document.cookie.split(';')) {
+      const name = cookie.split('=', 1)[0].trim();
+      if (name !== `${cookiePrefix}_ga` && !name.startsWith(`${cookiePrefix}_ga_`)) continue;
+      document.cookie = `${name}=; Max-Age=0; Path=/; Secure`;
+      document.cookie = `${name}=; Max-Age=0; Path=/; Domain=${location.hostname}; Secure`;
+    }
+  }
+
+  function pageLocation() {
+    const current = new URL(location.href);
+    const sanitized = new URL(productionOrigin);
+    sanitized.pathname = current.pathname;
+    for (const key of campaignParameters) {
+      const value = current.searchParams.get(key);
+      if (value && /^[a-z0-9][a-z0-9._-]{0,79}$/i.test(value)) {
+        sanitized.searchParams.set(key, value);
+      }
+    }
+    return sanitized.href;
+  }
+
+  function referringOrigin() {
+    if (!document.referrer) return '';
+    const referrer = new URL(document.referrer);
+    return ['https:', 'http:'].includes(referrer.protocol) ? referrer.origin : '';
+  }
+
+  function gtag(..._command: unknown[]) {
+    (analyticsWindow.dataLayer ??= []).push(arguments);
+  }
+
+  let configured = false;
+  function enableAnalytics() {
+    analyticsWindow[disableKey] = false;
+    if (configured) return;
+    configured = true;
+    gtag('consent', 'default', {
+      analytics_storage: 'granted',
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+    });
+    gtag('js', new Date());
+    gtag('config', measurementId, {
+      page_location: pageLocation(),
+      page_referrer: referringOrigin(),
+      cookie_prefix: cookiePrefix,
+      cookie_update: false,
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false,
+    });
+    const tag = document.createElement('script');
+    tag.async = true;
+    tag.src = `https://www.googletagmanager.com/gtag/js?id=${measurementId}`;
+    document.head.append(tag);
+  }
+
+  function applyChoice(choice: string | null) {
+    if (choice === 'accepted') {
+      enableAnalytics();
+      return;
+    }
+    analyticsWindow[disableKey] = true;
+    if (configured || choice === 'declined') removeAnalyticsCookies();
+  }
+
+  if (location.origin === productionOrigin && panel && settings) {
+    let openedFromSettings = false;
+    const choice = readChoice();
+    settings.hidden = false;
+    panel.hidden = choice === 'accepted' || choice === 'declined';
+    settings.setAttribute('aria-expanded', String(!panel.hidden));
+    applyChoice(choice);
+
+    const closePanel = () => {
+      panel.hidden = true;
+      settings.setAttribute('aria-expanded', 'false');
+      if (openedFromSettings) settings.focus();
+      openedFromSettings = false;
+    };
+
+    settings.addEventListener('click', () => {
+      openedFromSettings = true;
+      panel.hidden = false;
+      settings.setAttribute('aria-expanded', 'true');
+      panel.focus();
+    });
+
+    panel.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && openedFromSettings) closePanel();
+    });
+
+    panel.querySelectorAll<HTMLButtonElement>('[data-analytics-choice]').forEach((button) => {
+      button.addEventListener('click', () => {
+        const selected = button.dataset.analyticsChoice as Choice;
+        try {
+          localStorage.setItem(preferenceKey, selected);
+        } catch {
+          // The choice still applies to this page when storage is unavailable.
+        }
+        applyChoice(selected);
+        closePanel();
+      });
+    });
+
+    window.addEventListener('storage', (event) => {
+      if (event.key !== preferenceKey && event.key !== null) return;
+      const currentChoice = readChoice();
+      applyChoice(currentChoice);
+      if (currentChoice === 'accepted' || currentChoice === 'declined') closePanel();
+    });
+  }
+</script>
+
+<style>
+  #analytics-consent {
+    position: fixed;
+    z-index: 30;
+    inset-inline: 1rem;
+    inset-block-end: max(1rem, env(safe-area-inset-bottom));
+    display: flex;
+    flex-direction: column;
+    gap: .75rem;
+    width: min(46rem, calc(100% - 2rem));
+    max-height: calc(100dvh - 2rem);
+    margin-inline: auto;
+    padding: 1rem;
+    overflow: auto;
+    border: 1px solid #c6d6e9;
+    border-radius: 10px;
+    background: #fff;
+    box-shadow: 0 8px 24px #072b6226;
+    color: #072b62;
+    font: 400 .875rem/1.5 Inter, Arial, sans-serif;
+  }
+  #analytics-consent[hidden], :global([data-analytics-settings][hidden]) { display: none; }
+  #analytics-consent h2 { margin: 0 0 .25rem; font-size: 1rem; }
+  #analytics-consent p { margin: 0; }
+  #analytics-consent a { text-decoration: underline; text-underline-offset: .15em; }
+  .analytics-actions { display: flex; gap: .5rem; flex-shrink: 0; }
+  .analytics-actions button {
+    flex: 1;
+    min-height: 44px;
+    padding: .35rem 1rem;
+    border: 1px solid #072b62;
+    border-radius: 999px;
+    background: #fff;
+    color: inherit;
+    font: inherit;
+    font-weight: 650;
+    cursor: pointer;
+  }
+  .analytics-actions button:hover { background: #eaf3ff; }
+  :global([data-analytics-settings]) {
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-decoration: underline;
+    text-underline-offset: .2em;
+    cursor: pointer;
+  }
+  :global([data-analytics-settings]:focus-visible),
+  #analytics-consent:focus-visible,
+  #analytics-consent :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+  @media (min-width: 42rem) {
+    #analytics-consent { flex-direction: row; align-items: center; padding: 1rem 1.25rem; }
+  }
+</style>

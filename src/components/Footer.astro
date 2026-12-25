@@ -40,6 +40,7 @@ const displayPhone = site.business.phone === '+381604740388' ? '+381 60 474 0388
       <div class="footer-links">
         <a href={pagePath('sr')} lang="sr-Latn" aria-label="Srpski" aria-current={locale === 'sr' ? 'page' : undefined}>SR</a>
         <a href={pagePath('en')} lang="en" aria-label="English" aria-current={locale === 'en' ? 'page' : undefined}>EN</a>
+        <button type="button" data-analytics-settings aria-controls="analytics-consent" aria-expanded="false" hidden>{locale === 'sr' ? 'Podešavanja kolačića' : 'Cookie settings'}</button>
         <a href="#top">{c.footer.top} ↑</a>
       </div>
     </div>

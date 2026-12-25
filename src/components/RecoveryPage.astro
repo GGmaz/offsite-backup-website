@@ -1,4 +1,5 @@
 ---
+import AnalyticsConsent from './AnalyticsConsent.astro';
 import '../styles/global.css';
 import Header from './Header.astro';
 import TopicShortcuts from './TopicShortcuts.astro';
@@ -85,7 +86,9 @@ const title = `${c.name} | LAN-ICT`;
     <a class="btn" href={quoteHref}>{en ? 'Request a quote' : 'Zatražite ponudu'}</a>
   </section></div>
 </main>
-<footer class="topic-footer">LAN-ICT &nbsp; / &nbsp; ebackup.pro <span><a href={aboutPath(en ? 'en' : 'sr')}>{en ? 'About us' : 'O nama'}</a> &nbsp; / &nbsp; <a href={quoteHref}>{en ? 'Contact' : 'Kontakt'}</a></span></footer>
+<footer class="topic-footer">LAN-ICT &nbsp; / &nbsp; ebackup.pro <span><a href={aboutPath(en ? 'en' : 'sr')}>{en ? 'About us' : 'O nama'}</a> &nbsp; / &nbsp; <a href={quoteHref}>{en ? 'Contact' : 'Kontakt'}</a></span>
+  <button type="button" data-analytics-settings aria-controls="analytics-consent" aria-expanded="false" hidden>{en ? 'Cookie settings' : 'Podešavanja kolačića'}</button>
+</footer>
 <script>
   const tabs = [...document.querySelectorAll<HTMLButtonElement>('.tabs button')];
   const scenario = document.getElementById('scenario');
@@ -113,5 +116,6 @@ const title = `${c.name} | LAN-ICT`;
 <style>
   .context-links a { color: #075ee6; text-decoration: underline; text-underline-offset: .2em; font-weight: 650; }
 </style>
+<AnalyticsConsent {locale} />
 </body>
 </html>

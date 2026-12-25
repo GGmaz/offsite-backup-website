@@ -1,4 +1,5 @@
 ---
+import AnalyticsConsent from './AnalyticsConsent.astro';
 import '../styles/global.css';
 import Header from './Header.astro';
 import TopicShortcuts from './TopicShortcuts.astro';
@@ -449,6 +450,8 @@ const description = en
     <footer class="topic-footer">
       LAN-ICT &nbsp; / &nbsp; ebackup.pro
       <b><a href={aboutPath(en ? 'en' : 'sr')}>{en ? "About us" : "O nama"}</a> &nbsp; / &nbsp; <a href={quoteHref}>{en ? "Contact" : "Kontakt"}</a></b>
+      <button type="button" data-analytics-settings aria-controls="analytics-consent" aria-expanded="false" hidden>{en ? 'Cookie settings' : 'Podešavanja kolačića'}</button>
     </footer>
+    <AnalyticsConsent {locale} />
   </body>
 </html>

@@ -1,4 +1,5 @@
 ---
+import AnalyticsConsent from '../components/AnalyticsConsent.astro';
 import '../styles/global.css';
 import StructuredData from '../components/StructuredData.astro';
 import { site, path, localePath, aboutPath, guidePath, calculatorPath, absolute, type Locale } from '../config/site';
@@ -60,5 +61,5 @@ const schemaPage = calculatorPage ? 'calculator' : guidePage ? 'guide' : aboutPa
     <meta name="twitter:image" content={absolute(path(`social-preview-${locale}.png`))} />
     <StructuredData {locale} page={schemaPage} {canonical} title={c.title} description={c.description} />
   </head>
-  <body id="top"><a class="skip-link" href="#main">{c.skip}</a><slot /></body>
+  <body id="top"><a class="skip-link" href="#main">{c.skip}</a><slot /><AnalyticsConsent {locale} /></body>
 </html>

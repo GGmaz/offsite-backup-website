@@ -25,3 +25,8 @@ const { content, locale } = Astro.props;
   <References content={content} />
   <FAQ content={content} />
   <Contact content={content} /></main><Footer content={content} locale={locale} /></SiteLayout>
+<style>
+  @media (width < 48rem) and (height < 36rem) {
+    main :global(#contact) { scroll-margin-top: -1.5rem; }
+  }
+</style>

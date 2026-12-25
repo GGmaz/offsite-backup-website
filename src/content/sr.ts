@@ -10,7 +10,7 @@ export const sr: Content = {
   nav: ["O usluzi", "Tehničke specifikacije", "Paketi i cene", "Česta pitanja"],
   quote: "Zatražite ponudu",
   hero: {
-    displayTitle: "Backup podataka za firme",
+    displayTitle: "Backup podataka za firme, van vaše lokacije",
     how: "Pogledajte kako funkcioniše",
     mobileHow: "Kako funkcioniše",
     mobilePricing: "Paketi i cene",
@@ -28,7 +28,7 @@ export const sr: Content = {
     ],
     eyebrow: "BEZBEDNOST VAŠIH PODATAKA",
     title: "Siguran backup svih vaših podataka na udaljenoj lokaciji.",
-    text: "Automatski, šifrovani backup vaših podataka na udaljenoj lokaciji. Mi brinemo o rezervnim kopijama, opremi i održavanju — vi se posvetite svom poslu.",
+    text: "Ako vam otkaže oprema, odakle ćete vratiti podatke koji vam trebaju za rad?\n\nSa vama dogovaramo šta se kopira, kada i koliko dugo se kopije čuvaju. Podaci se šifruju pre slanja, a LAN-ICT čuva kopije van vašeg objekta i pomaže vam da ih vratite kad zatreba.",
     pricing: "Pogledajte pakete i cene",
   },
   about: {
@@ -197,5 +197,14 @@ export const sr: Content = {
     top: "Na vrh stranice",
     languages: "Jezik",
     copyright: "Sva prava zadržana.",
+  },
+};
+
+export const srHome: Content = {
+  ...sr,
+  contact: {
+    ...sr.contact,
+    title: "Šta treba da sačuvamo?",
+    text: "Napišite nam šta želite da kopirate, koliko prostora ti podaci otprilike zauzimaju i koliko dugo treba da ih čuvate. Ako je reč o snimcima tehničkog pregleda, navedite i model snimača ako ga znate. Ako ne znate količinu podataka, dovoljno je da opišete šta želite da sačuvate.",
   },
 };

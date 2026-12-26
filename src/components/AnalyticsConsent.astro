@@ -132,6 +132,12 @@ const text = locale === 'sr'
     applyChoice(choice);
     if (choice !== 'accepted' && choice !== 'declined') openPanel();
 
+    // Count each submit-button activation, including attempts stopped by form validation.
+    const inquiryButton = document.querySelector('form#inquiry-form button[type="submit"]');
+    inquiryButton?.addEventListener('click', () => {
+      if (configured && !analyticsWindow[disableKey]) gtag('event', 'generate_lead');
+    });
+
     settings.addEventListener('click', openPanel);
     panel.addEventListener('close', () => {
       settings.setAttribute('aria-expanded', 'false');

@@ -1,8 +1,8 @@
 ## Website languages and search
 
 - Apply every visual, layout, navigation, accessibility and interaction change to both Serbian and English, including new pages. Test both languages on mobile and desktop. Preserve equivalent user journeys with natural translations.
-- Limit SEO improvements, keyword and competitor research, AI search work and search reporting to the Serbian market and Serbian pages. Do not optimize English copy or metadata for search. Preserve functional English routes, indexing, canonical links and reciprocal language annotations.
-- For any change to user-facing website content, have the SEO Specialist review the changed copy and its page context before pushing. Reuse a completed review of the same version. If the copy changes materially after review, have the SEO Specialist review the updated version before pushing. Address applicable SEO findings within the authorized scope and the Serbian-market limits above.
+- Prioritize Serbia in SEO improvements, keyword and competitor research, AI search work and search reporting. Give particular attention to Bosnia and Herzegovina, North Macedonia, Croatia, Montenegro, and other neighboring markets. Keep all other countries in scope. Use the relevant pages and audience languages, including English where useful. Report Serbia separately and segment other markets where the data supports it. Confirm service availability before making coverage claims. Preserve functional language routes, indexing, canonical links and reciprocal language annotations.
+- For any change to user-facing website content, have the SEO Specialist review the changed copy and its page context before pushing. Reuse a completed review of the same version. If the copy changes materially after review, have the SEO Specialist review the updated version before pushing. Address applicable SEO findings within the authorized scope and market priorities above.
 
 ## Git commit convention
 

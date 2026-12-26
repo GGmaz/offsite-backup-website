@@ -1,13 +1,16 @@
 import { test, expect } from '@playwright/test';
 
+const disasterMessage =
+  'Please send me a quote for offsite backup and recovery after a fire, flood, earthquake or equipment theft. How would we restore our data to replacement equipment?';
+
 test('English topics preserve language, scenario and quote context', async ({ page, request }) => {
   const sitemap = await (await request.get('/sitemap.xml')).text();
   for (const [selector, topic, message, label] of [
-    ['.risk-grid a', 'ransomware-protection', 'ransomware', '09:00'],
-    ['.risk-grid a:nth-child(2)', 'disaster-recovery', 'replacement equipment', 'Flood'],
-    ['.risk-grid a:nth-child(3)', 'disaster-recovery', 'replacement equipment', 'Theft'],
-    ['#audience a', 'vehicle-inspection-video-backup', 'vehicle inspection', ''],
-  ]) {
+    ['.risk-grid a', 'ransomware-protection', /ransomware/, '09:00'],
+    ['.risk-grid a:nth-child(2)', 'disaster-recovery', disasterMessage, 'Flood'],
+    ['.risk-grid a:nth-child(3)', 'disaster-recovery', disasterMessage, 'Theft'],
+    ['#audience a', 'vehicle-inspection-video-backup', /vehicle inspection/, ''],
+  ] as const) {
     await page.goto('/en/');
     await expect(page.locator('#capacity-title')).toContainText('15 TB');
     await expect(page.locator('#audience article')).toHaveCount(3);
@@ -25,8 +28,9 @@ test('English topics preserve language, scenario and quote context', async ({ pa
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     }
     await page.setViewportSize(viewport);
-    await page.getByRole('link', {name:'Request a quote'}).first().click();
-    await expect(page.locator('#message')).toHaveValue(new RegExp(message));
+    const main = page.getByRole('main');
+    await main.getByRole('link', { name: 'Request a quote', exact: true }).click();
+    await expect(page.locator('#message')).toHaveValue(message);
     await expect(page.locator('#package')).toHaveValue('consultation');
     await expect(page.locator('html')).toHaveAttribute('lang', 'en');
   }

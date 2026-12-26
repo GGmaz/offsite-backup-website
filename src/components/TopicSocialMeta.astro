@@ -1,10 +1,34 @@
 ---
-import { absolute, path } from '../config/site';
-interface Props { title: string; description: string; canonical: string; en: boolean }
-const { title, description, canonical, en } = Astro.props;
+import type { PageKey } from '../config/pageLabels';
+import { absolute, path, site, type Locale } from '../config/site';
+import { socialPreviews } from '../config/socialPreviews';
+
+interface Props {
+  page: PageKey;
+  locale: Locale;
+  canonical: string;
+}
+
+const { page, locale, canonical } = Astro.props;
+const { title, description, imageAlt } = socialPreviews[page][locale];
+const imageFile = page === 'home' ? `social-preview-${locale}.png` : `images/og-${page}-${locale}.png`;
+const image = absolute(path(imageFile));
+const english = locale === 'en';
 ---
 <meta property="og:type" content="website" />
+<meta property="og:site_name" content={site.name} />
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
-<meta property="og:image" content={absolute(path(`social-preview-${en ? 'en' : 'sr'}.png`))} />
 <meta property="og:url" content={canonical} />
+<meta property="og:locale" content={english ? 'en_GB' : 'sr_RS'} />
+<meta property="og:locale:alternate" content={english ? 'sr_RS' : 'en_GB'} />
+<meta property="og:image" content={image} />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={imageAlt} />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={image} />
+<meta name="twitter:image:alt" content={imageAlt} />

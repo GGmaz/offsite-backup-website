@@ -38,7 +38,7 @@ const title = `${c.name} | LAN-ICT`;
   <meta name="description" content={c.subtitle} />
   <link rel="canonical" href={canonical} />
     <TopicLinks urls={topicUrls(topic)} />
-  <TopicSocialMeta {title} description={c.subtitle} {canonical} {en} />
+  <TopicSocialMeta page={topic} {locale} {canonical} />
   <link rel="icon" href={path("favicon.png")} />
 </head>
 <body>
